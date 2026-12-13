@@ -8,7 +8,7 @@ Validates public VLESS, VMess, Shadowsocks, and Trojan links using Xray, preserv
 2. Uses a TCP/TLS precheck to discard unreachable servers.
 3. Pins the Xray test to a resolved server IP while retaining the configured host/SNI. Xray must start both local proxy inbounds.
 4. Sends HTTPS requests through the local Xray HTTP proxy to three independent IP-echo services. Every service must return a valid, identical IP. Failures, timeouts, or disagreement reject the configuration.
-5. Checks Telegram, Instagram, YouTube, Cloudflare, and Reddit through the proxy. At least four sites must return a successful HTTP response for the config to appear in `result.txt`. Checks stop early once the result is determined.
+5. Requires `https://mci.ir/` to return a successful HTTP response through the proxy. It also checks Telegram, Instagram, YouTube, Cloudflare, and Reddit; at least four of those five must respond successfully for the config to appear in `result.txt`. Checks stop early once the result is determined.
 6. Measures elapsed time for the proxied IP-echo requests and stores the median as the displayed latency.
 7. Resolves the tested server IP's country using `ipwho.is`. Failed or unavailable lookups use `🏳️ ZZ`; the check itself does not depend on geolocation.
 
@@ -30,7 +30,7 @@ Install Xray and run:
 python3 v2ray_checker.py
 ```
 
-The checker needs outbound HTTPS access to the configured source repositories, RIPE NCC, the geolocation provider, the IP-echo services, and the five site checks. No Python packages beyond the standard library are required. Xray must be on `PATH` or configured with `XRAY_PATH`.
+The checker needs outbound HTTPS access to the configured source repositories, RIPE NCC, the geolocation provider, the IP-echo services, MCI, and the five additional site checks. No Python packages beyond the standard library are required. Xray must be on `PATH` or configured with `XRAY_PATH`.
 
 Environment variables:
 
@@ -69,7 +69,7 @@ Run the unit, mocked integration, and local Xray-core startup suite with:
 python3 -m unittest discover -s tests -v
 ```
 
-The suite covers malformed feeds and links, IPv4/IPv6 range membership, name rewriting, output filtering and deduplication, site-check thresholds, endpoint disagreement, timeouts, and local Xray-core startup for all supported protocols. It does not claim that public configurations work; live E2E outcomes are generated only by the workflow/local checker.
+The suite covers malformed feeds and links, IPv4/IPv6 range membership, name rewriting, output filtering and deduplication, mandatory MCI access, site-check thresholds, endpoint disagreement, timeouts, and local Xray-core startup for all supported protocols. It does not claim that public configurations work; live E2E outcomes are generated only by the workflow/local checker.
 
 ## License
 

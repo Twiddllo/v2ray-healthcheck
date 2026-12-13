@@ -201,6 +201,7 @@ class XrayValidator:
         "https://www.cloudflare.com/cdn-cgi/trace",
         "https://www.reddit.com/",
     )
+    REQUIRED_SITE_ENDPOINT = "https://mci.ir/"
     MIN_SITE_SUCCESSES = 4
 
     def __init__(self, xray_path: str = "xray", startup_delay: float = 0.25):
@@ -351,6 +352,11 @@ class XrayValidator:
         return E2ETestResult(True, statistics.median(latencies), exit_ips[0])
 
     def _verify_site_access(self, proxy_port: int) -> bool:
+        if not self._site_is_reachable_through_proxy(
+            proxy_port, self.REQUIRED_SITE_ENDPOINT
+        ):
+            return False
+
         successes = 0
         failures = 0
         max_failures = len(self.SITE_ENDPOINTS) - self.MIN_SITE_SUCCESSES

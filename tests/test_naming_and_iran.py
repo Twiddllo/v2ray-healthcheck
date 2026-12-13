@@ -143,11 +143,10 @@ class NamingTests(unittest.TestCase):
 
 
 class E2ETests(unittest.TestCase):
-    def make_validator(self, site_results=(True, True, True, True, True)):
+    def make_validator(self):
         validator = XrayValidator()
-        outcomes = iter(site_results)
         validator._site_is_reachable_through_proxy = (
-            lambda _port, _endpoint: next(outcomes)
+            lambda _port, _endpoint: True
         )
         return validator
 
@@ -193,23 +192,45 @@ class E2ETests(unittest.TestCase):
         validator = XrayValidator()
         outcomes = iter((True, False, True, True, True))
         checked = []
-        validator._site_is_reachable_through_proxy = (
-            lambda _port, endpoint: checked.append(endpoint) or next(outcomes)
-        )
+        def check(_port, endpoint):
+            checked.append(endpoint)
+            if endpoint == validator.REQUIRED_SITE_ENDPOINT:
+                return True
+            return next(outcomes)
+
+        validator._site_is_reachable_through_proxy = check
 
         self.assertTrue(validator._verify_site_access(10809))
-        self.assertEqual(len(checked), 5)
+        self.assertEqual(len(checked), 6)
+        self.assertEqual(checked[0], validator.REQUIRED_SITE_ENDPOINT)
 
     def test_site_access_rejects_fewer_than_four_and_stops_when_impossible(self):
         validator = XrayValidator()
         outcomes = iter((True, False, True, False))
         checked = []
-        validator._site_is_reachable_through_proxy = (
-            lambda _port, endpoint: checked.append(endpoint) or next(outcomes)
-        )
+        def check(_port, endpoint):
+            checked.append(endpoint)
+            if endpoint == validator.REQUIRED_SITE_ENDPOINT:
+                return True
+            return next(outcomes)
+
+        validator._site_is_reachable_through_proxy = check
 
         self.assertFalse(validator._verify_site_access(10809))
-        self.assertEqual(len(checked), 4)
+        self.assertEqual(len(checked), 5)
+
+    def test_site_access_rejects_config_when_mci_is_unreachable(self):
+        validator = XrayValidator()
+        checked = []
+
+        def check(_port, endpoint):
+            checked.append(endpoint)
+            return endpoint != validator.REQUIRED_SITE_ENDPOINT
+
+        validator._site_is_reachable_through_proxy = check
+
+        self.assertFalse(validator._verify_site_access(10809))
+        self.assertEqual(checked, [validator.REQUIRED_SITE_ENDPOINT])
 
     def test_site_probe_accepts_success_status_and_rejects_http_error(self):
         validator = XrayValidator()
