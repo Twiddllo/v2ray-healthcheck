@@ -1,14 +1,20 @@
+import http.client
 import os
 import random
-import threading
+import tempfile
 import time
-from concurrent.futures import ThreadPoolExecutor, as_completed
-from typing import List, Optional, Tuple
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+from dataclasses import replace
+from typing import Callable, List, Optional, Tuple, TypeVar
 
-from src.parser import ProxyConfig
 from src.config_sources import ConfigSourceManager
+from src.iran_networks import IranNetworkRegistry, verify_iranian_origin
+from src.naming import GeoLocator, format_config_name, resolve_server_ip, rewrite_config_name
+from src.parser import ProxyConfig
 from src.tcp_checker import TCPPreChecker
 from src.xray_validator import XrayValidator
+
+T = TypeVar("T")
 
 
 def _env_int(name: str, default: int) -> int:
@@ -32,9 +38,11 @@ class ConfigCheckerBot:
         max_workers: Optional[int] = None,
         max_configs: Optional[int] = None,
         xray_workers: Optional[int] = None,
+        iran_file: str = "iran.txt",
     ):
         cpu = os.cpu_count() or 4
         self.output_file = output_file
+        self.iran_file = iran_file
         self.max_workers = max_workers or _env_int('V2RAY_TCP_WORKERS', min(128, max(16, cpu * 8)))
         self.xray_workers = xray_workers or _env_int('V2RAY_XRAY_WORKERS', min(8, max(2, cpu)))
         self.max_configs = max_configs if max_configs is not None else _env_int('V2RAY_MAX_CONFIGS', 0)
@@ -48,14 +56,16 @@ class ConfigCheckerBot:
             xray_path=os.environ.get('XRAY_PATH', 'xray'),
             startup_delay=float(os.environ.get('XRAY_STARTUP_DELAY', '0.25')),
         )
+        self.geolocator = GeoLocator()
 
-        self.working_configs: List[Tuple[ProxyConfig, float]] = []
+        self.working_configs: List[Tuple[ProxyConfig, float, str, str]] = []
         self.tcp_passed_configs: List[ProxyConfig] = []
+        self.iran_registry: Optional[IranNetworkRegistry] = None
+        self.iran_origin_verified = False
         self.total_fetched: int = 0
         self.phase1_seconds: float = 0.0
         self.phase2_seconds: float = 0.0
         self.stopped_early: bool = False
-        self.lock = threading.Lock()
 
     def _deadline_reached(self) -> bool:
         if self.deadline_seconds <= 0:
@@ -71,6 +81,21 @@ class ConfigCheckerBot:
 
         _log("\nPhase 0: Fetching remote configs...")
         _log("-" * 60)
+        try:
+            self.iran_registry = IranNetworkRegistry.from_official_feed()
+            self.iran_origin_verified = verify_iranian_origin(
+                self.iran_registry, self.xray_validator.IP_ENDPOINTS
+            )
+        except (http.client.HTTPException, OSError, ValueError, UnicodeError):
+            _log("Iran CIDR registry unavailable; iran.txt will contain no entries")
+
+        if self.iran_origin_verified:
+            _log("Test origin verified as Iranian using independent public-IP endpoints")
+        else:
+            _log(
+                "Test origin is not verified as Iranian; iran.txt will contain no entries"
+            )
+
         configs = self.source_manager.get_configs_with_fallback()
         if not configs:
             _log("No configs fetched from sources")
@@ -130,8 +155,13 @@ class ConfigCheckerBot:
 
         if self.working_configs:
             _log("\nTop 10:")
-            for index, (config, latency) in enumerate(self.working_configs[:10], 1):
-                _log(f"  {index}. [{config.protocol.upper()}] {config.name[:40]} - {latency:.0f}ms")
+            for index, (config, latency, server_ip, _) in enumerate(
+                self.working_configs[:10], 1
+            ):
+                _log(
+                    f"  {index}. [{config.protocol.upper()}] {server_ip} "
+                    f"- {latency:.0f}ms"
+                )
 
         return 0
 
@@ -139,100 +169,192 @@ class ConfigCheckerBot:
         return bool(self.working_configs)
 
     def _run_tcp_precheck(self, configs: List[ProxyConfig]) -> List[ProxyConfig]:
-        passed: List[ProxyConfig] = []
-        total = len(configs)
-        stopped_early = False
-
-        executor = ThreadPoolExecutor(max_workers=self.max_workers)
-        try:
-            futures = {executor.submit(self._test_tcp, config): config for config in configs}
-
-            for index, future in enumerate(as_completed(futures), 1):
-                try:
-                    result = future.result()
-                    if result is not None:
-                        passed.append(result)
-                except Exception:
-                    pass
-
-                if index % 500 == 0 or index == total:
-                    _log(f"  TCP progress: {index}/{total} ({len(passed)} passed)")
-
-                if index != total and self._deadline_reached():
-                    stopped_early = True
-                    break
-        finally:
-            if stopped_early:
-                executor.shutdown(wait=False, cancel_futures=True)
-            else:
-                executor.shutdown(wait=True)
-
-        if stopped_early:
-            self.stopped_early = True
-            _log("  Deadline reached - TCP phase stopped early")
-        return passed
+        return self._run_bounded(
+            configs, self.max_workers, self._test_tcp, "TCP", 500
+        )
 
     def _test_tcp(self, config: ProxyConfig) -> Optional[ProxyConfig]:
         success, _ = self.tcp_checker.test_config_tcp(config)
         return config if success else None
 
     def _run_xray_validation(self, configs: List[ProxyConfig]) -> None:
+        self.working_configs.extend(
+            self._run_bounded(
+                configs, self.xray_workers, self._test_xray, "Xray", 100
+            )
+        )
+
+    def _run_bounded(
+        self,
+        configs: List[ProxyConfig],
+        workers: int,
+        worker: Callable[[ProxyConfig], Optional[T]],
+        phase: str,
+        progress_interval: int,
+    ) -> List[T]:
         total = len(configs)
+        results: List[T] = []
+        iterator = iter(configs)
+        futures = {}
+        completed_count = 0
         stopped_early = False
+        executor = ThreadPoolExecutor(max_workers=workers)
 
-        executor = ThreadPoolExecutor(max_workers=self.xray_workers)
-        try:
-            futures = {executor.submit(self._test_xray, config): config for config in configs}
-
-            for index, future in enumerate(as_completed(futures), 1):
+        def fill_queue() -> None:
+            while len(futures) < workers * 2:
                 try:
-                    success, latency = future.result()
-                    if success and latency > 0:
-                        config = futures[future]
-                        with self.lock:
-                            self.working_configs.append((config, latency))
-                except Exception:
-                    pass
+                    config = next(iterator)
+                except StopIteration:
+                    return
+                futures[executor.submit(worker, config)] = config
 
-                if index % 100 == 0 or index == total:
-                    with self.lock:
-                        working = len(self.working_configs)
-                    _log(f"  Xray progress: {index}/{total} ({working} working)")
+        try:
+            fill_queue()
+            while futures:
+                completed, _ = wait(
+                    futures, timeout=0.25, return_when=FIRST_COMPLETED
+                )
+                if not completed:
+                    if self._deadline_reached():
+                        stopped_early = True
+                        break
+                    continue
 
-                if index != total and self._deadline_reached():
+                for future in completed:
+                    futures.pop(future)
+                    completed_count += 1
+                    try:
+                        result = future.result()
+                        if result is not None:
+                            results.append(result)
+                    except Exception as exc:
+                        _log(f"  {phase} worker failed ({type(exc).__name__})")
+
+                if (
+                    completed_count % progress_interval == 0
+                    or completed_count == total
+                ):
+                    _log(
+                        f"  {phase} progress: {completed_count}/{total} "
+                        f"({len(results)} passed)"
+                    )
+
+                if completed_count < total and self._deadline_reached():
                     stopped_early = True
                     break
+                fill_queue()
         finally:
-            if stopped_early:
-                executor.shutdown(wait=False, cancel_futures=True)
-            else:
-                executor.shutdown(wait=True)
+            executor.shutdown(wait=not stopped_early, cancel_futures=stopped_early)
 
         if stopped_early:
             self.stopped_early = True
-            _log("  Deadline reached - xray phase stopped early")
+            _log(f"  Deadline reached - {phase} phase stopped early")
+        return results
 
-    def _test_xray(self, config: ProxyConfig) -> Tuple[bool, float]:
+    def _test_xray(
+        self, config: ProxyConfig
+    ) -> Optional[Tuple[ProxyConfig, float, str, str]]:
+        server_ip = resolve_server_ip(config.server)
+        if not server_ip:
+            return None
+
         try:
-            return self.xray_validator.test_config_with_xray(config)
-        except Exception:
-            return False, -1.0
+            result = self.xray_validator.test_config_e2e(
+                replace(config, resolved_ip=server_ip)
+            )
+        except (OSError, ValueError):
+            return None
+        if not result.success or result.latency_ms <= 0 or not result.exit_ip:
+            return None
+        return config, result.latency_ms, server_ip, result.exit_ip
 
     def save_results(self) -> None:
-        with open(self.output_file, 'w', encoding='utf-8') as handle:
-            handle.write("# V2Ray Config Checker Results\n")
-            handle.write(f"# Generated: {time.strftime('%Y-%m-%d %H:%M:%S UTC', time.gmtime())}\n")
-            handle.write(f"# Fetched configs: {self.total_fetched}\n")
-            handle.write(f"# TCP passed: {len(self.tcp_passed_configs)}\n")
-            handle.write(f"# Working configs: {len(self.working_configs)}\n")
-            handle.write(f"# Phase 1 (TCP): {self.phase1_seconds:.1f}s\n")
-            handle.write(f"# Phase 2 (Xray): {self.phase2_seconds:.1f}s\n")
-            if self.stopped_early:
-                handle.write(f"# Partial run: stopped at the {self.deadline_seconds}s budget\n")
-            handle.write("#" + "=" * 50 + "\n\n")
+        result_lines = [
+            "# V2Ray Config Checker Results",
+            f"# Generated: {time.strftime('%Y-%m-%d %H:%M:%S UTC', time.gmtime())}",
+            f"# Fetched configs: {self.total_fetched}",
+            f"# TCP passed: {len(self.tcp_passed_configs)}",
+            f"# Working configs: {len(self.working_configs)}",
+            f"# Phase 1 (TCP): {self.phase1_seconds:.1f}s",
+            f"# Phase 2 (Xray): {self.phase2_seconds:.1f}s",
+        ]
+        if os.environ.get("GITHUB_ACTIONS", "").lower() == "true":
+            runner_environment = os.environ.get(
+                "RUNNER_ENVIRONMENT", "unknown"
+            ).lower()
+            if runner_environment not in ("github-hosted", "self-hosted"):
+                runner_environment = "unknown"
+            result_lines.append(
+                f"# Test environment: GitHub Actions ({runner_environment})"
+            )
+        else:
+            result_lines.append("# Test environment: local runner")
+        if self.iran_origin_verified:
+            result_lines.append(
+                "# Direct egress: Iranian allocation confirmed by three endpoints"
+            )
+        else:
+            result_lines.append(
+                "# Direct egress: not verified as an Iranian allocation"
+            )
+        if self.stopped_early:
+            result_lines.append(
+                f"# Partial run: stopped at the {self.deadline_seconds}s budget"
+            )
+        result_lines.extend(("#" + "=" * 50, ""))
 
-            for config, _ in self.working_configs:
-                handle.write(f"{config.raw_config}\n")
+        iran_lines = []
+        seen_result_lines = set()
+        seen_iran_lines = set()
+        locations = self.geolocator.locate_many(
+            server_ip for _, _, server_ip, _ in self.working_configs
+        )
+        unknown_locations = sum(
+            country == "ZZ" for country, _ in locations.values()
+        )
+        if unknown_locations:
+            _log(f"Geolocation unavailable for {unknown_locations} server IP(s)")
+
+        for config, latency, server_ip, exit_ip in self.working_configs:
+            country_code, _ = locations.get(server_ip, ("ZZ", "🏳️"))
+            display_name = format_config_name(country_code, server_ip, latency)
+            named_config = rewrite_config_name(
+                config.raw_config, config.protocol, display_name
+            )
+            if named_config not in seen_result_lines:
+                result_lines.append(named_config)
+                seen_result_lines.add(named_config)
+
+            if (
+                self.iran_origin_verified
+                and self.iran_registry is not None
+                and self.iran_registry.contains(exit_ip)
+                and named_config not in seen_iran_lines
+            ):
+                iran_lines.append(named_config)
+                seen_iran_lines.add(named_config)
+
+        self._atomic_write(self.output_file, "\n".join(result_lines) + "\n")
+        self._atomic_write(self.iran_file, "\n".join(iran_lines))
+
+    @staticmethod
+    def _atomic_write(path: str, content: str) -> None:
+        directory = os.path.dirname(os.path.abspath(path))
+        os.makedirs(directory, exist_ok=True)
+        temp_path = None
+        try:
+            with tempfile.NamedTemporaryFile(
+                mode="w",
+                encoding="utf-8",
+                dir=directory,
+                delete=False,
+            ) as handle:
+                temp_path = handle.name
+                handle.write(content)
+            os.replace(temp_path, path)
+        finally:
+            if temp_path and os.path.exists(temp_path):
+                os.unlink(temp_path)
 
 
 def main() -> None:

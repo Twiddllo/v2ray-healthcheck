@@ -1,11 +1,15 @@
+import http.client
+import ipaddress
 import json
 import os
 import signal
 import socket
-import struct
+import statistics
 import subprocess
 import tempfile
 import time
+import urllib.request
+from dataclasses import dataclass
 from typing import Tuple
 
 from .parser import ProxyConfig
@@ -16,12 +20,15 @@ class XrayConfigBuilder:
     def _tls_settings(proxy: ProxyConfig) -> dict:
         return {
             "serverName": proxy.sni or proxy.host or proxy.server,
-            "allowInsecure": True,
             "fingerprint": proxy.fp or "chrome",
         }
 
     @staticmethod
-    def build_config(proxy: ProxyConfig, local_port: int = 10808) -> dict:
+    def build_config(
+        proxy: ProxyConfig,
+        local_port: int = 10808,
+        http_port: int = 10809,
+    ) -> dict:
         inbound = {
             "listen": "127.0.0.1",
             "port": local_port,
@@ -35,12 +42,18 @@ class XrayConfigBuilder:
                 "destOverride": ["http", "tls"],
             },
         }
+        http_inbound = {
+            "listen": "127.0.0.1",
+            "port": http_port,
+            "protocol": "http",
+            "settings": {},
+        }
 
         outbound = XrayConfigBuilder._build_outbound(proxy)
 
         return {
             "log": {"loglevel": "error"},
-            "inbounds": [inbound],
+            "inbounds": [inbound, http_inbound],
             "outbounds": [outbound],
         }
 
@@ -101,7 +114,7 @@ class XrayConfigBuilder:
             "protocol": "vless",
             "settings": {
                 "vnext": [{
-                    "address": proxy.server,
+                    "address": proxy.resolved_ip or proxy.server,
                     "port": proxy.port,
                     "users": [{
                         "id": proxy.uuid,
@@ -120,7 +133,7 @@ class XrayConfigBuilder:
             "protocol": "vmess",
             "settings": {
                 "vnext": [{
-                    "address": proxy.server,
+                    "address": proxy.resolved_ip or proxy.server,
                     "port": proxy.port,
                     "users": [{
                         "id": proxy.uuid,
@@ -139,7 +152,7 @@ class XrayConfigBuilder:
             "protocol": "shadowsocks",
             "settings": {
                 "servers": [{
-                    "address": proxy.server,
+                    "address": proxy.resolved_ip or proxy.server,
                     "port": proxy.port,
                     "method": proxy.method or "aes-256-gcm",
                     "password": proxy.password or "",
@@ -158,7 +171,7 @@ class XrayConfigBuilder:
             "protocol": "trojan",
             "settings": {
                 "servers": [{
-                    "address": proxy.server,
+                    "address": proxy.resolved_ip or proxy.server,
                     "port": proxy.port,
                     "password": proxy.password,
                 }],
@@ -168,22 +181,37 @@ class XrayConfigBuilder:
         }
 
 
+@dataclass
+class E2ETestResult:
+    success: bool
+    latency_ms: float = -1.0
+    exit_ip: str = ""
+
+
 class XrayValidator:
+    IP_ENDPOINTS = (
+        "https://api.ipify.org",
+        "https://checkip.amazonaws.com",
+        "https://icanhazip.com",
+    )
+
     def __init__(self, xray_path: str = "xray", startup_delay: float = 0.25):
         self.xray_path = xray_path
         self.startup_delay = startup_delay
-        # All wall-clock limits are tunable from CI so the whole phase can be
-        # fitted into the workflow time budget.
         self.timeout = float(os.environ.get('XRAY_TEST_TIMEOUT', '10'))
         self.startup_timeout = float(os.environ.get('XRAY_STARTUP_TIMEOUT', '4'))
 
     def test_config_with_xray(self, proxy: ProxyConfig) -> Tuple[bool, float]:
+        result = self.test_config_e2e(proxy)
+        return result.success, result.latency_ms
+
+    def test_config_e2e(self, proxy: ProxyConfig) -> E2ETestResult:
         process = None
         config_path = None
 
         try:
-            local_port = self._find_free_port()
-            config = XrayConfigBuilder.build_config(proxy, local_port)
+            socks_port, http_port = self._find_free_ports(2)
+            config = XrayConfigBuilder.build_config(proxy, socks_port, http_port)
 
             with tempfile.NamedTemporaryFile(
                 mode='w',
@@ -207,14 +235,12 @@ class XrayValidator:
                 **popen_kwargs,
             )
 
-            if not self._wait_for_socks_startup(process, local_port):
-                return False, -1.0
+            if not self._wait_for_startup(process, (socks_port, http_port)):
+                return E2ETestResult(False)
 
-            latency = self._test_through_proxy(local_port)
-            return latency > 0, latency
-
-        except Exception:
-            return False, -1.0
+            return self._verify_proxy_egress(http_port)
+        except (OSError, ValueError, subprocess.SubprocessError):
+            return E2ETestResult(False)
         finally:
             if process is not None:
                 self._stop_process(process)
@@ -254,79 +280,75 @@ class XrayValidator:
             except subprocess.TimeoutExpired:
                 pass
 
-    def _find_free_port(self) -> int:
-        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
-            sock.bind(('127.0.0.1', 0))
-            return sock.getsockname()[1]
-
-    def _test_through_proxy(self, proxy_port: int) -> float:
-        sock = None
+    @staticmethod
+    def _find_free_ports(count: int) -> Tuple[int, ...]:
+        sockets = []
         try:
-            start_time = time.perf_counter()
-            sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-            sock.settimeout(self.timeout)
-            sock.connect(('127.0.0.1', proxy_port))
-
-            sock.sendall(b"\x05\x01\x00")
-            response = self._recv_exact(sock, 2)
-            if len(response) < 2 or response[0] != 0x05 or response[1] != 0x00:
-                return -1.0
-
-            destination = b"connectivitycheck.gstatic.com"
-            request = (
-                b"\x05\x01\x00\x03"
-                + bytes([len(destination)])
-                + destination
-                + struct.pack('>H', 80)
-            )
-            sock.sendall(request)
-
-            head = self._recv_exact(sock, 4)
-            if len(head) < 4 or head[1] != 0x00:
-                return -1.0
-            atyp = head[3]
-            if atyp == 0x01:
-                _ = self._recv_exact(sock, 6)
-            elif atyp == 0x04:
-                _ = self._recv_exact(sock, 18)
-            elif atyp == 0x03:
-                domain_length = self._recv_exact(sock, 1)
-                if len(domain_length) < 1:
-                    return -1.0
-                _ = self._recv_exact(sock, domain_length[0] + 2)
-            else:
-                return -1.0
-
-            http_request = (
-                "GET /generate_204 HTTP/1.1\r\n"
-                "Host: connectivitycheck.gstatic.com\r\n"
-                "Connection: close\r\n\r\n"
-            )
-            sock.sendall(http_request.encode())
-
-            response_data = sock.recv(4096)
-            elapsed = (time.perf_counter() - start_time) * 1000
-            if response_data.startswith(b"HTTP/1.1 204") or response_data.startswith(b"HTTP/1.0 204"):
-                return elapsed
-            return -1.0
-
-        except Exception:
-            return -1.0
+            for _ in range(count):
+                sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+                sock.bind(('127.0.0.1', 0))
+                sockets.append(sock)
+            return tuple(sock.getsockname()[1] for sock in sockets)
         finally:
-            if sock is not None:
-                try:
-                    sock.close()
-                except OSError:
-                    pass
+            for sock in sockets:
+                sock.close()
 
-    def _wait_for_socks_startup(self, process: subprocess.Popen, port: int) -> bool:
+    def _fetch_ip_through_proxy(
+        self, proxy_port: int, endpoint: str
+    ) -> Tuple[str, float]:
+        proxy_url = f"http://127.0.0.1:{proxy_port}"
+        opener = urllib.request.build_opener(
+            urllib.request.ProxyHandler(
+                {"http": proxy_url, "https": proxy_url}
+            )
+        )
+        request = urllib.request.Request(
+            endpoint,
+            headers={"User-Agent": "v2ray-healthcheck/1.0"},
+        )
+        start = time.perf_counter()
+        with opener.open(request, timeout=self.timeout) as response:
+            body = response.read(128).decode("ascii").strip()
+        observed_ip = str(ipaddress.ip_address(body))
+        return observed_ip, (time.perf_counter() - start) * 1000
+
+    def _verify_proxy_egress(self, proxy_port: int) -> E2ETestResult:
+        exit_ips = []
+        latencies = []
+        for endpoint in self.IP_ENDPOINTS:
+            for attempt in range(2):
+                try:
+                    observed_ip, latency = self._fetch_ip_through_proxy(
+                        proxy_port, endpoint
+                    )
+                    break
+                except (
+                    http.client.HTTPException,
+                    OSError,
+                    ValueError,
+                    UnicodeError,
+                ):
+                    if attempt == 1:
+                        return E2ETestResult(False)
+                    time.sleep(0.25)
+            else:
+                return E2ETestResult(False)
+            exit_ips.append(observed_ip)
+            latencies.append(latency)
+
+        if not exit_ips or len(set(exit_ips)) != 1:
+            return E2ETestResult(False)
+        return E2ETestResult(True, statistics.median(latencies), exit_ips[0])
+
+    def _wait_for_startup(
+        self, process: subprocess.Popen, ports: Tuple[int, ...]
+    ) -> bool:
         deadline = time.perf_counter() + self.startup_timeout
         time.sleep(self.startup_delay)
         while time.perf_counter() < deadline:
             if process.poll() is not None:
                 return False
-            probe = self._probe_local_port(port)
-            if probe is True:
+            if all(self._probe_local_port(port) for port in ports):
                 return True
             time.sleep(0.1)
         return False
@@ -338,13 +360,3 @@ class XrayValidator:
                 return True
         except OSError:
             return False
-
-    @staticmethod
-    def _recv_exact(sock: socket.socket, size: int) -> bytes:
-        buffer = bytearray()
-        while len(buffer) < size:
-            chunk = sock.recv(size - len(buffer))
-            if not chunk:
-                break
-            buffer.extend(chunk)
-        return bytes(buffer)

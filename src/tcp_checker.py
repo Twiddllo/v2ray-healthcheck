@@ -5,6 +5,7 @@ import ssl
 import time
 from typing import List, Tuple
 
+from .dns import getaddrinfo_with_timeout
 from .parser import ProxyConfig
 
 _TLS_SECURITY = frozenset(('tls', 'xtls', 'reality'))
@@ -58,9 +59,11 @@ class TCPPreChecker:
 
     @staticmethod
     def _needs_tls(proxy: ProxyConfig) -> bool:
+        security = (proxy.security or '').lower()
+        if security == 'reality':
+            return False
         if proxy.tls:
             return True
-        security = (proxy.security or '').lower()
         return security in _TLS_SECURITY
 
     def _tls_handshake(self, sock: socket.socket, proxy: ProxyConfig, start_time: float) -> Tuple[bool, str]:
@@ -82,15 +85,8 @@ class TCPPreChecker:
                 pass
             return False, f"SSL error: {str(exc)[:30]}"
 
-    def _resolve_targets(self, host: str, port: int) -> List[Tuple[int, Tuple[str, int]]]:
-        try:
-            results = socket.getaddrinfo(
-                host,
-                port,
-                type=socket.SOCK_STREAM,
-            )
-        except socket.gaierror:
-            return []
+    def _resolve_targets(self, host: str, port: int) -> List[Tuple[int, tuple]]:
+        results = getaddrinfo_with_timeout(host, port, self.timeout)
 
         targets: List[Tuple[int, Tuple[str, int]]] = []
         for family, _, _, _, sockaddr in results:

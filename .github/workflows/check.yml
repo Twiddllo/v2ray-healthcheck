@@ -1,20 +1,29 @@
 name: V2Ray Config Check
 
 on:
+  push:
+    branches:
+      - main
   schedule:
     - cron: '0 */2 * * *'
   workflow_dispatch:
+    inputs:
+      iran_egress:
+        description: Run on a self-hosted runner with verified Iranian egress
+        type: boolean
+        required: false
+        default: false
 
 concurrency:
   group: v2ray-config-check
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions:
   contents: write
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event_name == 'workflow_dispatch' && inputs.iran_egress && fromJSON('["self-hosted", "linux", "iran-egress"]') || 'ubuntu-latest' }}
     timeout-minutes: 55
 
     steps:
@@ -36,8 +45,13 @@ jobs:
           curl -fsSL -o /tmp/xray.zip \
             "https://github.com/XTLS/Xray-core/releases/download/${XRAY_VERSION}/Xray-linux-64.zip"
           unzip -q /tmp/xray.zip -d /tmp/xray
-          sudo install -m 755 /tmp/xray/xray /usr/local/bin/xray
-          xray version
+          mkdir -p "$RUNNER_TEMP/xray-bin"
+          install -m 755 /tmp/xray/xray "$RUNNER_TEMP/xray-bin/xray"
+          echo "$RUNNER_TEMP/xray-bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/xray-bin/xray" version
+
+      - name: Run unit and integration tests
+        run: python -m unittest discover -s tests -v
 
       - name: Run config checker
         env:
@@ -46,10 +60,10 @@ jobs:
           V2RAY_TCP_WORKERS: '128'
           V2RAY_TCP_TIMEOUT: '5'
           V2RAY_XRAY_WORKERS: '8'
-          XRAY_PATH: /usr/local/bin/xray
+          XRAY_PATH: xray
           XRAY_STARTUP_DELAY: '0.25'
           XRAY_STARTUP_TIMEOUT: '4'
-          XRAY_TEST_TIMEOUT: '10'
+          XRAY_TEST_TIMEOUT: '8'
           PYTHONUNBUFFERED: '1'
         run: python v2ray_checker.py
 
@@ -57,21 +71,14 @@ jobs:
         run: |
           set -euo pipefail
 
-          if ! grep -qE '^(vless|vmess|ss|trojan)://' result.txt; then
-            echo "No working proxy configs in result.txt; skipping commit."
-            exit 0
-          fi
-
-          if git diff --quiet -- result.txt; then
-            echo "result.txt unchanged; skipping commit."
+          git add -- result.txt iran.txt
+          if git diff --cached --quiet -- result.txt iran.txt; then
+            echo "Generated results unchanged; skipping commit."
             exit 0
           fi
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add result.txt
           git commit -m "chore: update working configs [skip ci]"
-          # Resync in case another run committed in the meantime,
-          # then push. Keep the newer remote list on conflict.
           git pull --rebase -X theirs --autostash origin "${GITHUB_REF_NAME:-main}"
           git push

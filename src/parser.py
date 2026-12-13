@@ -18,6 +18,7 @@ class ProxyConfig:
     server: str
     port: int
     raw_config: str
+    resolved_ip: Optional[str] = None
 
     uuid: Optional[str] = None
     password: Optional[str] = None

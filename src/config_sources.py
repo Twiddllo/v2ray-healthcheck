@@ -2,7 +2,8 @@
 
 import base64
 import re
-import ssl
+import time
+import urllib.error
 import urllib.request
 from typing import List, Set
 
@@ -56,15 +57,18 @@ class ConfigSourceManager:
         return configs
 
     def _fetch_source(self, url: str) -> List[str]:
-        ssl_context = ssl.create_default_context()
-        ssl_context.check_hostname = False
-        ssl_context.verify_mode = ssl.CERT_NONE
-
         headers = {'User-Agent': 'v2ray-healthcheck/1.0'}
         request = urllib.request.Request(url, headers=headers)
 
-        with urllib.request.urlopen(request, context=ssl_context, timeout=self.timeout) as response:
-            content = response.read().decode('utf-8', errors='ignore')
+        for attempt in range(2):
+            try:
+                with urllib.request.urlopen(request, timeout=self.timeout) as response:
+                    content = response.read().decode('utf-8', errors='ignore')
+                break
+            except (OSError, urllib.error.URLError):
+                if attempt == 1:
+                    raise
+                time.sleep(0.5)
 
         return self._extract_config_lines(content)
 
@@ -142,19 +146,24 @@ class ConfigSourceManager:
     def _get_config_key(config: ProxyConfig) -> str:
         if config.protocol == 'vless':
             return (
-                f"vless:{config.uuid}:{config.server}:{config.port}:"
-                f"{config.network}:{config.security}:{config.path}:{config.host}:{config.flow}"
+                f"vless:{config.uuid}:{config.server.lower()}:{config.port}:"
+                f"{config.network}:{config.security}:{config.path}:{config.host}:"
+                f"{config.sni}:{config.flow}:{config.pbk}:{config.sid}:{config.fp}"
             )
         if config.protocol == 'vmess':
             return (
-                f"vmess:{config.uuid}:{config.server}:{config.port}:"
-                f"{config.network}:{config.path}:{config.host}:{config.alter_id}"
+                f"vmess:{config.uuid}:{config.server.lower()}:{config.port}:"
+                f"{config.network}:{config.security}:{config.path}:{config.host}:"
+                f"{config.sni}:{config.alter_id}"
             )
         if config.protocol == 'ss':
-            return f"ss:{config.method}:{config.password}:{config.server}:{config.port}"
+            return (
+                f"ss:{config.method}:{config.password}:"
+                f"{config.server.lower()}:{config.port}"
+            )
         if config.protocol == 'trojan':
             return (
-                f"trojan:{config.password}:{config.server}:{config.port}:"
-                f"{config.network}:{config.path}:{config.sni}"
+                f"trojan:{config.password}:{config.server.lower()}:{config.port}:"
+                f"{config.network}:{config.path}:{config.host}:{config.sni}"
             )
         return config.raw_config.strip()

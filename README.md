@@ -1,194 +1,75 @@
 # V2Ray Config Checker
 
-A production-ready Python tool for automatically validating V2Ray proxy configurations. Features a two-phase validation pipeline for maximum efficiency and accuracy.
+Validates public VLESS, VMess, Shadowsocks, and Trojan links using Xray, preserves the existing `result.txt` output format, and writes strictly qualified Iranian-egress results to `iran.txt`.
 
-## Features
+## What the checker verifies
 
-- **Dual-Phase Validation**: TCP precheck (fast filtering) + Xray validation (accurate testing)
-- **Remote Config Sources**: Automatically fetches configs from 3 curated sources
-- **Deduplication**: Removes duplicate configurations intelligently
-- **Parallel Processing**: Tests multiple configs simultaneously for speed
-- **GitHub Actions Ready**: Fully automated checks every 20 minutes with auto-commit
-- **Protocol Support**: VLESS, VMess, Shadowsocks, Trojan
-- **Zero Dependencies**: Uses only Python standard library
+1. Fetches and deduplicates links from the configured subscription sources. HTTPS certificate verification is enabled.
+2. Uses a TCP/TLS precheck to discard unreachable servers.
+3. Pins the Xray test to a resolved server IP while retaining the configured host/SNI. Xray must start both local proxy inbounds.
+4. Sends HTTPS requests through the local Xray HTTP proxy to three independent IP-echo services. Every service must return a valid, identical IP. Failures, timeouts, or disagreement reject the configuration.
+5. Measures elapsed time for these proxied requests and stores the median as the displayed latency.
+6. Resolves the tested server IP's country using `ipwho.is`. Failed or unavailable lookups use `🏳️ ZZ`; the check itself does not depend on geolocation.
 
-## Architecture
+The generated display name is `[country flag] [country code] | [resolved server IP] | [median latency]ms`. It replaces the link fragment (or the VMess `ps` property). The checker does not create per-configuration files.
 
-### Phase 1: TCP Precheck
-- Fast network connectivity test
-- Validates DNS resolution
-- Tests TCP connection to proxy server
-- Basic SSL/TLS handshake for secure protocols
-- Filters out ~50%+ dead configs before Xray phase
-- Typical speed: 500-1000 configs/minute
+## Iranian-egress verification
 
-### Phase 2: Xray Validation
-- Full proxy connection test through Xray
-- Measures actual latency
-- Only tests configs that passed TCP precheck
-- Typical speed: 30-50 configs/minute
+The checker downloads the current RIPE NCC delegated-address feed and builds IPv4 and IPv6 networks from records assigned to `IR`. It verifies the runner's direct public egress against three independent IP-echo services. Only if those all agree on an IP inside an Iranian allocation can the runner qualify for Iran testing. A configuration is written to `iran.txt` only when its complete Xray E2E test also succeeds and all three proxied observations agree on an IP inside the same Iranian ranges.
 
-## Configuration Sources
+The GitHub-hosted runner is not an Iranian network. Its run is clearly identified in `result.txt`, and its `iran.txt` will normally be empty. To perform Iranian-origin tests, manually dispatch the workflow with **iran_egress** enabled and provide an isolated self-hosted Linux runner labeled `iran-egress` with real Iranian egress. The workflow never treats server geolocation as evidence of Iranian proxy egress. If the RIPE feed or the public-IP checks are unavailable, no configuration is added to `iran.txt`.
 
-The checker automatically fetches configs from:
+This verifies current connectivity from the runner and the observed proxy exit IP; it is not a guarantee of long-term availability, universal reachability inside Iran, censorship circumvention, or all routing/DNS behavior. The three endpoint checks are point-in-time HTTPS requests, not a long-duration stability test.
 
-1. `MatinGhanbari/v2ray-configs`
-2. `barry-far/V2ray-Config`
-3. `ebrasha/free-v2ray-public-list`
+## Running locally
 
-All sources are deduplicated before testing.
+Install Xray and run:
 
-## Installation
-
-### Local Usage
-
-1. Clone the repository:
 ```bash
-git clone https://github.com/yourusername/v2ray-config-checker
-cd v2ray-config-checker
+python3 v2ray_checker.py
 ```
 
-2. Install Xray:
-   - **Windows**: Download from [Xray-core releases](https://github.com/XTLS/Xray-core/releases)
-   - **Linux**: `wget https://github.com/XTLS/Xray-core/releases/latest/download/Xray-linux-64.zip && unzip && sudo mv xray /usr/local/bin/`
-   - **macOS**: `brew install xray`
+The checker needs outbound HTTPS access to the configured source repositories, RIPE NCC, the geolocation provider, and the IP-echo services. No Python packages beyond the standard library are required. Xray must be on `PATH` or configured with `XRAY_PATH`.
 
-3. Run the checker:
+Environment variables:
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `V2RAY_MAX_CONFIGS` | `0` | Optional cap; `0` processes all fetched links |
+| `V2RAY_DEADLINE_SECONDS` | `0` | Optional run budget; `0` has no deadline |
+| `V2RAY_TCP_WORKERS` | CPU-based, max 128 | Concurrent TCP prechecks |
+| `V2RAY_TCP_TIMEOUT` | `5` | TCP precheck timeout in seconds |
+| `V2RAY_XRAY_WORKERS` | CPU-based, max 8 | Concurrent Xray E2E tests |
+| `XRAY_PATH` | `xray` | Xray executable |
+| `XRAY_STARTUP_DELAY` | `0.25` | Delay before checking local Xray inbounds |
+| `XRAY_STARTUP_TIMEOUT` | `4` | Maximum Xray startup wait |
+| `XRAY_TEST_TIMEOUT` | `10` | Timeout for each proxied IP-echo request |
+
+Malformed links and individual network failures do not abort the whole run. Xray processes and temporary configuration files are cleaned up after each test. Proxy credentials are not printed to logs; generated result links retain their original credentials as required by the existing output format.
+
+## Outputs
+
+- `result.txt` retains the generated header followed by one working link per line, sorted by measured latency. Link names use resolved server IP, not a server-provided name.
+- `iran.txt` contains only verified Iranian-egress links, one per line, with no headers. It is emptied whenever the current run cannot establish the required conditions.
+
+Both files are written atomically. Duplicate output links are removed.
+
+## GitHub Actions
+
+`.github/workflows/check.yml` runs tests and the checker on pushes to `main`, every two hours, and on manual dispatch. The workflow installs a pinned Xray release, serializes runs, and commits changes to both result files. Generated commits use `[skip ci]` to avoid a loop. The optional `iran_egress` dispatch input selects the labeled self-hosted Iranian runner; ordinary scheduled and push runs use `ubuntu-latest`.
+
+The self-hosted runner must be isolated and trusted. It executes Xray against third-party public configurations and needs outbound internet access. No runner can be inferred or provisioned by this repository.
+
+## Tests
+
+Run the unit, mocked integration, and local Xray-core startup suite with:
+
 ```bash
-python v2ray_checker.py
+python3 -m unittest discover -s tests -v
 ```
 
-Results are saved to `result.txt`.
-
-### GitHub Actions
-
-This repository includes a GitHub Actions workflow that:
-- Runs every 20 minutes
-- Automatically tests all configs
-- Commits and pushes updated results
-- Avoids infinite loops by checking for actual changes
-
-To enable:
-1. Fork this repository
-2. Ensure GitHub Actions is enabled
-3. Workflow runs automatically on schedule
-
-## Usage
-
-### Basic Run
-```bash
-python v2ray_checker.py
-```
-
-### Output Format
-Results are saved to `result.txt` with format:
-```
-# V2Ray Config Checker Results
-# Generated: 2024-01-15 10:30:45
-# Fetched configs: 1280
-# TCP passed: 240
-# Working configs: 42
-# Phase 1 (TCP): 310.4s
-# Phase 2 (Xray): 480.7s
-# ==================================================
-
-vless://uuid@server:port?params#name
-
-vmess://base64encodedconfig
-```
-
-The header keeps run status and totals; below it, only working config links are written (one per line), sorted by latency.
-
-## Project Structure
-
-```
-.
-├── v2ray_checker.py          Main entry point
-├── src/
-│   ├── __init__.py
-│   ├── parser.py             Config URL parsing
-│   ├── tcp_checker.py        Phase 1: TCP validation
-│   ├── xray_validator.py     Phase 2: Xray validation
-│   └── config_sources.py     Remote source fetching & dedup
-├── .github/
-│   └── workflows/
-│       └── check.yml         GitHub Actions workflow
-├── result.txt                Output file (generated)
-├── requirements.txt          Dependencies (none)
-├── .gitignore
-└── README.md
-```
-
-## Development
-
-### Code Structure
-
-- **Clean, production-ready code** with minimal comments
-- **Type hints** for better IDE support
-- **Modular design** - each component has single responsibility
-- **Thread-safe** concurrent processing
-- **Graceful error handling** - continues on individual config failures
-
-### Protocol Parsers
-
-The `ConfigParser` class supports:
-- **VLESS**: `vless://uuid@host:port?params#name`
-- **VMess**: `vmess://base64json`
-- **Shadowsocks**: `ss://method:password@host:port#name`
-- **Trojan**: `trojan://password@host:port?params#name`
-
-## Performance
-
-Typical performance with modern hardware:
-
-| Phase | Speed | Config Count |
-|-------|-------|--------------|
-| Fetch & Parse | ~1000 configs/sec | N/A |
-| TCP Precheck | 500-1000 configs/min | All |
-| Xray Validation | 30-50 configs/min | TCP-passed only |
-
-Example: 1000 configs → 500 pass TCP (5 min) → 50 pass Xray (17 min) = ~22 min total
-
-## Troubleshooting
-
-### Xray Not Found
-- Ensure Xray executable is in PATH
-- On Windows, place `xray.exe` in the project directory
-- On Linux/macOS, install via package manager or place in `/usr/local/bin/`
-
-### No Configs Fetched
-- Check internet connectivity
-- Verify source URLs are accessible
-- Sources may be temporarily unavailable - checker retries automatically
-
-### Low Pass Rate
-- Source configs may be outdated
-- Network blocking may affect certain protocols
-- Consider running from different location/network
+The suite covers malformed feeds and links, IPv4/IPv6 range membership, name rewriting, output filtering, endpoint disagreement, timeouts, and local Xray-core startup for all supported protocols. It does not claim that public configurations work; live E2E outcomes are generated only by the workflow/local checker.
 
 ## License
 
-MIT License - See LICENSE file for details
-
-## Contributing
-
-Contributions welcome! Please ensure:
-- Code follows existing style
-- No external dependencies added
-- Tests pass for any changes
-- Commit messages are clear
-
-## Resources
-
-- [Xray-core Documentation](https://xtls.github.io/)
-- [VLESS Protocol](https://github.com/XTLS/VLESS)
-- [VMess Protocol](https://www.v2fly.org/)
-- [Trojan Protocol](https://trojan-gfw.github.io/)
-- [Shadowsocks](https://shadowsocks.org/)
-
-## Support
-
-For issues, feature requests, or questions:
-- Open an issue on GitHub
-- Check existing issues for solutions
-- Provide config samples (sanitized) if reporting parsing bugs
+MPL-2.0. See [LICENSE](LICENSE).
