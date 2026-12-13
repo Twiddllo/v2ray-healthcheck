@@ -57,6 +57,33 @@ class CheckerOutputTests(unittest.TestCase):
         self.assertEqual(iran.count("vless://"), 1)
         self.assertIn(named, iran)
 
+    def test_keeps_fastest_config_per_ip_or_domain_and_id(self):
+        bot = self.make_bot()
+        same_ip = ConfigParser.parse_config_line(
+            "vless://uuid-two@other.example:443?security=tls"
+        )
+        same_domain_and_id = ConfigParser.parse_config_line(
+            "vless://uuid@proxy.example:443?security=tls"
+        )
+        different = ConfigParser.parse_config_line(
+            "vless://uuid-three@unique.example:443?security=tls"
+        )
+        bot.working_configs = [
+            (self.config, 50.0, "203.0.113.8", "5.10.0.4"),
+            (same_ip, 70.0, "203.0.113.8", "5.10.0.4"),
+            (same_domain_and_id, 60.0, "203.0.113.9", "5.10.0.4"),
+            (different, 40.0, "203.0.113.10", "5.10.0.4"),
+        ]
+
+        bot.save_results()
+
+        with open(self.result_path, encoding="utf-8") as handle:
+            result = handle.read()
+        self.assertIn("# Working configs: 2", result)
+        self.assertEqual(result.count("vless://"), 2)
+        self.assertIn("uuid-three@", result)
+        self.assertNotIn("uuid-two@", result)
+
     def test_non_iranian_origin_clears_iran_file(self):
         bot = self.make_bot()
         bot.iran_registry = IranNetworkRegistry(

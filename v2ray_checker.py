@@ -1,4 +1,5 @@
 import http.client
+import ipaddress
 import os
 import random
 import tempfile
@@ -268,7 +269,38 @@ class ConfigCheckerBot:
             return None
         return config, result.latency_ms, server_ip, result.exit_ip
 
+    def _deduplicate_working_configs(self) -> None:
+        seen_ips = set()
+        seen_domain_ids = set()
+        unique_configs = []
+
+        for item in sorted(self.working_configs, key=lambda result: result[1]):
+            config, _, server_ip, _ = item
+            ip_key = ipaddress.ip_address(server_ip).compressed
+            domain_id = self._domain_config_id(config)
+            if ip_key in seen_ips or (
+                domain_id is not None and domain_id in seen_domain_ids
+            ):
+                continue
+            seen_ips.add(ip_key)
+            if domain_id is not None:
+                seen_domain_ids.add(domain_id)
+            unique_configs.append(item)
+
+        self.working_configs = unique_configs
+
+    @staticmethod
+    def _domain_config_id(config: ProxyConfig):
+        if config.uuid:
+            config_id = ("uuid", config.uuid)
+        elif config.password:
+            config_id = ("password", config.method or "", config.password)
+        else:
+            return None
+        return config.server.rstrip(".").casefold(), config_id
+
     def save_results(self) -> None:
+        self._deduplicate_working_configs()
         result_lines = [
             "# V2Ray Config Checker Results",
             f"# Generated: {time.strftime('%Y-%m-%d %H:%M:%S UTC', time.gmtime())}",

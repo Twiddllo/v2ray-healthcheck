@@ -50,10 +50,10 @@ Malformed links and individual network failures do not abort the whole run. Xray
 
 ## Outputs
 
-- `result.txt` retains the generated header followed by one working link per line, sorted by measured latency. Link names use resolved server IP, not a server-provided name.
+- `result.txt` retains the generated header followed by one working link per line, sorted by measured latency. It keeps only the fastest config for each resolved server IP and each `(domain, config ID)` pair. The ID is a UUID for VLESS/VMess, a password for Trojan, and the method/password pair for Shadowsocks. Link names use resolved server IP, not a server-provided name.
 - `iran.txt` contains only verified Iranian-egress links, one per line, with no headers. It is emptied whenever the current run cannot establish the required conditions.
 
-Both files are written atomically. Duplicate output links are removed.
+Both files are written atomically. Duplicate configs are removed from both outputs using the same uniqueness rules.
 
 ## GitHub Actions
 
@@ -69,7 +69,7 @@ Run the unit, mocked integration, and local Xray-core startup suite with:
 python3 -m unittest discover -s tests -v
 ```
 
-The suite covers malformed feeds and links, IPv4/IPv6 range membership, name rewriting, output filtering, site-check thresholds, endpoint disagreement, timeouts, and local Xray-core startup for all supported protocols. It does not claim that public configurations work; live E2E outcomes are generated only by the workflow/local checker.
+The suite covers malformed feeds and links, IPv4/IPv6 range membership, name rewriting, output filtering and deduplication, site-check thresholds, endpoint disagreement, timeouts, and local Xray-core startup for all supported protocols. It does not claim that public configurations work; live E2E outcomes are generated only by the workflow/local checker.
 
 ## License
 
