@@ -194,6 +194,14 @@ class XrayValidator:
         "https://checkip.amazonaws.com",
         "https://icanhazip.com",
     )
+    SITE_ENDPOINTS = (
+        "https://telegram.org/",
+        "https://www.instagram.com/",
+        "https://www.youtube.com/generate_204",
+        "https://www.cloudflare.com/cdn-cgi/trace",
+        "https://www.reddit.com/",
+    )
+    MIN_SITE_SUCCESSES = 4
 
     def __init__(self, xray_path: str = "xray", startup_delay: float = 0.25):
         self.xray_path = xray_path
@@ -338,7 +346,43 @@ class XrayValidator:
 
         if not exit_ips or len(set(exit_ips)) != 1:
             return E2ETestResult(False)
+        if not self._verify_site_access(proxy_port):
+            return E2ETestResult(False)
         return E2ETestResult(True, statistics.median(latencies), exit_ips[0])
+
+    def _verify_site_access(self, proxy_port: int) -> bool:
+        successes = 0
+        failures = 0
+        max_failures = len(self.SITE_ENDPOINTS) - self.MIN_SITE_SUCCESSES
+        for endpoint in self.SITE_ENDPOINTS:
+            if self._site_is_reachable_through_proxy(proxy_port, endpoint):
+                successes += 1
+                if successes >= self.MIN_SITE_SUCCESSES:
+                    return True
+            else:
+                failures += 1
+                if failures > max_failures:
+                    return False
+        return successes >= self.MIN_SITE_SUCCESSES
+
+    def _site_is_reachable_through_proxy(
+        self, proxy_port: int, endpoint: str
+    ) -> bool:
+        proxy_url = f"http://127.0.0.1:{proxy_port}"
+        opener = urllib.request.build_opener(
+            urllib.request.ProxyHandler(
+                {"http": proxy_url, "https": proxy_url}
+            )
+        )
+        request = urllib.request.Request(
+            endpoint,
+            headers={"User-Agent": "v2ray-healthcheck/1.0"},
+        )
+        try:
+            with opener.open(request, timeout=self.timeout) as response:
+                return 200 <= response.getcode() < 400
+        except (http.client.HTTPException, OSError, ValueError):
+            return False
 
     def _wait_for_startup(
         self, process: subprocess.Popen, ports: Tuple[int, ...]

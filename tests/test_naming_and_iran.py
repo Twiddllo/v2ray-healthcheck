@@ -143,8 +143,16 @@ class NamingTests(unittest.TestCase):
 
 
 class E2ETests(unittest.TestCase):
-    def test_egress_requires_three_successful_consistent_endpoint_results(self):
+    def make_validator(self, site_results=(True, True, True, True, True)):
         validator = XrayValidator()
+        outcomes = iter(site_results)
+        validator._site_is_reachable_through_proxy = (
+            lambda _port, _endpoint: next(outcomes)
+        )
+        return validator
+
+    def test_egress_requires_three_successful_consistent_endpoint_results(self):
+        validator = self.make_validator()
         observations = iter(
             (("5.10.0.2", 30.0), ("5.10.0.2", 45.0), ("5.10.0.2", 60.0))
         )
@@ -153,7 +161,7 @@ class E2ETests(unittest.TestCase):
         self.assertEqual(result, E2ETestResult(True, 45.0, "5.10.0.2"))
 
     def test_egress_fails_on_endpoint_failure_or_ip_mismatch(self):
-        validator = XrayValidator()
+        validator = self.make_validator()
         observations = iter(
             (("5.10.0.2", 30.0), ("5.10.0.2", 45.0), ("5.10.0.3", 60.0))
         )
@@ -167,7 +175,7 @@ class E2ETests(unittest.TestCase):
         self.assertFalse(validator._verify_proxy_egress(10809).success)
 
     def test_egress_retries_transient_endpoint_failure(self):
-        validator = XrayValidator()
+        validator = self.make_validator()
         calls = {}
 
         def fetch(_port, endpoint):
@@ -180,6 +188,55 @@ class E2ETests(unittest.TestCase):
         result = validator._verify_proxy_egress(10809)
         self.assertTrue(result.success)
         self.assertEqual(calls[validator.IP_ENDPOINTS[0]], 2)
+
+    def test_site_access_accepts_four_of_five_reachable_sites(self):
+        validator = XrayValidator()
+        outcomes = iter((True, False, True, True, True))
+        checked = []
+        validator._site_is_reachable_through_proxy = (
+            lambda _port, endpoint: checked.append(endpoint) or next(outcomes)
+        )
+
+        self.assertTrue(validator._verify_site_access(10809))
+        self.assertEqual(len(checked), 5)
+
+    def test_site_access_rejects_fewer_than_four_and_stops_when_impossible(self):
+        validator = XrayValidator()
+        outcomes = iter((True, False, True, False))
+        checked = []
+        validator._site_is_reachable_through_proxy = (
+            lambda _port, endpoint: checked.append(endpoint) or next(outcomes)
+        )
+
+        self.assertFalse(validator._verify_site_access(10809))
+        self.assertEqual(len(checked), 4)
+
+    def test_site_probe_accepts_success_status_and_rejects_http_error(self):
+        validator = XrayValidator()
+        response = mock.MagicMock()
+        response.getcode.return_value = 204
+        opener = mock.MagicMock()
+        opener.open.return_value.__enter__.return_value = response
+        with mock.patch(
+            "src.xray_validator.urllib.request.build_opener",
+            return_value=opener,
+        ):
+            self.assertTrue(
+                validator._site_is_reachable_through_proxy(
+                    10809, validator.SITE_ENDPOINTS[0]
+                )
+            )
+
+        opener.open.side_effect = OSError("blocked")
+        with mock.patch(
+            "src.xray_validator.urllib.request.build_opener",
+            return_value=opener,
+        ):
+            self.assertFalse(
+                validator._site_is_reachable_through_proxy(
+                    10809, validator.SITE_ENDPOINTS[0]
+                )
+            )
 
     def test_core_config_has_http_and_socks_inbounds_and_pinned_server_ip(self):
         config = ConfigParser.parse_config_line(
