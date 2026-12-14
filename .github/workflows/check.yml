@@ -71,8 +71,8 @@ jobs:
         run: |
           set -euo pipefail
 
-          git add -- result.txt iran.txt
-          if git diff --cached --quiet -- result.txt iran.txt; then
+          git add -- result.txt iran.txt split-by-port split-by-security
+          if git diff --cached --quiet -- result.txt iran.txt split-by-port split-by-security; then
             echo "Generated results unchanged; skipping commit."
             exit 0
           fi

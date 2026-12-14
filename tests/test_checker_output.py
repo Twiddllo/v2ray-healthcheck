@@ -16,6 +16,8 @@ class CheckerOutputTests(unittest.TestCase):
         self.addCleanup(self.temp_dir.cleanup)
         self.result_path = os.path.join(self.temp_dir.name, "result.txt")
         self.iran_path = os.path.join(self.temp_dir.name, "iran.txt")
+        self.port_directory = os.path.join(self.temp_dir.name, "split-by-port")
+        self.security_directory = os.path.join(self.temp_dir.name, "split-by-security")
         self.config = ConfigParser.parse_config_line(
             "vless://uuid@proxy.example:443?security=tls#old"
         )
@@ -27,6 +29,8 @@ class CheckerOutputTests(unittest.TestCase):
             max_workers=1,
             xray_workers=1,
             max_configs=1,
+            port_directory=self.port_directory,
+            security_directory=self.security_directory,
         )
         bot.geolocator.locate = lambda _ip: ("DE", "🇩🇪")
         return bot
@@ -56,6 +60,36 @@ class CheckerOutputTests(unittest.TestCase):
         self.assertIn(named, result)
         self.assertEqual(iran.count("vless://"), 1)
         self.assertIn(named, iran)
+
+    def test_saves_configs_split_by_port_and_security_and_removes_stale_groups(self):
+        bot = self.make_bot()
+        no_security = ConfigParser.parse_config_line(
+            "vmess://eyJhZGQiOiJub25lLmV4YW1wbGUiLCJwb3J0Ijo4MCwiaWQiOiJ1dWlkIiwidGxzIjoiIn0=#old"
+        )
+        self.assertIsNotNone(no_security)
+        bot.working_configs = [
+            (self.config, 40.0, "203.0.113.8", "5.10.0.4"),
+            (no_security, 50.0, "203.0.113.9", "5.10.0.5"),
+        ]
+        os.makedirs(self.port_directory)
+        os.makedirs(self.security_directory)
+        with open(os.path.join(self.port_directory, "99.txt"), "w", encoding="utf-8") as handle:
+            handle.write("stale")
+        with open(os.path.join(self.security_directory, "reality.txt"), "w", encoding="utf-8") as handle:
+            handle.write("stale")
+
+        bot.save_results()
+
+        with open(os.path.join(self.port_directory, "443.txt"), encoding="utf-8") as handle:
+            self.assertIn("vless://", handle.read())
+        with open(os.path.join(self.port_directory, "80.txt"), encoding="utf-8") as handle:
+            self.assertIn("vmess://", handle.read())
+        with open(os.path.join(self.security_directory, "tls.txt"), encoding="utf-8") as handle:
+            self.assertIn("vless://", handle.read())
+        with open(os.path.join(self.security_directory, "none.txt"), encoding="utf-8") as handle:
+            self.assertIn("vmess://", handle.read())
+        self.assertFalse(os.path.exists(os.path.join(self.port_directory, "99.txt")))
+        self.assertFalse(os.path.exists(os.path.join(self.security_directory, "reality.txt")))
 
     def test_keeps_fastest_config_per_ip_or_domain_and_id(self):
         bot = self.make_bot()

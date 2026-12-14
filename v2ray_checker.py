@@ -2,6 +2,7 @@ import http.client
 import ipaddress
 import os
 import random
+import re
 import tempfile
 import time
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
@@ -40,10 +41,14 @@ class ConfigCheckerBot:
         max_configs: Optional[int] = None,
         xray_workers: Optional[int] = None,
         iran_file: str = "iran.txt",
+        port_directory: str = "split-by-port",
+        security_directory: str = "split-by-security",
     ):
         cpu = os.cpu_count() or 4
         self.output_file = output_file
         self.iran_file = iran_file
+        self.port_directory = port_directory
+        self.security_directory = security_directory
         self.max_workers = max_workers or _env_int('V2RAY_TCP_WORKERS', min(128, max(16, cpu * 8)))
         self.xray_workers = xray_workers or _env_int('V2RAY_XRAY_WORKERS', min(8, max(2, cpu)))
         self.max_configs = max_configs if max_configs is not None else _env_int('V2RAY_MAX_CONFIGS', 0)
@@ -338,6 +343,8 @@ class ConfigCheckerBot:
         iran_lines = []
         seen_result_lines = set()
         seen_iran_lines = set()
+        configs_by_port: dict[str, List[str]] = {}
+        configs_by_security: dict[str, List[str]] = {}
         locations = self.geolocator.locate_many(
             server_ip for _, _, server_ip, _ in self.working_configs
         )
@@ -356,6 +363,14 @@ class ConfigCheckerBot:
             if named_config not in seen_result_lines:
                 result_lines.append(named_config)
                 seen_result_lines.add(named_config)
+                configs_by_port.setdefault(str(config.port), []).append(named_config)
+                security = (config.security or "none").strip().lower()
+                security = (
+                    security
+                    if re.fullmatch(r"[a-z0-9_-]+", security)
+                    else "other"
+                )
+                configs_by_security.setdefault(security, []).append(named_config)
 
             if (
                 self.iran_origin_verified
@@ -368,6 +383,40 @@ class ConfigCheckerBot:
 
         self._atomic_write(self.output_file, "\n".join(result_lines) + "\n")
         self._atomic_write(self.iran_file, "\n".join(iran_lines))
+        self._write_grouped_results(
+            self.port_directory,
+            configs_by_port,
+            lambda port: f"{port}.txt",
+            r"\d+\.txt",
+        )
+        self._write_grouped_results(
+            self.security_directory,
+            configs_by_security,
+            lambda security: f"{security}.txt",
+            r"[a-z0-9_-]+\.txt",
+        )
+
+    def _write_grouped_results(
+        self,
+        directory: str,
+        groups: dict[str, List[str]],
+        filename_for: Callable[[str], str],
+        generated_name_pattern: str,
+    ) -> None:
+        os.makedirs(directory, exist_ok=True)
+        expected_names = {filename_for(key) for key in groups}
+        for filename in os.listdir(directory):
+            if (
+                re.fullmatch(generated_name_pattern, filename)
+                and filename not in expected_names
+                and os.path.isfile(os.path.join(directory, filename))
+            ):
+                os.remove(os.path.join(directory, filename))
+        for key, lines in groups.items():
+            self._atomic_write(
+                os.path.join(directory, filename_for(key)),
+                "\n".join(lines) + "\n",
+            )
 
     @staticmethod
     def _atomic_write(path: str, content: str) -> None:

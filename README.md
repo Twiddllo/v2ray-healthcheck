@@ -52,12 +52,14 @@ Malformed links and individual network failures do not abort the whole run. Xray
 
 - `result.txt` retains the generated header followed by one working link per line, sorted by measured latency. It keeps only the fastest config for each resolved server IP and each `(domain, config ID)` pair. The ID is a UUID for VLESS/VMess, a password for Trojan, and the method/password pair for Shadowsocks. Link names use resolved server IP, not a server-provided name.
 - `iran.txt` contains only verified Iranian-egress links, one per line, with no headers. It is emptied whenever the current run cannot establish the required conditions.
+- `split-by-port/` contains one `<port>.txt` file per port represented in the working results.
+- `split-by-security/` contains one file per security value (for example `tls.txt`, `reality.txt`, and `none.txt`). Unrecognized values are grouped in `other.txt`.
 
-Both files are written atomically. Duplicate configs are removed from both outputs using the same uniqueness rules.
+All result files are written atomically. The split folders are refreshed on each run, so obsolete generated category files are removed. Duplicate configs are removed from the outputs using the same uniqueness rules.
 
 ## GitHub Actions
 
-`.github/workflows/check.yml` runs tests and the checker on pushes to `main`, every two hours, and on manual dispatch. The workflow installs a pinned Xray release, serializes runs, and commits changes to both result files. Generated commits use `[skip ci]` to avoid a loop. The optional `iran_egress` dispatch input selects the labeled self-hosted Iranian runner; ordinary scheduled and push runs use `ubuntu-latest`.
+`.github/workflows/check.yml` runs tests and the checker on pushes to `main`, every two hours, and on manual dispatch. The workflow installs a pinned Xray release, serializes runs, and commits changes to the result files and split folders. Generated commits use `[skip ci]` to avoid a loop. The optional `iran_egress` dispatch input selects the labeled self-hosted Iranian runner; ordinary scheduled and push runs use `ubuntu-latest`.
 
 The self-hosted runner must be isolated and trusted. It executes Xray against third-party public configurations and needs outbound internet access. No runner can be inferred or provisioned by this repository.
 
