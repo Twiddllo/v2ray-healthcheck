@@ -1,0 +1,3 @@
+trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@217.217.222.230:20003?sni=hk.catxstar.com&type=tcp#🇩🇪 DE | 217.217.222.230 | 545ms
+trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@sclass-c2.catcat321.com:20003?security=tls&sni=hk.catxstar.com&path=/#🇺🇸 US | 157.254.38.210 | 892ms
+trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@144.48.80.235:20003/?type=tcp&security=tls&sni=hk.catxstar.com#🇯🇵 JP | 144.48.80.235 | 1611ms
