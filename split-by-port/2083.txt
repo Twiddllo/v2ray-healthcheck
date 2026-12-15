@@ -1,1 +1,1 @@
-vless://cf9b375b-0eff-4762-b312-1ed73c051940@cf.meiqiu816.top:2083?fp=chrome&host=cf.meiqiu816.top&path=%2Fcfws&security=tls&sni=cf.meiqiu816.top&type=ws#🇺🇸 US | 104.21.94.139 | 739ms
+vless://cf9b375b-0eff-4762-b312-1ed73c051940@cf.meiqiu816.top:2083?fp=chrome&host=cf.meiqiu816.top&path=%2Fcfws&security=tls&sni=cf.meiqiu816.top&type=ws#🇺🇸 US | 172.67.136.139 | 810ms
