@@ -1,3 +1,1 @@
-vless://cf9b375b-0eff-4762-b312-1ed73c051940@cf.meiqiu816.top:2083?fp=chrome&host=cf.meiqiu816.top&path=%2Fcfws&security=tls&sni=cf.meiqiu816.top&type=ws#🇺🇸 US | 104.21.94.139 | 403ms
-vless://173907f5-28ee-40da-a822-947394bc1193@94.183.209.17:2083?security=tls&type=xhttp&path=%2F&alpn=h2%2Ch3%2Chttp%2F1.1&sni=newmama2.baklajann.ru&fp=firefox&mode=auto#🇵🇱 PL | 94.183.209.17 | 625ms
-vless://b56a7590-d6fc-461f-8bbf-bbaa02e33747@tajomk.co.uk:2083?security=reality&encryption=none&pbk=5vA8j4TqM3oC_Y0ot3ZM5ZtvGAm2y6xWKtwgFi7fhXU&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=tajomk.co.uk&sid=8f1672adae6b9a11#🇹🇷 TR | 185.71.219.45 | 889ms
+vless://b56a7590-d6fc-461f-8bbf-bbaa02e33747@tajomk.co.uk:2083?security=reality&encryption=none&pbk=5vA8j4TqM3oC_Y0ot3ZM5ZtvGAm2y6xWKtwgFi7fhXU&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=tajomk.co.uk&sid=8f1672adae6b9a11#🇹🇷 TR | 185.71.219.45 | 5602ms
