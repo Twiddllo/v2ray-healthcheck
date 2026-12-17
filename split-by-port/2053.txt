@@ -1,8 +1,2 @@
-vless://b52f332a-b1d6-4f65-bfd2-3c3568f68ca0@74.208.55.79:2053?fp=safari&path=%2F&pbk=uJFFIQoLQDAx8qUhwptf0Z1ZyO6qukNTo9b1asj1Wk0&security=reality&sid=792f4a18f25a3fdb&sni=www.apple.com&type=tcp#🇺🇸 US | 74.208.55.79 | 342ms
-vless://54e63e71-e69e-4955-ad51-20b8dcb23587@66.70.179.198:2053?security=reality&type=tcp&packetEncoding=xudp&sni=www.google.com&fp=chrome&sid=d9706edfd06bbdd1&pbk=M4KMy1H25lBtgDaONRFg-p9bdDieF8a_8EruTljF5yU&encryption=none#🇨🇦 CA | 66.70.179.198 | 349ms
-vless://02974d2b-518f-4f95-91cc-b145b6e4805e@89.163.239.238:2053?fp=chrome&pbk=vZmTxEoOhD-VAACucx2KmzWaKlYyXdkkUUv0RzlDsgo&security=reality&sid=2fa414c6dd1189db&sni=www.apple.com&spx=/&type=tcp#🇩🇪 DE | 89.163.239.238 | 628ms
-vless://d29d7c7e-3dc0-4f21-9861-501ffbf936ae@208.69.78.217:2053?fp=chrome&path=%2F&pbk=Axg7f-wXfe0YQq6KnaJtVEdDzuJo5IMbFA_vIPi-XTU&security=reality&sid=e5bf7369f94cab43&sni=www.apple.com&type=tcp#🇨🇭 CH | 208.69.78.217 | 705ms
-vless://06184d34-c8c0-403b-9df7-f5cbd865650f@57.131.38.163:2053?fp=firefox&path=%2F&pbk=r0dikfj3S7_pyyxCvciNVDIlCHhM3JUgWbqCOOeAIVI&security=reality&sid=26add55edd7d1e11&sni=www.cloudflare.com&type=raw#🇮🇹 IT | 57.131.38.163 | 707ms
-vless://9958519e-fd0b-4e73-8169-68d807f35c69@54.37.136.194:2053?pbk=pm3ipyg_kGjvoIz3_y1nm4BnrknM6JevsjKPv9kgWw8&security=reality&sid=c11f8da39d01266b&sni=www.apple.com&type=tcp#🇵🇱 PL | 54.37.136.194 | 786ms
-vless://e7109e79-7211-445a-a8e5-8a2c914bee9c@46.250.250.149:2053?fp=ios&pbk=zitRNbwTR9MOToLwIhWjBsSfPD1h4ZJqOXLaLq_anGE&security=reality&sid=1ae3e2a180b2e0f8&sni=www.cloudflare.com&type=tcp#🇯🇵 JP | 46.250.250.149 | 1213ms
-ss://MjAyMi1ibGFrZTMtYWVzLTEyOC1nY206RTVXKzBzaXhCSXNjdklZOW5wL2Jwdz09OmNDSkNZNFc2K3VLckZBWTlvdjkyV3c9PQ==@185.93.68.214:2053#🇹🇷 TR | 185.93.68.214 | 1649ms
+ss://MjAyMi1ibGFrZTMtYWVzLTEyOC1nY206RTVXKzBzaXhCSXNjdklZOW5wL2Jwdz09OmNDSkNZNFc2K3VLckZBWTlvdjkyV3c9PQ@185.93.68.214:2053#🇹🇷 TR | 185.93.68.214 | 820ms
+vless://319d5ffb-57e8-4bbd-ac0c-5d55d0c253de@47.80.19.173:2053?flow=xtls-rprx-vision&fp=random&host=gateway.icloud.com&pbk=DfFU5OG93GxB1x25Dl2BTkxKsBTFF4Su4PXYPbYvmms&security=reality&sid=3c4041d3&sni=gateway.icloud.com&type=tcp#🇰🇷 KR | 47.80.19.173 | 1122ms

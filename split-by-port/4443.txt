@@ -1,2 +1,1 @@
-vless://d300b913-0df9-47f9-a3eb-fec6bb879872@57.129.131.200:4443#🇬🇧 GB | 57.129.131.200 | 442ms
-vmess://eyJ2IjoiMiIsInBzIjoi8J+HqfCfh6ogREUgfCAxNzguMTA1LjE4MC4xNDIgfCA3NTltcyIsImFkZCI6IjE3OC4xMDUuMTgwLjE0MiIsInBvcnQiOiI0NDQzIiwiaWQiOiJiOTllMjFlYS1kZWY2LTQ2NDUtYWU1Yi1hMzA0ZjkwNmYzMmIiLCJhaWQiOiIwIiwic2N5IjoiYXV0byIsIm5ldCI6InRjcCIsInR5cGUiOiJub25lIiwidGxzIjoiIiwic25pIjoiIiwiYWxwbiI6IiIsImZwIjoiIiwiaW5zZWN1cmUiOiIwIiwidmNuIjoiIiwicGNzIjoiIn0=
+vless://d300b913-0df9-47f9-a3eb-fec6bb879872@57.129.131.200:4443?security=none&type=tcp#🇬🇧 GB | 57.129.131.200 | 394ms
