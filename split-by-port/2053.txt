@@ -1,2 +1,0 @@
-ss://MjAyMi1ibGFrZTMtYWVzLTEyOC1nY206RTVXKzBzaXhCSXNjdklZOW5wL2Jwdz09OmNDSkNZNFc2K3VLckZBWTlvdjkyV3c9PQ@185.93.68.214:2053#🇹🇷 TR | 185.93.68.214 | 820ms
-vless://319d5ffb-57e8-4bbd-ac0c-5d55d0c253de@47.80.19.173:2053?flow=xtls-rprx-vision&fp=random&host=gateway.icloud.com&pbk=DfFU5OG93GxB1x25Dl2BTkxKsBTFF4Su4PXYPbYvmms&security=reality&sid=3c4041d3&sni=gateway.icloud.com&type=tcp#🇰🇷 KR | 47.80.19.173 | 1122ms
