@@ -1,2 +1,2 @@
-vless://fbe22815-0718-4eae-816f-e91c67d15b54@191.217.215.228:2096?path=/cdn/v3/live&security=tls&encryption=none&insecure=0&host=st3b6e5.rumedia-cdn.com&fp=chrome&type=ws&allowInsecure=0&sni=st3b6e5.rumedia-cdn.com#🏳️ ZZ | 191.217.215.228 | 847ms
-vless://fbe22815-0718-4eae-816f-e91c67d15b54@185.125.50.21:2096?path=/cdn/v3/live&security=tls&encryption=none&insecure=0&fp=chrome&type=ws&allowInsecure=0&sni=st3b6e5.rumedia-cdn.com#🏳️ ZZ | 185.125.50.21 | 5886ms
+vless://fbe22815-0718-4eae-816f-e91c67d15b54@185.125.50.21:2096?path=/cdn/v3/live&security=tls&alpn=http/1.1&encryption=none&insecure=0&host=st3b6e5.rumedia-cdn.com&fp=chrome&type=ws&allowInsecure=0&sni=st3b6e5.rumedia-cdn.com#🏳️ ZZ | 185.125.50.21 | 742ms
+vless://fbe22815-0718-4eae-816f-e91c67d15b54@191.217.215.228:2096?path=/cdn/v3/live&security=tls&encryption=none&insecure=0&fp=chrome&type=ws&allowInsecure=0&sni=st3b6e5.rumedia-cdn.com#🏳️ ZZ | 191.217.215.228 | 746ms

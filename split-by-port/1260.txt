@@ -1,0 +1,1 @@
+vless://fa95793c-2bf4-4286-953c-ada3f7623edb@p1real4.greewebservices.ir:1260?security=reality&encryption=none&pbk=xQnXh5EfPDhcEBB7rRiLca33GYrMEeUa35domLL_yA8&headerType=&fp=chrome&type=tcp&sni=play.googleapis.com&sid=9b60d3#🏳️ ZZ | 131.123.42.80 | 969ms
