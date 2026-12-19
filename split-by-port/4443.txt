@@ -1,2 +1,1 @@
-vless://d300b913-0df9-47f9-a3eb-fec6bb879872@57.129.131.200:4443?security=none&type=tcp#🇬🇧 GB | 57.129.131.200 | 471ms
-vless://8182a5f5-f32c-47de-ac38-010e8681d7cb@85.192.27.148:4443?security=reality&encryption=none&pbk=uoFkJ8hQdQaFr2H2xyDhVwnQQrm5kEwcliY8J_IPiEE&headerType=&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=api-maps.yandex.ru&sid=3f645109a2aeec5c#🏳️ ZZ | 85.192.27.148 | 809ms
+vless://d300b913-0df9-47f9-a3eb-fec6bb879872@57.129.131.200:4443?security=none&type=tcp&sni=57.129.131.200#🇬🇧 GB | 57.129.131.200 | 461ms
