@@ -1,1 +1,1 @@
-vless://11b8205b-0c7a-4d53-afcb-f2f06b8b9fdf@5.231.240.131:2087?encryption=none&flow=xtls-rprx-vision&fp=chrome&pbk=3RUgfhmxVJRfeVCXTaS2wsCR1mkAQoMUP_2_rXktYX4&security=reality&sid=9f3c71a2b8d4e5f6&sni=storage.yandex.ru&type=tcp#🏳️ ZZ | 5.231.240.131 | 1003ms
+trojan://sshs8_6481354771@86.38.247.109:2087?sni=ul-singapore1.09vpn.com&type=tcp#🏳️ ZZ | 86.38.247.109 | 1069ms
