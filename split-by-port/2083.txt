@@ -1,2 +1,1 @@
-vless://cf9b375b-0eff-4762-b312-1ed73c051940@cf.meiqiu816.top:2083?encryption=none&security=tls&sni=cf.meiqiu816.top&fp=chrome&type=ws&host=cf.meiqiu816.top&path=%2Fcfws#🏳️ ZZ | 104.21.94.139 | 1608ms
-vless://b56a7590-d6fc-461f-8bbf-bbaa02e33747@tajomk.co.uk:2083?encryption=none&flow=xtls-rprx-vision&type=tcp&headerType=none&security=reality&fp=chrome&sni=tajomk.co.uk&pbk=5vA8j4TqM3oC_Y0ot3ZM5ZtvGAm2y6xWKtwgFi7fhXU&sid=8f1672adae6b9a11#🏳️ ZZ | 64.49.13.213 | 5249ms
+vless://b56a7590-d6fc-461f-8bbf-bbaa02e33747@tajomk.co.uk:2083?encryption=none&flow=xtls-rprx-vision&type=tcp&headerType=none&security=reality&fp=chrome&sni=tajomk.co.uk&pbk=5vA8j4TqM3oC_Y0ot3ZM5ZtvGAm2y6xWKtwgFi7fhXU&sid=8f1672adae6b9a11#🏳️ ZZ | 64.49.13.214 | 4681ms
