@@ -4,11 +4,11 @@ Validates public VLESS, VMess, Shadowsocks, and Trojan links using Xray, preserv
 
 ## What the checker verifies
 
-1. Fetches and deduplicates links from the configured subscription sources. HTTPS certificate verification is enabled.
+1. Fetches and deduplicates links from the configured subscription sources, keeping only the allowed ports listed under Outputs. HTTPS certificate verification is enabled.
 2. Uses a TCP/TLS precheck to discard unreachable servers.
 3. Pins the Xray test to a resolved server IP while retaining the configured host/SNI. Xray must start both local proxy inbounds.
 4. Sends HTTPS requests through the local Xray HTTP proxy to three independent IP-echo services. Every service must return a valid, identical IP. Failures, timeouts, or disagreement reject the configuration.
-5. Requires `https://mci.ir/` to return a successful HTTP response through the proxy. It also checks Telegram, Instagram, YouTube, Cloudflare, and Reddit; at least four of those five must respond successfully for the config to appear in `result.txt`. Checks stop early once the result is determined.
+5. Requires `https://mci.ir/` to return a successful HTTP response through the proxy. Instagram, Telegram, YouTube, GitHub, Cloudflare, and Google must also all respond successfully for the config to appear in `result.txt`; one failed website check rejects the config. Checks stop early once a failure determines the result.
 6. Measures elapsed time for the proxied IP-echo requests and stores the median as the displayed latency.
 7. Resolves the tested server IP's country using `ipwho.is`. Failed or unavailable lookups use `🏳️ ZZ`; the check itself does not depend on geolocation.
 
@@ -52,6 +52,7 @@ Malformed links and individual network failures do not abort the whole run. Xray
 
 - `result.txt` retains the generated header followed by one working link per line, sorted by measured latency. It keeps only the fastest config for each resolved server IP and each `(domain, config ID)` pair. The ID is a UUID for VLESS/VMess, a password for Trojan, and the method/password pair for Shadowsocks. Link names use resolved server IP, not a server-provided name.
 - `iran.txt` contains only verified Iranian-egress links, one per line, with no headers. It is emptied whenever the current run cannot establish the required conditions.
+- Only configs on the requested ports are eligible: `80`, `81`, `82`, `83`, `88`, `443`, `444`, `3000`, `3001`, `4000`, `5000`, `5001`, `7000`, `8000`, `8001`, `8080`, `8081`, `8088`, `8443`, `8444`, `8888`, `9000`, `9090`, `9443`, `10000`, `10443`, `12443`, `14443`, `18443`, and `20443`. The filter is applied during source deduplication and again before any result file is written.
 - `split-by-port/` contains one `<port>.txt` file per port represented in the working results.
 - `split-by-security/` contains one file per security value (for example `tls.txt`, `reality.txt`, and `none.txt`). Unrecognized values are grouped in `other.txt`.
 
@@ -71,7 +72,7 @@ Run the unit, mocked integration, and local Xray-core startup suite with:
 python3 -m unittest discover -s tests -v
 ```
 
-The suite covers malformed feeds and links, IPv4/IPv6 range membership, name rewriting, output filtering and deduplication, mandatory MCI access, site-check thresholds, endpoint disagreement, timeouts, and local Xray-core startup for all supported protocols. It does not claim that public configurations work; live E2E outcomes are generated only by the workflow/local checker.
+The suite covers malformed feeds and links, IPv4/IPv6 range membership, name rewriting, output filtering and deduplication, the port allowlist, mandatory MCI access, all-six-website reachability, endpoint disagreement, timeouts, and local Xray-core startup for all supported protocols. It does not claim that public configurations work; live E2E outcomes are generated only by the workflow/local checker.
 
 ## License
 

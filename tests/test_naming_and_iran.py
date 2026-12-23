@@ -188,36 +188,48 @@ class E2ETests(unittest.TestCase):
         self.assertTrue(result.success)
         self.assertEqual(calls[validator.IP_ENDPOINTS[0]], 2)
 
-    def test_site_access_accepts_four_of_five_reachable_sites(self):
+    def test_site_endpoints_cover_all_requested_websites(self):
+        self.assertEqual(
+            XrayValidator.SITE_ENDPOINTS,
+            (
+                "https://www.instagram.com/",
+                "https://telegram.org/",
+                "https://www.youtube.com/generate_204",
+                "https://github.com/",
+                "https://www.cloudflare.com/cdn-cgi/trace",
+                "https://www.google.com/generate_204",
+            ),
+        )
+
+    def test_site_access_requires_all_six_websites(self):
         validator = XrayValidator()
-        outcomes = iter((True, False, True, True, True))
         checked = []
+
         def check(_port, endpoint):
             checked.append(endpoint)
-            if endpoint == validator.REQUIRED_SITE_ENDPOINT:
-                return True
-            return next(outcomes)
+            return True
 
         validator._site_is_reachable_through_proxy = check
 
         self.assertTrue(validator._verify_site_access(10809))
-        self.assertEqual(len(checked), 6)
-        self.assertEqual(checked[0], validator.REQUIRED_SITE_ENDPOINT)
+        self.assertEqual(
+            checked,
+            [validator.REQUIRED_SITE_ENDPOINT, *validator.SITE_ENDPOINTS],
+        )
 
-    def test_site_access_rejects_fewer_than_four_and_stops_when_impossible(self):
-        validator = XrayValidator()
-        outcomes = iter((True, False, True, False))
-        checked = []
-        def check(_port, endpoint):
-            checked.append(endpoint)
-            if endpoint == validator.REQUIRED_SITE_ENDPOINT:
-                return True
-            return next(outcomes)
+    def test_site_access_rejects_when_any_requested_website_fails(self):
+        for failed_endpoint in XrayValidator.SITE_ENDPOINTS:
+            with self.subTest(endpoint=failed_endpoint):
+                validator = XrayValidator()
 
-        validator._site_is_reachable_through_proxy = check
+                def check(_port, endpoint, failed=failed_endpoint):
+                    if endpoint == validator.REQUIRED_SITE_ENDPOINT:
+                        return True
+                    return endpoint != failed
 
-        self.assertFalse(validator._verify_site_access(10809))
-        self.assertEqual(len(checked), 5)
+                validator._site_is_reachable_through_proxy = check
+
+                self.assertFalse(validator._verify_site_access(10809))
 
     def test_site_access_rejects_config_when_mci_is_unreachable(self):
         validator = XrayValidator()

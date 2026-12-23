@@ -31,6 +31,30 @@ class ParsingTests(unittest.TestCase):
         self.assertEqual(len(configs), 1)
         self.assertEqual(configs[0].server, "proxy.example")
 
+    def test_deduplication_keeps_only_requested_ports(self):
+        expected_ports = {
+            80, 81, 82, 83, 88, 443, 444,
+            3000, 3001, 4000, 5000, 5001, 7000,
+            8000, 8001, 8080, 8081, 8088, 8443, 8444, 8888,
+            9000, 9090, 9443, 10000, 10443, 12443,
+            14443, 18443, 20443,
+        }
+        lines = [
+            f"vless://uuid-{port}@proxy.example:{port}?security=tls"
+            for port in sorted(expected_ports)
+        ]
+        lines.extend(
+            (
+                "vless://uuid-22@proxy.example:22?security=tls",
+                "vless://uuid-8388@proxy.example:8388?security=tls",
+            )
+        )
+
+        configs = ConfigSourceManager().deduplicate(lines)
+
+        self.assertEqual(len(configs), len(expected_ports))
+        self.assertEqual({config.port for config in configs}, expected_ports)
+
     def test_deduplication_keeps_distinct_reality_keys(self):
         manager = ConfigSourceManager()
         configs = manager.deduplicate(

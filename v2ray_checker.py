@@ -9,7 +9,7 @@ from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from dataclasses import replace
 from typing import Callable, List, Optional, Tuple, TypeVar
 
-from src.config_sources import ConfigSourceManager
+from src.config_sources import ALLOWED_PORTS, ConfigSourceManager
 from src.iran_networks import IranNetworkRegistry, verify_iranian_origin
 from src.naming import GeoLocator, format_config_name, resolve_server_ip, rewrite_config_name
 from src.parser import ProxyConfig
@@ -113,7 +113,7 @@ class ConfigCheckerBot:
 
         random.shuffle(configs)
 
-        _log(f"\nTotal configs after deduplication: {len(configs)}")
+        _log(f"\nTotal configs after deduplication and port filtering: {len(configs)}")
 
         _log("\nPhase 1: TCP precheck")
         _log("-" * 60)
@@ -305,6 +305,9 @@ class ConfigCheckerBot:
         return config.server.rstrip(".").casefold(), config_id
 
     def save_results(self) -> None:
+        self.working_configs = [
+            item for item in self.working_configs if item[0].port in ALLOWED_PORTS
+        ]
         self._deduplicate_working_configs()
         result_lines = [
             "# V2Ray Config Checker Results",

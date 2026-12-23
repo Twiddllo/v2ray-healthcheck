@@ -11,6 +11,16 @@ from .parser import ConfigParser, ProxyConfig
 
 _CONFIG_LINE = re.compile(r'^(vless|vmess|ss|trojan)://', re.IGNORECASE)
 
+ALLOWED_PORTS = frozenset(
+    {
+        80, 81, 82, 83, 88, 443, 444,
+        3000, 3001, 4000, 5000, 5001, 7000,
+        8000, 8001, 8080, 8081, 8088, 8443, 8444, 8888,
+        9000, 9090, 9443, 10000, 10443, 12443,
+        14443, 18443, 20443,
+    }
+)
+
 
 class ConfigSourceManager:
     SOURCES = [
@@ -120,7 +130,7 @@ class ConfigSourceManager:
 
             try:
                 config = self.parser.parse_config_line(normalized_raw)
-                if not config:
+                if not config or config.port not in ALLOWED_PORTS:
                     continue
 
                 key = self._get_config_key(config)

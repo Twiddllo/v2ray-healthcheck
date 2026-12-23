@@ -91,6 +91,33 @@ class CheckerOutputTests(unittest.TestCase):
         self.assertFalse(os.path.exists(os.path.join(self.port_directory, "99.txt")))
         self.assertFalse(os.path.exists(os.path.join(self.security_directory, "reality.txt")))
 
+    def test_results_exclude_ports_outside_allowlist(self):
+        bot = self.make_bot()
+        disallowed = ConfigParser.parse_config_line(
+            "vless://uuid-disallowed@proxy.example:8388?security=tls"
+        )
+        bot.iran_origin_verified = True
+        bot.iran_registry = IranNetworkRegistry(
+            [IPv4Network("5.10.0.0/24")]
+        )
+        bot.working_configs = [
+            (self.config, 40.0, "203.0.113.8", "5.10.0.4"),
+            (disallowed, 30.0, "203.0.113.9", "5.10.0.5"),
+        ]
+
+        bot.save_results()
+
+        with open(self.result_path, encoding="utf-8") as handle:
+            result = handle.read()
+        with open(self.iran_path, encoding="utf-8") as handle:
+            iran = handle.read()
+        self.assertEqual(result.count("vless://"), 1)
+        self.assertEqual(iran.count("vless://"), 1)
+        self.assertNotIn("uuid-disallowed", result)
+        self.assertNotIn("uuid-disallowed", iran)
+        self.assertTrue(os.path.exists(os.path.join(self.port_directory, "443.txt")))
+        self.assertFalse(os.path.exists(os.path.join(self.port_directory, "8388.txt")))
+
     def test_keeps_fastest_config_per_ip_or_domain_and_id(self):
         bot = self.make_bot()
         same_ip = ConfigParser.parse_config_line(

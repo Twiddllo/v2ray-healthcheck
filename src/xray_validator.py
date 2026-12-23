@@ -195,14 +195,14 @@ class XrayValidator:
         "https://icanhazip.com",
     )
     SITE_ENDPOINTS = (
-        "https://telegram.org/",
         "https://www.instagram.com/",
+        "https://telegram.org/",
         "https://www.youtube.com/generate_204",
+        "https://github.com/",
         "https://www.cloudflare.com/cdn-cgi/trace",
-        "https://www.reddit.com/",
+        "https://www.google.com/generate_204",
     )
     REQUIRED_SITE_ENDPOINT = "https://mci.ir/"
-    MIN_SITE_SUCCESSES = 4
 
     def __init__(self, xray_path: str = "xray", startup_delay: float = 0.25):
         self.xray_path = xray_path
@@ -357,19 +357,10 @@ class XrayValidator:
         ):
             return False
 
-        successes = 0
-        failures = 0
-        max_failures = len(self.SITE_ENDPOINTS) - self.MIN_SITE_SUCCESSES
         for endpoint in self.SITE_ENDPOINTS:
-            if self._site_is_reachable_through_proxy(proxy_port, endpoint):
-                successes += 1
-                if successes >= self.MIN_SITE_SUCCESSES:
-                    return True
-            else:
-                failures += 1
-                if failures > max_failures:
-                    return False
-        return successes >= self.MIN_SITE_SUCCESSES
+            if not self._site_is_reachable_through_proxy(proxy_port, endpoint):
+                return False
+        return True
 
     def _site_is_reachable_through_proxy(
         self, proxy_port: int, endpoint: str
