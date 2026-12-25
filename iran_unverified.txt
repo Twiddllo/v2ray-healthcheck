@@ -24023,3 +24023,4 @@ vless://3db6c312-e6e2-4306-a269-3d7e79f4ad03@ger31.sarzaminshadi13.ir:1980?mode=
 vless://04cb4bd0-fc75-4fdc-9d76-d2f34bb59d5c@melipars.netbazshop.ir:54405?security=none&encryption=mlkem768x25519plus.native.0rtt.wfZxV8ylIGqMjLlRF1l3osx1lTw-RNICU0vO-miyJ0k&headerType=http&type=tcp
 vless://a06aeb69-4a80-4932-9d55-33be215c7ffd@itr.vipvirtualnet.eu:8082?mode=auto&path=%2FOx-Secure&security=tls&alpn=h2%2Chttp%2F1.1%2Ch3&encryption=none&extra=%7B%22mode%22%3A%22auto%22%2C%22xPaddingBytes%22%3A%22100-1000%22%7D&insecure=0&host=itr.vipvirtualnet.eu&fp=chrome&type=xhttp&allowInsecure=0&sni=hxo.vipvirtualnet.eu
 vless://e3c89e11-19ae-4464-bc3e-2dcefada12ba@op.morafest.com:26448?type=tcp&flow=xtls-rprx-vision&headerType=none&sni=op.morafest.com&encryption=none&allowInsecure=0&alpn=http%2F1.1&security=tls&fp=firefox&insecure=0
+ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpmTTdGYkQ4VFJ1ODlUc3dBanBzSzZ5aDhPWEs4dDh5Xw==@octpus.qavmuk.ir:2095
