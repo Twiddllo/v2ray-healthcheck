@@ -1,23 +1,23 @@
 {
-  "versionCode": 20001,
-  "versionName": "2.0.1",
+  "versionCode": 20002,
+  "versionName": "2.0.2",
   "packageName": "io.twiddllo.smartvpn",
   "developer": "Twiddllo",
   "minSdk": 29,
-  "publishedAt": "2026-12-25T11:40:49Z",
-  "apkSha256": "52c8c8bd7e9d727c6f21de3a758837672f046faa0dc0a73c10bb7faaa004819d",
-  "apkSizeBytes": 135696376,
+  "publishedAt": "2026-12-26T03:58:46Z",
+  "apkSha256": "8806f3ab618422abd685ba64eb5864ee9e7fa21d416644288cff654fa872adbe",
+  "apkSizeBytes": 135713344,
   "apkParts": [
     {
-      "url": "https://raw.githubusercontent.com/Twiddllo/v2ray-healthcheck/main/app-updates/Twidd-Smart-VPN-v2.0.1.part00",
+      "url": "https://raw.githubusercontent.com/Twiddllo/v2ray-healthcheck/main/app-updates/Twidd-Smart-VPN-v2.0.2.part00",
       "sizeBytes": 70000000,
-      "sha256": "234a9fd43e5b1024a2e0d46c83a1cdacf57adf97b1dcd5fdd8c07f7e62e7755b"
+      "sha256": "c10d4e901159ed8d16a93be6746c06dc46c7b6fe1eb8aec45ce51e97903c0a00"
     },
     {
-      "url": "https://raw.githubusercontent.com/Twiddllo/v2ray-healthcheck/main/app-updates/Twidd-Smart-VPN-v2.0.1.part01",
-      "sizeBytes": 65696376,
-      "sha256": "d28959f948fce4b731bf050f93aae0c7942ac2fe363deb7879153f8b9e2e666f"
+      "url": "https://raw.githubusercontent.com/Twiddllo/v2ray-healthcheck/main/app-updates/Twidd-Smart-VPN-v2.0.2.part01",
+      "sizeBytes": 65713344,
+      "sha256": "a3ef8233d23f1d4755ba7c91e161043c91ef477c28b2aa62b46d3db02f1707e2"
     }
   ],
-  "releaseNotes": "Added optional Telegram Proxy (MTProto relay with automatic health checks and proxy switching) and an in-app GitHub update checker/installer."
+  "releaseNotes": "Adds automatic verified-config sync: after a verified public server connects, the app saves its working config and success count on the backend, and the backend publishes verified.txt to GitHub. The backend connection is preconfigured (no manual setup), and existing private/Telegram/updater features are preserved."
 }
