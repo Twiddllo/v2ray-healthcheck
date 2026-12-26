@@ -16,4 +16,3 @@ All V2Ray/Xray configuration outputs live here.
 
 Raw base URL: `https://raw.githubusercontent.com/Twiddllo/v2ray-healthcheck/main/configs/`
 
-Do not edit generated files manually; workflows and the backend refresh them automatically.
