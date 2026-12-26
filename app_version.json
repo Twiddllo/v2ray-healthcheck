@@ -1,23 +1,23 @@
 {
-  "versionCode": 20002,
-  "versionName": "2.0.2",
+  "versionCode": 20003,
+  "versionName": "2.0.3",
   "packageName": "io.twiddllo.smartvpn",
   "developer": "Twiddllo",
   "minSdk": 29,
-  "publishedAt": "2026-12-26T03:58:46Z",
-  "apkSha256": "8806f3ab618422abd685ba64eb5864ee9e7fa21d416644288cff654fa872adbe",
-  "apkSizeBytes": 135713344,
+  "publishedAt": "2026-12-26T04:13:00Z",
+  "apkSha256": "ffbbad0980a27b5d76db9048a050d1f270e40365474c2dcc2a0508baa55b716f",
+  "apkSizeBytes": 135695296,
   "apkParts": [
     {
-      "url": "https://raw.githubusercontent.com/Twiddllo/v2ray-healthcheck/main/app-updates/Twidd-Smart-VPN-v2.0.2.part00",
+      "url": "https://raw.githubusercontent.com/Twiddllo/v2ray-healthcheck/main/app-updates/Twidd-Smart-VPN-v2.0.3.part00",
       "sizeBytes": 70000000,
-      "sha256": "c10d4e901159ed8d16a93be6746c06dc46c7b6fe1eb8aec45ce51e97903c0a00"
+      "sha256": "2b8dfd118886c0cf972ba5b366f0aaae7dcfec69b83bacbf2c7399d292122325"
     },
     {
-      "url": "https://raw.githubusercontent.com/Twiddllo/v2ray-healthcheck/main/app-updates/Twidd-Smart-VPN-v2.0.2.part01",
-      "sizeBytes": 65713344,
-      "sha256": "a3ef8233d23f1d4755ba7c91e161043c91ef477c28b2aa62b46d3db02f1707e2"
+      "url": "https://raw.githubusercontent.com/Twiddllo/v2ray-healthcheck/main/app-updates/Twidd-Smart-VPN-v2.0.3.part01",
+      "sizeBytes": 65695296,
+      "sha256": "df21658b1d72814b3bbff49e1050307788c8d65e67e869ca61fb45b4cb049dc9"
     }
   ],
-  "releaseNotes": "Adds automatic verified-config sync: after a verified public server connects, the app saves its working config and success count on the backend, and the backend publishes verified.txt to GitHub. The backend connection is preconfigured (no manual setup), and existing private/Telegram/updater features are preserved."
+  "releaseNotes": "Filters Bypass now mirrors Serverless-for-Iran: it starts the exact upstream v68 direct-routing config and verifies only the core and local proxy on 127.0.0.1:10808. It no longer checks Google or YouTube (or any external site), so the mode is not marked limited/failed because those destinations are blocked or sanctioned. Existing verified-config reporting and all other modes are unchanged."
 }
