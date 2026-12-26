@@ -18366,8 +18366,6 @@ vless://23e1479d-81ff-4cfd-bfd0-4cb59cd8716d@45.82.138.225:700?type=grpc&encrypt
 vless://f0b49383-0623-44e5-a75c-09974e9b7a20@94.101.180.154:555?security=none&encryption=none&headerType=none&type=tcp
 vless://f0b49383-0623-44e5-a75c-09974e9b7a20@94.101.180.154:555?security=none&type=tcp&headerType=&path=&host=
 vless://ab6dbbab-4825-4103-8167-3b6cdad3a750@217.198.190.8:443?security=none&encryption=none&host=speedtest.net&headerType=http&type=tcp
-vless://49362804-fa91-4c69-bda0-fa92237cf8c3@meli.ertebatgoostar.ir:2096?security=none&encryption=none&headerType=http&type=tcp
-vless://c3044a8b-d638-6763-359a-3b36da85c81d@meli.ertebatgoostar.ir:2096?security=none&encryption=none&host=telewebion.ir&headerType=http&type=tcp&sni=135.125.102.207
 vless://ba9f75ec-d443-4985-b41a-022ff7a14331@2.144.2.146:24162?type=tcp&security=none
 vless://5826fd26-a05d-782a-3bdd-627e54119867@85.133.249.75:58160?security=none&encryption=none&host=myket.ir&headerType=http&type=tcp
 vless://5826fd07-817c-590b-1afc-435f7530b969@85.133.214.152:443?security=no
@@ -23087,7 +23085,6 @@ vless://3c290e7c-d54a-41f6-bd29-19359aafa993@tu1.fluxzone.ir:3020?security=tls&e
 vless://e9a36535-5426-4d6d-8010-55136b0e4945@inexall.cloudvipgamefall.ir:8080?security=tls&encryption=none&headerType=http&fp=chrome&type=tcp&allowInsecure=0&sni=newnexip1.nexvpnfun.com
 vmess://ew0KICAidiI6ICIyIiwNCiAgInBzIjogIlx1RDgzQ1x1RERGOVx1RDgzQ1x1RERGNyBARklYUElOR0JvdCIsDQogICJhZGQiOiAiT1BFTi56cXBtLmlyIiwNCiAgInBvcnQiOiAiNjA2NCIsDQogICJpZCI6ICJiZjBhM2VkNC0yYzY3LTQzN2EtOWNiMC1jMTZiYWI5MTdlYWQiLA0KICAiYWlkIjogIjAiLA0KICAic2N5IjogImF1dG8iLA0KICAibmV0IjogInRjcCIsDQogICJ0eXBlIjogIm5vbmUiLA0KICAidGxzIjogIiIsDQogICJzbmkiOiAiIiwNCiAgImFscG4iOiAiIiwNCiAgImZwIjogIiIsDQogICJpbnNlY3VyZSI6ICIwIiwNCiAgInZjbiI6ICIiLA0KICAicGNzIjogIiINCn0=
 vless://3bbca36a-322f-4ca1-8222-a6a383042ede@ir.irxp.net:8080?encryption=none&fp=chrome&headerType=http&host=zula.ir&path=%2F&pbk=d0qkTgXa4mvF0k3ryK_ySYR5_c2tGxsQJszIB3135jk&security=reality&sid=74c0&sni=www.aparat.com&spx=%2F6b0d62851d52630&support-x25519mlkem768=true&type=tcp
-vless://91444d4a-c055-4cde-9c3a-bdb4926962bd@5.200.65.116:65535?mode=auto&path=%2F&security=reality&encryption=none&extra=%7B%22mode%22%3A%22auto%22%2C%22xPaddingBytes%22%3A%22100-1000%22%7D&pbk=XoLZASjJKomBOqlmbj1jGc73IJawDoITYus35Tz5zCw&fp=chrome&spx=%2F72f061d2fb83cd9&type=xhttp&sni=www.amazonaws-china.com&sid=154f7c386fec
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpJMmFfTlNPTmVWT2llX1h3SXY2bk5zNWFacnFGcEdnTQ@89.47.201.125:6464?
 vless://b5b9932e-6f86-4478-9751-464e76cffebf@ir.codmaxx.ir:443?path=%2Fvideo&security=tls&encryption=none&insecure=0&host=ir.codmaxx.ir&fp=chrome&type=ws&allowInsecure=0&sni=ir.codmaxx.ir
 vless://c8bbe725-3a23-49c8-b531-90422ea7a12e@apex.nexulio.ir:12747?security=reality&encryption=mlkem768x25519plus.native.0rtt.Muy04OaZw42Le3A3EQYwehc1NDEvQy72hSNFrltGM1E&pbk=wtjI9tYUuQxxkbUVIehfFG48HAyV-Yfi052tr9VDTVg&headerType=none&fp=chrome&type=tcp&sni=aparat.com&sid=918d4fedaacee634
@@ -23095,3 +23092,5 @@ ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpUeEQ0QVdYeV9hbm94dElfSkVnSDFLZWpVNUZVT1gxcg%
 vless://b5b9932e-6f86-4478-9751-464e76cffebf@ts1.tazvek.ir:3131?path=live&security=tls&encryption=none&insecure=0&host=tls.codmaxx.ir&fp=chrome&type=ws&allowInsecure=0&sni=tls.codmaxx.ir
 vless://0059ce76-b8d6-4b81-88a8-9fe63be07215@vip.black-tuunel.shop:8443?security=reality&encryption=mlkem768x25519plus.native.0rtt.LhhKv01IvgsFlta3yDriTMmPcJRiUht3eqMLplHDY1o&pbk=mdEF9IP_UQ5qCsuQsjNcbd9CdrpcGNgrZjnZu0vQYzc&headerType=none&fp=firefox&type=tcp&sni=addons.mozilla.org&sid=83d5536b02b36787
 ss://MjAyMi1ibGFrZTMtYWVzLTEyOC1nY206SFNxcmkvTFQzNXZWSUtwUUE1THh6UT09OjNBd2hvcHlyejQ5ZEkzcmJPVW1qMkE9PQ@apn.speedix.ir:62570
+vless://91444d4a-c055-4cde-9c3a-bdb4926962bd@5.200.65.116:65535?encryption=none&extra=%7B%22mode%22%3A%22auto%22%2C%22xPaddingBytes%22%3A%22100-1000%22%7D&fp=chrome&host=&mode=auto&path=%2F&pbk=XoLZASjJKomBOqlmbj1jGc73IJawDoITYus35Tz5zCw&security=reality&sid=154f7c386fec&sni=www.amazonaws-china.com&spx=%2F72f061d2fb83cd9&support-x25519mlkem768=true&type=xhttp&x_padding_bytes=100-1000
+vless://c984d09f-3702-46fc-96dc-296cccf5a2e3@meli.ertebatgoostar.ir:80?path=%2F&security=none&encryption=none&type=ws
