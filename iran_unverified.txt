@@ -23094,3 +23094,4 @@ vless://c8bbe725-3a23-49c8-b531-90422ea7a12e@apex.nexulio.ir:12747?security=real
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpUeEQ0QVdYeV9hbm94dElfSkVnSDFLZWpVNUZVT1gxcg%3D%3D@unknow3.quickpl.ir:999
 vless://b5b9932e-6f86-4478-9751-464e76cffebf@ts1.tazvek.ir:3131?path=live&security=tls&encryption=none&insecure=0&host=tls.codmaxx.ir&fp=chrome&type=ws&allowInsecure=0&sni=tls.codmaxx.ir
 vless://0059ce76-b8d6-4b81-88a8-9fe63be07215@vip.black-tuunel.shop:8443?security=reality&encryption=mlkem768x25519plus.native.0rtt.LhhKv01IvgsFlta3yDriTMmPcJRiUht3eqMLplHDY1o&pbk=mdEF9IP_UQ5qCsuQsjNcbd9CdrpcGNgrZjnZu0vQYzc&headerType=none&fp=firefox&type=tcp&sni=addons.mozilla.org&sid=83d5536b02b36787
+ss://MjAyMi1ibGFrZTMtYWVzLTEyOC1nY206SFNxcmkvTFQzNXZWSUtwUUE1THh6UT09OjNBd2hvcHlyejQ5ZEkzcmJPVW1qMkE9PQ@apn.speedix.ir:62570
