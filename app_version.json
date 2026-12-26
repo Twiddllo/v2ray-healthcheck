@@ -1,25 +1,25 @@
 {
-  "versionCode": 20004,
-  "versionName": "2.1.0",
+  "versionCode": 20005,
+  "versionName": "2.2.0",
   "packageName": "io.twiddllo.smartvpn",
   "developer": "Twiddllo",
   "minSdk": 29,
-  "publishedAt": "2026-12-26T09:11:58Z",
-  "apkSha256": "f400c7a3a8712621f21d0200da5a1b2b54f6afadb271e15432ec891e751b4016",
-  "apkSizeBytes": 136103440,
+  "publishedAt": "2026-12-26T22:22:42Z",
+  "apkSha256": "4709db8352a7a56a056c1ad8dedd70d6e18ed90725c345248732725e0fb7b2e0",
+  "apkSizeBytes": 136170416,
   "apkParts": [
     {
-      "url": "https://raw.githubusercontent.com/Twiddllo/v2ray-healthcheck/main/app-updates/Twidd-Smart-VPN-v2.1.0.part00",
+      "url": "https://raw.githubusercontent.com/Twiddllo/v2ray-healthcheck/main/updates/legacy/Twidd-Smart-VPN-v2.2.0.part00",
       "sizeBytes": 70000000,
-      "sha256": "e344edd37f396eb61beb9f69ddca92834af9cc517ba8fcaffb001630ca6eaeed"
+      "sha256": "05c70dc7e9c48844672a495cb7d251b5440e8f67c89742eb6e8e2dc2279027f5"
     },
     {
-      "url": "https://raw.githubusercontent.com/Twiddllo/v2ray-healthcheck/main/app-updates/Twidd-Smart-VPN-v2.1.0.part01",
-      "sizeBytes": 66103440,
-      "sha256": "2d28cb67eb7ce14883c016ac68bc1a555da1c58fc3496fe9bcfadbea76f47d0e"
+      "url": "https://raw.githubusercontent.com/Twiddllo/v2ray-healthcheck/main/updates/legacy/Twidd-Smart-VPN-v2.2.0.part01",
+      "sizeBytes": 66170416,
+      "sha256": "4fe9f39d038658e8bfbb6fdf5bb97d24357182e2645b70fc963720cd8c1cd6f7"
     }
   ],
-  "releaseNotes": "Static IP 2.0: Lifetime Static IP plus SOCKS5/HTTP/HTTPS proxy exits with real verification, country-filtered Auto Select, encrypted persistent cache and session-pinned exit IP. Adds GitHub Releases updates while keeping legacy fallback. Same signing key; existing settings and data are preserved.",
-  "mandatory": false,
-  "minSupportedVersionCode": 0
+  "releaseNotes": "# Twidd Smart VPN v2.2.0 \u2014 Mandatory Update\n\nThis is a **mandatory update** for every previous version (2.0.0, 2.0.3, 2.1.0 and earlier). Install it to keep receiving configurations and updates.\n\n## Highlights\n\n- **New organized configuration repository:** all config files now live under `configs/` and proxy lists under `proxies/`; the app, backend and automation were updated to use the new paths.\n- **Mandatory update enforcement:** v2.2.0 requires all older builds to update before use so every user stays on the new configuration endpoints.\n- **Cleaner Settings version item:** the current app version is now a simple text line; tap it 10 times to open the hidden Advanced Settings menu.\n- **Advanced testing pipeline:** independently configurable TCP, Xray, speed-test and final-selection limits with highest-speed and highest-stability strategies.\n- **Successful connection reporting:** after a real connection is established, the final selected tunnel, WiFi or mobile ISP name and successful speed-test result are appended to the VPS TXT log.\n- **Faster verified-config publishing:** when the server receives verified configs from user tests, it pushes them to `configs/verified.txt` in the repository immediately (with the scheduled sync kept as a safety net).\n\n## Compatibility\n\n- Package: `io.twiddllo.smartvpn`\n- Version: `2.2.0` (`versionCode 20005`)\n- Same release signing key; updates install in place and preserve settings.\n- Legacy split-part update files remain available under `updates/legacy/` for pre-2.1.0 clients via `app_version.json`.",
+  "mandatory": true,
+  "minSupportedVersionCode": 20005
 }
