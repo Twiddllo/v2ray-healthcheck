@@ -23097,7 +23097,7 @@ vless://e0d32158-891e-41b0-9320-42ef9d51092d@dl.tak2.uploadeliasiran03.ir:8443?s
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTp3Y2xhSlp1Y01OMm1TX3Bpc21WV2JfQng1eHJndkZwSw%3D%3D@irn3.libertyspeed.ir:5050
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTp3Y2xhSlp1Y01OMm1TX3Bpc21WV2JfQng1eHJndkZwSw%3D%3D@irn4.libertyspeed.ir:6060
 vless://65dc1429-1d09-4392-8480-008f72b1a8e2@apex.nexulio.ir:57766?security=reality&encryption=mlkem768x25519plus.native.0rtt.zYFma7XcdzqH5s1Oj6FhUJT-0ASCTyZzQs5hFglyPGQ&pbk=8B2zev7BOCCtzvnqE0Ae5g3mD4WrVGilhMCFZI-STw4&headerType=none&fp=chrome&spx=%2F%3FTELEGRAM--B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub--TELEGRAM&type=tcp&sni=aparat.com&sid=e58bed1a7beddb52
-ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpUeEQ0QVdYeV9hbm94dElfSkVnSDFLZWpVNUZVT1gxcg@unknow1.quickpl.ir:8999
 vless://5299a4d4-0f9f-4d0b-870b-a6bfad6442c5@Am.mamad.web.tr:58336?security=reality&encryption=mlkem768x25519plus.native.0rtt.Y5nLdmocDwq2WjH6kcFkl5zVoPxg-Y9rL2xJ2iz_BwI&pbk=0-Lz5hw7uv9pfGdw_PX9C-H4euFb5vY6KKylQBhB8Rg&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=tgju.org&sid=19386c76f700ed04
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTplOTU2OTYwNDc2ZDM0ZGNiODk5MzM0Yzg0NDNhODgxMQ%3D%3D@87.107.114.72:804
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTplOTU2OTYwNDc2ZDM0ZGNiODk5MzM0Yzg0NDNhODgxMQ%3D%3D@62.220.121.254:800
+ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpUeEQ0QVdYeV9hbm94dElfSkVnSDFLZWpVNUZVT1gxcg@unknow3.quickpl.ir:999
