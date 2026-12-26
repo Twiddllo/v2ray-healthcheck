@@ -1,0 +1,68 @@
+name: Proxy Health Check
+
+on:
+  schedule:
+    - cron: '17 */2 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: socks5-health-check
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Run proxy checker
+        env:
+          PYTHONUNBUFFERED: '1'
+        run: python -m src.socks5_checker
+
+      - name: Commit updated proxy lists
+        run: |
+          set -euo pipefail
+
+          outputs=()
+          for name in socks5.json http.json https.json; do
+            if [ -f "$name" ]; then
+              git add -- "$name"
+              outputs+=("$name")
+            fi
+          done
+
+          if [ ${#outputs[@]} -eq 0 ]; then
+            echo "No output files found; nothing to commit."
+            exit 0
+          fi
+
+          if git diff --cached --quiet -- "${outputs[@]}"; then
+            echo "Proxy lists unchanged; skipping commit."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update http/https/socks5 proxies [skip ci]"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}"
+          git push
