@@ -3,7 +3,8 @@
 
 Fetches fresh proxy lists from EDT-Pages/Proxy-List, verifies each entry with
 real HTTPS requests through the proxy and writes the working entries per
-protocol to ``socks5.json``, ``http.json`` and ``https.json``.
+protocol to ``proxies/socks5.json``, ``proxies/http.json`` and
+``proxies/https.json``.
 
 - SOCKS5 uses ``socks5h://`` so DNS happens on the proxy side.
 - HTTP uses the standard HTTP CONNECT proxy scheme.
@@ -28,9 +29,9 @@ import requests
 
 _RAW_BASE = "https://raw.githubusercontent.com/EDT-Pages/Proxy-List/main/data"
 DEFAULT_SOURCES: Dict[str, Tuple[str, str]] = {
-    "socks5": (f"{_RAW_BASE}/socks5.json", "socks5.json"),
-    "http": (f"{_RAW_BASE}/http.json", "http.json"),
-    "https": (f"{_RAW_BASE}/https.json", "https.json"),
+    "socks5": (f"{_RAW_BASE}/socks5.json", "proxies/socks5.json"),
+    "http": (f"{_RAW_BASE}/http.json", "proxies/http.json"),
+    "https": (f"{_RAW_BASE}/https.json", "proxies/https.json"),
 }
 DEFAULT_INPUT_URL = DEFAULT_SOURCES["socks5"][0]
 DEFAULT_OUTPUT_FILE = DEFAULT_SOURCES["socks5"][1]

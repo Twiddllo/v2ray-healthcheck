@@ -36,13 +36,13 @@ def _log(message: str = '') -> None:
 class ConfigCheckerBot:
     def __init__(
         self,
-        output_file: str = "result.txt",
+        output_file: str = "configs/result.txt",
         max_workers: Optional[int] = None,
         max_configs: Optional[int] = None,
         xray_workers: Optional[int] = None,
-        iran_file: str = "iran.txt",
-        port_directory: str = "split-by-port",
-        security_directory: str = "split-by-security",
+        iran_file: str = "configs/iran.txt",
+        port_directory: str = "configs/split-by-port",
+        security_directory: str = "configs/split-by-security",
     ):
         cpu = os.cpu_count() or 4
         self.output_file = output_file

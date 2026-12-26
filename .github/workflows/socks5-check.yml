@@ -44,7 +44,7 @@ jobs:
           set -euo pipefail
 
           outputs=()
-          for name in socks5.json http.json https.json; do
+          for name in proxies/socks5.json proxies/http.json proxies/https.json; do
             if [ -f "$name" ]; then
               git add -- "$name"
               outputs+=("$name")
