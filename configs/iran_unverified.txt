@@ -23115,9 +23115,9 @@ vmess://eyJhZGQiOiJJci53YnpvLmlyIiwiYWlkIjoiMCIsImFscG4iOiIiLCJmcCI6IiIsImhvc3Qi
 vless://27576f4a-732d-4790-90ee-18432fc5b9bc@real.parand.site:49550?encryption=none&security=reality&type=tcp&pbk=-5SErYUjE1oVC-GA1SmbfwD-N01sofsgwyRgA76IYTY&fp=chrome&sni=digikala.com&sid=&spx=%2F&flow=xtls-rprx-vision
 vless://c85633c6-7492-493c-9a7c-c006133dafbf@85.133.202.239:443?security=reality&encryption=none&pbk=IM2kumD4QMSq3LYbmrzCnRbM52OqF2Lbvol35Ai-pkU&headerType=none&fp=chrome&spx=%2F13155a5ef582cf3&type=tcp&sni=play.google.com&sid=635d
 vless://864a4717-7248-4c53-ace9-0cb3adeede36@tv.samesung.tr:47363?security=reality&encryption=none&pbk=6ePW9v314ZSQEB_NiMQIUYye1u7A9UIV3vjeDt8exBM&host=google.com&headerType=http&fp=chrome&type=tcp&sni=aparat.com&sid=40836d8b077e4865
-vless://fb90e58f-ef02-40aa-b5ec-8faab2333ffb@194.39.254.187:26139?security=none&encryption=mlkem768x25519plus.native.0rtt.li7xfZhY7UQVsGphqbA7VwHwuOW8dy3_xiS9smlBqBk&headerType=none&type=tcp
-ss://MjAyMi1ibGFrZTMtYWVzLTI1Ni1nY206RXUyWFJnRjJVSklZVzhXVXhuOVNwNUVFZ2J0aTJSODkyTFZQZW5HY2kybz06TzBPNEgxWnY0MmR5d2txZ01GdE80YWhMQ0Y2eEpGNkRyZ05PaTkrMis5VT0@5.57.38.7:36131
 vless://0aa6d606-557f-403d-97d7-16691cde950c@94.184.23.68:443?security=reality&encryption=none&pbk=L6J0bzsYx1qBizdRfr8Vx3RaP9GiPdSSVi2kYY5b7To&headerType=none&fp=chrome&spx=%2Ff4bc73c171b6f85&type=tcp&sni=play.google.com&sid=49b8d43ab952
 vmess://eyJhZGQiOiJhcGkuaXIyLnBpc2hpbWEuaXIiLCJhaWQiOiIwIiwiYWxwbiI6IiIsImZwIjoiIiwiaG9zdCI6IiIsImlkIjoiNzQ1N2VmYTMtOTYxNC03MDJkLWRiMTMtNjExOTdjZjdhYmI3IiwiaW5zZWN1cmUiOiIwIiwibmV0IjoidGNwIiwicGF0aCI6IiIsInBjcyI6IiIsInBvcnQiOiI4ODgwIiwicHMiOiJJUiB8IFRlbGVncmFtOiBAQXpDb25mZmlnIiwic2N5IjoiYXV0byIsInNuaSI6IiIsInRscyI6Im5vbmUiLCJ0eXBlIjoibm9uZSIsInYiOiIyIiwidmNuIjoiIn0=
-vless://f207220a-ae2f-4f68-82cd-3b7ab940a461@91.108.145.231:26131?security=none&encryption=none&host=apple.com&headerType=http&type=tcp
 ss://YWVzLTI1Ni1nY206TVRJd056RTJabUk0WXpJek16SXdZamN6WmpBeU1ESmxZVFppTkdKaA@94.101.186.97:9147?prefix=%16%03%01%00%C2%A8%01%01
+vless://f44f4913-6a83-487c-a643-039a46edad68@194.39.254.187:26139?security=none&encryption=mlkem768x25519plus.native.0rtt.li7xfZhY7UQVsGphqbA7VwHwuOW8dy3_xiS9smlBqBk&headerType=none&type=tcp
+vless://f44f4913-6a83-487c-a643-039a46edad68@91.108.145.231:26131?security=none&encryption=none&host=apple.com&headerType=http&type=tcp
+ss://MjAyMi1ibGFrZTMtYWVzLTI1Ni1nY206RXUyWFJnRjJVSklZVzhXVXhuOVNwNUVFZ2J0aTJSODkyTFZQZW5HY2kybz06TkZGd29Yb25SOFlhSFVHd0hxZk1RSkJPcTJ1WFZqbjdUMmtTNWtWWTVsWT0@5.57.38.7:36131
