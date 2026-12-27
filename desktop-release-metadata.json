@@ -3,7 +3,7 @@
   "versionCode": 20007,
   "packageName": "io.twiddllo.smartvpn.desktop",
   "developer": "Twiddllo",
-  "publishedAt": "2026-12-27T03:43:47Z",
+  "publishedAt": "2026-12-27T04:09:17Z",
   "releaseNotes": "# Twidd Smart VPN Desktop v2.2.2 \u2014 Linux & Windows\n\nThe desktop clients bring the same connection engine, screens and version number as the Android app (`v2.2.2`, `versionCode 20007`). The interface is a compact Windscribe-style panel with the same bottom dock, 3D Earth, connection ring and mode picker as mobile.\n\n## What is included\n\n- **Same connect flow as mobile:** tap **CONNECT** for a fresh scan and connection, or open **Quick Connection** to choose **USE OLDER SCAN**, **FRESH SCAN**, **Filters Bypass** or **Fast Speed**.\n- **Normal Connection:** downloads the same configuration sources, runs TCP reachability checks, real Xray end-to-end HTTPS verification, real 1 MB speed tests, ranking, failover, quality monitoring and auto-switching.\n- **Filters Bypass:** identical bundled Serverless-for-Iran snapshot with the local mixed listener on `127.0.0.1:10808`, FakeDNS/DoH rules and TUN capture.\n- **Fast Speed Connection (MASQUE / HTTP/2):** bundled Aether v2.5.4 engine with Xray TUN, dynamic endpoint scanning, IPv4/IPv6 selection, quick reconnect, warning screen and live stages.\n- **Static IP:** Lifetime Static IP and verified SOCKS5 / HTTP / HTTPS proxy exits with Auto Select, manual selection, country filter, encrypted credentials and full-chain exit verification.\n- **Exit Node:** Fast Speed Exit Node toggle, locked ON while Static IP is active.\n- **Routing:** Iran Bypass and Always Tunnel toggles, each with the same explanations as mobile.\n- **Telegram MTProto proxy:** optional, default OFF, same proxy list, verification, local relay and failover.\n- **Servers, Live Testing, Terminal Logs, Settings:** same screens, globe pulses/rays, server browser, live pipeline stages, redacted terminal logs with runtime capture level, and settings version line.\n- **Hidden Advanced Settings:** tap the version line 10 times in Settings to reveal the same advanced controls (sources, split sources, timeouts, concurrency, early-stop, probe/speed URLs, success-list boost, failover, connection timeout, require-successful-speed-test, cache age).\n- **In-app update check:** reads the desktop release metadata from the same GitHub release repository and verifies SHA-256 before installing a newer desktop version.\n\n## Runtime engines (bundled)\n\n- Xray-core v26.12.22 (patterniha fork, same revision as the Android client) for Linux and Windows.\n- Aether v2.5.4 MASQUE engine for Linux (static musl build) and Windows.\n- Wintun 0.14.1 DLL for Windows TUN.\n- Geo assets extracted from the pinned AndroidLibXrayLite AAR (exact same files/hashes).\n- Bundled Eclipse Temurin JRE 17 for Windows; bundled runtime image for Linux.\n\n## Install / run\n\n**Linux x64 (portable):**\n```bash\ntar -xzf Twidd-Smart-VPN-v2.2.2-linux-x64.tar.gz\nsudo ./TwiddSmartVPN/bin/TwiddSmartVPN      # root is required for TUN routing\n```\nor install the Debian package:\n```bash\nsudo dpkg -i twidd-smart-vpn_2.2.2_amd64.deb\ntwidd-smart-vpn\n```\n\n**Windows x64 (portable):** extract `Twidd-Smart-VPN-v2.2.2-windows-x64.zip` and run `TwiddSmartVPN.exe` as Administrator (required for the Wintun TUN adapter and system routes).\n\n## Notes\n\n- Linux uses Xray's native TUN inbound with an interface-bound upstream, moves the physical default route to a higher-metric backup while connected, switches system DNS to the TUN gateway, and restores everything on disconnect or at the next startup after a crash.\n- Windows uses Wintun and WFP DNS/leak protection via Xray's TUN inbound.\n- The desktop client has no Android-only dependency and no telemetry. Backend reporting endpoints are not configured in this desktop build.\n",
   "mandatory": false,
   "minSupportedVersionCode": 0,
@@ -11,22 +11,22 @@
     "linux-x64": {
       "name": "Twidd-Smart-VPN-v2.2.2-linux-x64.tar.gz",
       "url": "https://github.com/Twiddllo/v2ray-healthcheck/releases/download/v2.2.2/Twidd-Smart-VPN-v2.2.2-linux-x64.tar.gz",
-      "sizeBytes": 160519552,
-      "sha256": "873d39b7b3740caa8b03bd4a63aad9e178736623c94d87d79ac1380717b03913",
+      "sizeBytes": 160527789,
+      "sha256": "cb256bd5f7a74180134b1f749d62a241f5667f0fdd85ca20ebc318fe5929f062",
       "package": "tar.gz"
     },
     "ubuntu-amd64": {
       "name": "twidd-smart-vpn_2.2.2_amd64.deb",
       "url": "https://github.com/Twiddllo/v2ray-healthcheck/releases/download/v2.2.2/twidd-smart-vpn_2.2.2_amd64.deb",
-      "sizeBytes": 135413098,
-      "sha256": "53c22890a3e62a0b1fc70e0328516763522e9df87977b4e7ced940994ee27044",
+      "sizeBytes": 135418640,
+      "sha256": "3e9526398686371a22c7e2a7e26dc1a659bc83eaebb1bd019de815a47fdbcd9c",
       "package": "deb"
     },
     "windows-x64": {
       "name": "Twidd-Smart-VPN-v2.2.2-windows-x64.zip",
       "url": "https://github.com/Twiddllo/v2ray-healthcheck/releases/download/v2.2.2/Twidd-Smart-VPN-v2.2.2-windows-x64.zip",
-      "sizeBytes": 165462122,
-      "sha256": "39474357f8eb23dc40af2473d7e3db7f9c1f1bc7ec2bab35e6506ec1f8feec41",
+      "sizeBytes": 165474525,
+      "sha256": "e11d0a623e8ed598538bdac98592076dd0d813f2aa2d3c6b21ae94d818d56d1f",
       "package": "zip"
     }
   }
