@@ -1,25 +1,25 @@
 {
-  "versionCode": 20006,
-  "versionName": "2.2.1",
+  "versionCode": 20007,
+  "versionName": "2.2.2",
   "packageName": "io.twiddllo.smartvpn",
   "developer": "Twiddllo",
   "minSdk": 29,
-  "publishedAt": "2026-12-26T22:49:37Z",
-  "apkSha256": "eb24d61faf3a91886c726ecca1411eec5d14016072d21b2735b07f5bc9e45c8f",
-  "apkSizeBytes": 136176788,
+  "publishedAt": "2026-12-27T00:34:48Z",
+  "apkSha256": "90c6e176d3a284b135a0483a4c359277e35ba6aa202178861715e500a9a7d0d2",
+  "apkSizeBytes": 136229508,
   "apkParts": [
     {
-      "url": "https://raw.githubusercontent.com/Twiddllo/v2ray-healthcheck/main/updates/legacy/Twidd-Smart-VPN-v2.2.1.part00",
+      "url": "https://raw.githubusercontent.com/Twiddllo/v2ray-healthcheck/main/updates/legacy/Twidd-Smart-VPN-v2.2.2.part00",
       "sizeBytes": 70000000,
-      "sha256": "9c2cefeed387345c72addd5f54af09f2db0ebb8e41bbed00938365139d05d158"
+      "sha256": "ce3de01dcb0b52f7c182b28a03c5a5267d2f4ef77b6b9d4bfdf05d7c447db7a1"
     },
     {
-      "url": "https://raw.githubusercontent.com/Twiddllo/v2ray-healthcheck/main/updates/legacy/Twidd-Smart-VPN-v2.2.1.part01",
-      "sizeBytes": 66176788,
-      "sha256": "e8cc99f8137008a6ff036ae6df3c9435757e218c48e7c3d4a6a6023b42658970"
+      "url": "https://raw.githubusercontent.com/Twiddllo/v2ray-healthcheck/main/updates/legacy/Twidd-Smart-VPN-v2.2.2.part01",
+      "sizeBytes": 66229508,
+      "sha256": "038014bef7fd8140a87b479aeece196cf1cb571e01966b378f4de26a38357dea"
     }
   ],
-  "releaseNotes": "# Twidd Smart VPN v2.2.1 \u2014 Mandatory Update\n\nThis is a **mandatory update** for every older version, including v2.2.0.\n\n## Fixes\n\n- **Fixed repeated update prompt after installing the latest version:** a mandatory release no longer offers itself again when the installed `versionCode` already equals the release `versionCode`. After installing v2.2.1, the app reports up to date and no longer shows the update dialog.\n\n## 3D Earth exit ray\n\n- When a **Static IP / proxy exit** is active and the final exit country differs from the primary server country, the globe now draws a **second curved ray of light** from the primary server country to the exit/proxy country, with a gold exit marker.\n- The same second ray is drawn for normal V2Ray configurations when the real verified exit IP country (checked while the VPN is active) differs from the primary server country.\n- The camera frames both the server and the exit endpoint when the second ray is active.\n\n## Compatibility\n\n- Package: `io.twiddllo.smartvpn`\n- Version: `2.2.1` (`versionCode 20006`)\n- Same release signing key; existing settings and data are preserved.\n- Legacy split-part files are published under `updates/legacy/` via root `app_version.json`.",
+  "releaseNotes": "# Twidd Smart VPN v2.2.2 \u2014 Mandatory Update\n\nThis is a **mandatory update** for every older version, including v2.2.0 and v2.2.1.\n\n## Changes\n\n- **Verified Config Sync removed from Settings:** the backend endpoint and token are fixed at build time and can no longer be viewed or changed by users. The app still automatically reports verified configs and successful connection results to the owner's server for future updates.\n- **Fast Speed 3D globe rays:** Fast Speed connections now show the curved route on the Earth. With Static IP / Exit Node active, the second curved ray is drawn from the Aeros/MASQUE endpoint country to the exit/proxy country; normal Fast Speed also shows the verified exit ray when the actual exit country differs from the endpoint country.\n- **Normal scan history saved on device:** every successful normal connection now saves the full ranked scan result locally for Quick Connection.\n- **Quick Connection options:** Quick Connection now offers two explicit choices \u2014 **USE OLDER SCAN** and **FRESH SCAN** \u2014 so users can pick a saved scan or force a new scan.\n- **Expanded Advanced Settings:** many new developer controls were added and wired into the pipeline:\n  - primary config source URL, server-results URL and extra HTTPS source URLs\n  - security split / port split / unverified pool toggles\n  - TCP timeout, TCP concurrency and TCP early-stop count\n  - Xray verify timeout and optional verify probe URL\n  - speed-test timeout and optional speed-test URL\n  - success-list boosts toggle\n  - failover attempts, connection attempt timeout\n  - cached scan max age and require-successful-speed-test option\n- **Server-side config updates:** successful final connection reports also save their public tunnel link and immediately trigger the backend push to `configs/verified.txt`.\n\n## Compatibility\n\n- Package: `io.twiddllo.smartvpn`\n- Version: `2.2.2` (`versionCode 20007`)\n- Same release signing key; existing settings and data are preserved.\n- Legacy split parts are published under `updates/legacy/` via root `app_version.json`.",
   "mandatory": true,
-  "minSupportedVersionCode": 20006
+  "minSupportedVersionCode": 20007
 }
