@@ -23100,4 +23100,4 @@ vless://5299a4d4-0f9f-4d0b-870b-a6bfad6442c5@Am.mamad.web.tr:58336?security=real
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTplOTU2OTYwNDc2ZDM0ZGNiODk5MzM0Yzg0NDNhODgxMQ%3D%3D@87.107.114.72:804
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTplOTU2OTYwNDc2ZDM0ZGNiODk5MzM0Yzg0NDNhODgxMQ%3D%3D@62.220.121.254:800
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpUeEQ0QVdYeV9hbm94dElfSkVnSDFLZWpVNUZVT1gxcg@unknow3.quickpl.ir:999
-vless://f0f14b89-87df-e739-9b95-74f6f8d93e74@onix.pingfoor12ms.qzz.io:6007?security=reality&encryption=none&pbk=5xGlbnoKqc78dcszSOjhzHkHzsUMSpQm95ZjtFM9xRs&headerType=none&fp=chrome&spx=%2Fuzq0ejg9nkm5&type=tcp&sni=mirror.rasanegar.com&sid=ffa7c33d
+vless://f0f14b89-87df-e739-9b95-74f6f8d93e74@onix.pingfoor12ms.qzz.io:5007?security=reality&encryption=none&pbk=ZJe6qPBa2m9URVCR4Ji-U25k5kT2UHWdFza0LV3d-jI&headerType=none&fp=chrome&spx=%2Feli9vk7a7cud&type=tcp&sni=mirror.rasanegar.com&sid=4b97c605
