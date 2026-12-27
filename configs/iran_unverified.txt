@@ -23118,6 +23118,6 @@ vless://864a4717-7248-4c53-ace9-0cb3adeede36@tv.samesung.tr:47363?security=reali
 vmess://eyJhZGQiOiJhcGkuaXIyLnBpc2hpbWEuaXIiLCJhaWQiOiIwIiwiYWxwbiI6IiIsImZwIjoiIiwiaG9zdCI6IiIsImlkIjoiNzQ1N2VmYTMtOTYxNC03MDJkLWRiMTMtNjExOTdjZjdhYmI3IiwiaW5zZWN1cmUiOiIwIiwibmV0IjoidGNwIiwicGF0aCI6IiIsInBjcyI6IiIsInBvcnQiOiI4ODgwIiwicHMiOiJJUiB8IFRlbGVncmFtOiBAQXpDb25mZmlnIiwic2N5IjoiYXV0byIsInNuaSI6IiIsInRscyI6Im5vbmUiLCJ0eXBlIjoibm9uZSIsInYiOiIyIiwidmNuIjoiIn0=
 ss://YWVzLTI1Ni1nY206TVRJd056RTJabUk0WXpJek16SXdZamN6WmpBeU1ESmxZVFppTkdKaA@94.101.186.97:9147?prefix=%16%03%01%00%C2%A8%01%01
 vless://0aa6d606-557f-403d-97d7-16691cde950c@94.184.23.68:443?encryption=none&security=reality&sni=play.google.com&fp=chrome&pbk=L6J0bzsYx1qBizdRfr8Vx3RaP9GiPdSSVi2kYY5b7To&sid=49b8d43ab952&type=tcp&headerType=none
-vless://70a25a17-5aa4-486d-8f67-a3dec1e386eb@91.108.145.231:26131?security=none&encryption=none&host=apple.com&headerType=http&type=tcp
-ss://MjAyMi1ibGFrZTMtYWVzLTI1Ni1nY206dFUrT01XVkJCNU9RZEJwZlNVYXp0VzhTQ1JsOG5uNlIzcGVhUnJDSVo2MD06V3B3SjRtRGRxRjdmeDZLRkF2UFVMbXQwQjlmV3ppSlZiWC9ENmlUd2xoYz0@5.57.38.7:26134
 vless://b9de9350-b859-4fc5-8d82-2f87682553ca@194.39.254.187:26139?security=none&encryption=mlkem768x25519plus.native.0rtt.li7xfZhY7UQVsGphqbA7VwHwuOW8dy3_xiS9smlBqBk&headerType=none&type=tcp
+vless://b9de9350-b859-4fc5-8d82-2f87682553ca@91.108.145.231:26131?security=&encryption=none&host=apple.com&headerType=http&type=tcp
+ss://MjAyMi1ibGFrZTMtYWVzLTI1Ni1nY206RXUyWFJnRjJVSklZVzhXVXhuOVNwNUVFZ2J0aTJSODkyTFZQZW5HY2kybz06V3B3SjRtRGRxRjdmeDZLRkF2UFVMbXQwQjlmV3ppSlZiWC9ENmlUd2xoYz0@5.57.38.7:36131
