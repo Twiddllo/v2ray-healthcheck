@@ -23112,3 +23112,4 @@ vless://ec136b59-6127-4fb6-a222-dccf1ad0900a@dl.tak3.uploadeliasiran01.ir:8443?s
 ss://MjAyMi1ibGFrZTMtYWVzLTEyOC1nY206bWxzNWxVaVNMYW8zakJZZUJrL1ZaZz09Ono0MkVhdVlEZzZJQXJqdXBwMi9xMUE9PQ@ser2.plasmoon.ir:2098
 vless://9e4bb1af-3981-4028-a3a1-b1c67557526a@dl.tak2.uploadeliasiran02.ir:8443?encryption=none&type=tcp&security=reality&headerType=none&sni=play.google.com&fp=chrome&pbk=9UpuSUEgust4Chto6fjXmOSdMDWf_adp3Ps3_deyHTQ&sid=39b301abbc615e74
 ss://MjAyMi1ibGFrZTMtYWVzLTEyOC1nY206a3h5NU5SMTRFbFV3bDB2QXV3MG9PZz09OlhBa1QxWWZydFJFWFhTZS9JYmxlK2c9PQ@main.ig-panel.ir:1009
+vless://97f6f58c-e966-45a3-937a-e9883e7e4ebb@62.60.222.110:443?security=reality&encryption=none&pbk=dSSTGQrPfQmjLm9eUTLFQoUSn8Zriftn4RiJsBRphBw&headerType=none&fp=chrome&spx=%2F768bd7590e58a75&type=tcp&sni=www.goo.gl&sid=bc4aba37ed847e
