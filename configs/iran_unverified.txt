@@ -23120,3 +23120,4 @@ vless://864a4717-7248-4c53-ace9-0cb3adeede36@tv.samesung.tr:47363?security=reali
 vless://fb90e58f-ef02-40aa-b5ec-8faab2333ffb@194.39.254.187:26139?security=none&encryption=mlkem768x25519plus.native.0rtt.li7xfZhY7UQVsGphqbA7VwHwuOW8dy3_xiS9smlBqBk&headerType=none&type=tcp
 vless://fb90e58f-ef02-40aa-b5ec-8faab2333ffb@91.108.145.231:26131?security=none&encryption=none&host=apple.com&headerType=http&type=tcp
 ss://MjAyMi1ibGFrZTMtYWVzLTI1Ni1nY206RXUyWFJnRjJVSklZVzhXVXhuOVNwNUVFZ2J0aTJSODkyTFZQZW5HY2kybz06TzBPNEgxWnY0MmR5d2txZ01GdE80YWhMQ0Y2eEpGNkRyZ05PaTkrMis5VT0@5.57.38.7:36131
+vless://0aa6d606-557f-403d-97d7-16691cde950c@94.184.23.68:443?security=reality&encryption=none&pbk=L6J0bzsYx1qBizdRfr8Vx3RaP9GiPdSSVi2kYY5b7To&headerType=none&fp=chrome&spx=%2Ff4bc73c171b6f85&type=tcp&sni=play.google.com&sid=49b8d43ab952
