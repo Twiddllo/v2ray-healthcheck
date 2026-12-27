@@ -23095,7 +23095,6 @@ vless://6148f7fb-8c53-483e-ad26-f25a4c34c138@p2.download-bazi.ir:2059?mode=auto&
 vless://e0d32158-891e-41b0-9320-42ef9d51092d@dl.tak2.uploadeliasiran03.ir:8443?security=reality&encryption=none&pbk=9UpuSUEgust4Chto6fjXmOSdMDWf_adp3Ps3_deyHTQ&headerType=none&fp=chrome&type=tcp&sni=play.google.com&sid=39b301abbc615e74
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTp3Y2xhSlp1Y01OMm1TX3Bpc21WV2JfQng1eHJndkZwSw%3D%3D@irn3.libertyspeed.ir:5050
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTp3Y2xhSlp1Y01OMm1TX3Bpc21WV2JfQng1eHJndkZwSw%3D%3D@irn4.libertyspeed.ir:6060
-vless://65dc1429-1d09-4392-8480-008f72b1a8e2@apex.nexulio.ir:57766?security=reality&encryption=mlkem768x25519plus.native.0rtt.zYFma7XcdzqH5s1Oj6FhUJT-0ASCTyZzQs5hFglyPGQ&pbk=8B2zev7BOCCtzvnqE0Ae5g3mD4WrVGilhMCFZI-STw4&headerType=none&fp=chrome&spx=%2F%3FTELEGRAM--B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub--TELEGRAM&type=tcp&sni=aparat.com&sid=e58bed1a7beddb52
 vless://5299a4d4-0f9f-4d0b-870b-a6bfad6442c5@Am.mamad.web.tr:58336?security=reality&encryption=mlkem768x25519plus.native.0rtt.Y5nLdmocDwq2WjH6kcFkl5zVoPxg-Y9rL2xJ2iz_BwI&pbk=0-Lz5hw7uv9pfGdw_PX9C-H4euFb5vY6KKylQBhB8Rg&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=tgju.org&sid=19386c76f700ed04
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTplOTU2OTYwNDc2ZDM0ZGNiODk5MzM0Yzg0NDNhODgxMQ%3D%3D@87.107.114.72:804
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTplOTU2OTYwNDc2ZDM0ZGNiODk5MzM0Yzg0NDNhODgxMQ%3D%3D@62.220.121.254:800
@@ -23106,3 +23105,4 @@ ss://MjAyMi1ibGFrZTMtYWVzLTEyOC1nY206UzNCZFpqWGh1bkhubUJqbUpiempNUT09Om9kdmtRZEQ
 ss://MjAyMi1ibGFrZTMtYWVzLTEyOC1nY206Mmgyc1Z6M2hremJNeWtiRDloZHVPQT09Om9kdmtRZEQyTXMxWFpqUWFXTVdtTEE9PQ==@85.133.230.12:8080
 ss://MjAyMi1ibGFrZTMtYWVzLTEyOC1nY206SmVsb3k1cjcrUXg4OFlGU2N6YTE1Zz09Om9kdmtRZEQyTXMxWFpqUWFXTVdtTEE9PQ==@85.133.230.11:8443
 vless://58478558-ea65-460a-8eee-6c1534e39357@5.57.38.116:18401?encryption=none&security=tls&type=tcp&headerType=none&sni=access.dastanacloud.ir&fp=chrome&alpn=http%2F1.1
+vless://28b116f4-a209-4824-8aaa-9f7fd7a18b2e@apex.nexulio.ir:52366?security=reality&encryption=mlkem768x25519plus.native.0rtt.e26s8PnWyj3SLLK2oZm8aQmxtracKcomczF5L56OjS4&pbk=jCH8yA-BR2U2J00yJHsZ5M68rBhiBUfCF4Y3Ut-cV3s&headerType=none&fp=chrome&type=tcp&sni=aparat.com&sid=dc3224dbf5ac3e04
