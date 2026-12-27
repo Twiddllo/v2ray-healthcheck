@@ -13,6 +13,7 @@ Twiddllo/v2ray-healthcheck
 ├── README.md                         # This overview
 ├── LICENSE
 ├── app_version.json                  # Latest app update manifest (legacy clients + fallback)
+├── desktop-release-metadata.json     # Linux/Windows desktop update manifest (same version as Android)
 ├── configs/                          # All V2Ray/Xray configuration lists
 │   ├── result.txt                    # Auto-verified working configs (latency sorted)
 │   ├── server-results.txt            # Independently discovered server configs (200 target)
@@ -91,6 +92,43 @@ All generated commits use `[skip ci]` where needed to avoid automation loops.
 - GitHub Releases is the authoritative source for current clients: one complete signed APK asset with embedded `twidd-smart-vpn-update` metadata.
 - Releases from **v2.2.0** are mandatory (`mandatory: true`, `minSupportedVersionCode: 20005`) so all older versions update before use.
 - Release APKs are signed with the existing Twiddllo release key; updates install in place without losing settings.
+
+
+## Desktop clients (Linux & Windows) — v2.2.2
+
+The desktop clients share the same connection engine, screens, connect flow and version number as the Android app (**v2.2.2**, `versionCode 20007`). The window is a compact Windscribe-style panel with the same bottom dock, 3D Earth, connection ring and mode picker as mobile.
+
+| Platform | Download |
+| --- | --- |
+| Linux x64 (portable, bundled runtime) | [Twidd-Smart-VPN-v2.2.2-linux-x64.tar.gz](https://github.com/Twiddllo/v2ray-healthcheck/releases/download/v2.2.2/Twidd-Smart-VPN-v2.2.2-linux-x64.tar.gz) |
+| Ubuntu / Debian amd64 | [twidd-smart-vpn_2.2.2_amd64.deb](https://github.com/Twiddllo/v2ray-healthcheck/releases/download/v2.2.2/twidd-smart-vpn_2.2.2_amd64.deb) |
+| Windows x64 (portable, bundled JRE) | [Twidd-Smart-VPN-v2.2.2-windows-x64.zip](https://github.com/Twiddllo/v2ray-healthcheck/releases/download/v2.2.2/Twidd-Smart-VPN-v2.2.2-windows-x64.zip) |
+
+**What is included (same as mobile):**
+
+- **Connect / Quick Connection:** fresh verified scan, **USE OLDER SCAN**, **FRESH SCAN**, **Filters Bypass** and **Fast Speed** (Aether MASQUE over HTTP/2 with dynamic endpoint scanning, IPv4/IPv6 selection and quick reconnect).
+- **Normal Connection:** same configuration sources, TCP prefilter, real Xray end-to-end HTTPS verification, real 1 MB speed tests, ranking, failover, quality monitoring, auto-reconnect and auto-switch.
+- **Filters Bypass:** identical bundled Serverless-for-Iran snapshot with the local mixed listener on `127.0.0.1:10808`, FakeDNS/DoH rules and TUN capture.
+- **Static IP:** Lifetime Static IP plus SOCKS5 / HTTP / HTTPS verified proxy exits with Auto Select, manual mode, country filter, encrypted credentials and full-chain exit verification.
+- **Exit Node**, **Iran Bypass**, **Always Tunnel**, **Telegram MTProto proxy**, **Servers**, **Live Testing**, **Terminal Logs**, **Settings**, and the hidden **Advanced Settings** section (tap the version line 10 times).
+- **3D Earth:** same point-cloud globe, curved primary and exit-route rays, scan pulses and country markers.
+- **In-app update check:** uses `desktop-release-metadata.json` and SHA-256 verification before installing a newer desktop version.
+
+**Run:**
+
+```bash
+# Linux portable
+tar -xzf Twidd-Smart-VPN-v2.2.2-linux-x64.tar.gz
+sudo ./TwiddSmartVPN/bin/TwiddSmartVPN        # TUN routing requires root
+
+# Ubuntu / Debian
+sudo dpkg -i twidd-smart-vpn_2.2.2_amd64.deb
+twidd-smart-vpn
+```
+
+**Windows:** extract the zip and run `TwiddSmartVPN.exe` **as Administrator** (required for the Wintun TUN adapter and system routes). No Java installation is needed.
+
+Bundled engines: patterniha Xray-core v26.12.22 (same revision as Android), Aether v2.5.4 (musl on Linux, native exe on Windows), Wintun 0.14.1 and the pinned Geo assets. Desktop binaries are published with SHA-256 checksums and verified in the release build; desktop metadata is also available at [desktop-release-metadata.json](desktop-release-metadata.json).
 
 ## Running locally
 
