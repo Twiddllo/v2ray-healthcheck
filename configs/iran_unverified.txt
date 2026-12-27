@@ -23102,3 +23102,6 @@ ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTplOTU2OTYwNDc2ZDM0ZGNiODk5MzM0Yzg0NDNhODgxMQ%
 vless://f0f14b89-87df-e739-9b95-74f6f8d93e74@onix.pingfoor12ms.qzz.io:5007?security=reality&encryption=none&pbk=ZJe6qPBa2m9URVCR4Ji-U25k5kT2UHWdFza0LV3d-jI&headerType=none&fp=chrome&spx=%2Feli9vk7a7cud&type=tcp&sni=mirror.rasanegar.com&sid=4b97c605
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpUeEQ0QVdYeV9hbm94dElfSkVnSDFLZWpVNUZVT1gxcg@ssh.quickpl.ir:8443
 vless://7b6569fa-5fa3-4bcd-9d40-f441ebf630de@ml.qazrel.ir:2058?encryption=mlkem768x25519plus.native.0rtt.nlrY8nqzmOnN5m1-mGxm90DD7Ziz83UzMlWHs0EwXkc&security=reality&type=tcp&headerType=none&flow=xtls-rprx-vision&sni=speed.cloudflare.com&fp=chrome&pbk=IgVaSFAXliD-biLRARrFX4FyPjGABEBKt_w5bR4JDDI&sid=7ae785cf6f84e0e8
+ss://MjAyMi1ibGFrZTMtYWVzLTEyOC1nY206UzNCZFpqWGh1bkhubUJqbUpiempNUT09Om9kdmtRZEQyTXMxWFpqUWFXTVdtTEE9PQ==@85.133.230.134:8448
+ss://MjAyMi1ibGFrZTMtYWVzLTEyOC1nY206Mmgyc1Z6M2hremJNeWtiRDloZHVPQT09Om9kdmtRZEQyTXMxWFpqUWFXTVdtTEE9PQ==@85.133.230.12:8080
+ss://MjAyMi1ibGFrZTMtYWVzLTEyOC1nY206SmVsb3k1cjcrUXg4OFlGU2N6YTE1Zz09Om9kdmtRZEQyTXMxWFpqUWFXTVdtTEE9PQ==@85.133.230.11:8443
