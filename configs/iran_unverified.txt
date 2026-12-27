@@ -23120,4 +23120,4 @@ ss://YWVzLTI1Ni1nY206TVRJd056RTJabUk0WXpJek16SXdZamN6WmpBeU1ESmxZVFppTkdKaA@94.1
 vless://f44f4913-6a83-487c-a643-039a46edad68@194.39.254.187:26139?security=none&encryption=mlkem768x25519plus.native.0rtt.li7xfZhY7UQVsGphqbA7VwHwuOW8dy3_xiS9smlBqBk&headerType=none&type=tcp
 ss://MjAyMi1ibGFrZTMtYWVzLTI1Ni1nY206RXUyWFJnRjJVSklZVzhXVXhuOVNwNUVFZ2J0aTJSODkyTFZQZW5HY2kybz06TkZGd29Yb25SOFlhSFVHd0hxZk1RSkJPcTJ1WFZqbjdUMmtTNWtWWTVsWT0@5.57.38.7:36131
 vless://0aa6d606-557f-403d-97d7-16691cde950c@94.184.23.68:443?encryption=none&security=reality&sni=play.google.com&fp=chrome&pbk=L6J0bzsYx1qBizdRfr8Vx3RaP9GiPdSSVi2kYY5b7To&sid=49b8d43ab952&type=tcp&headerType=none
-ss://MjAyMi1ibGFrZTMtYWVzLTI1Ni1nY206M1VmeG9lRmpLcXNzYTNjajBBWHp6VDByQi9jVmY4Q3NVSVFJQ3dmcjMvUT06UHlmZlhvMzBZZVJJOTlJS1dUV1YyVzZRNllybFZqRHJnUmc4YUcxT2RZcz0@91.108.145.231:26132
+vless://70a25a17-5aa4-486d-8f67-a3dec1e386eb@91.108.145.231:26131?security=none&encryption=none&host=apple.com&headerType=http&type=tcp
