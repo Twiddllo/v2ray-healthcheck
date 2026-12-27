@@ -19155,8 +19155,6 @@ vless://65bf333a-f416-a1de-f886-98291e6a561a@37.202.226.218:2087?security=none&e
 vless://0ae1c722-3d74-414f-8839-d38a43e8f1cd@188.212.97.227:9009/?encryption=none&security=none&type=tcp&headerType=none
 vless://0ae1c722-3d74-414f-8839-d38a43e8f1cd@188.212.97.227:9009?encryption=none&security=none&type=tcp&headerType=none
 vless://675a3d93-a63f-400c-a9cb-cc0221a60922@v2shop11.bing-net.com:4911?security=none&encryption=none&host=varzesh3.com&headerType=http&type=tcp
-ss://YWVzLTI1Ni1nY206TURJME9UUTJOelEzTmpBeU5qTTNZV1V3WWpKbE9USmpOek5pWWpkaw@tehran.npveniltuo.com:9129?
-ss://YWVzLTI1Ni1nY206WldabVl6WTJZVFJsWm1JelpHVmlNemRqWlRRMVlXVXpNR00wTnpKaA%3D%3D@tehran.npveniltuo.com:8125
 vless://6b060748-eacb-d0dd-3231-e07f5c99fced@185.124.175.165:80?security=none&encryption=none&host=mir-data-60.myket.ir&headerType=http&type=tcp
 vless://6b060748-eacb-d0dd-3231-e07f5c99fced@185.124.175.164:80?security=none&encryption=none&host=mir-data-60.myket.ir&headerType=http&type=tcp
 vless://6b060748-eacb-d0dd-3231-e07f5c99fced@185.124.175.167:80?security=none&encryption=none&host=mir-data-60.myket.ir&headerType=http&type=tcp
@@ -23122,3 +23120,4 @@ ss://MjAyMi1ibGFrZTMtYWVzLTI1Ni1nY206RXUyWFJnRjJVSklZVzhXVXhuOVNwNUVFZ2J0aTJSODk
 vless://0aa6d606-557f-403d-97d7-16691cde950c@94.184.23.68:443?security=reality&encryption=none&pbk=L6J0bzsYx1qBizdRfr8Vx3RaP9GiPdSSVi2kYY5b7To&headerType=none&fp=chrome&spx=%2Ff4bc73c171b6f85&type=tcp&sni=play.google.com&sid=49b8d43ab952
 vmess://eyJhZGQiOiJhcGkuaXIyLnBpc2hpbWEuaXIiLCJhaWQiOiIwIiwiYWxwbiI6IiIsImZwIjoiIiwiaG9zdCI6IiIsImlkIjoiNzQ1N2VmYTMtOTYxNC03MDJkLWRiMTMtNjExOTdjZjdhYmI3IiwiaW5zZWN1cmUiOiIwIiwibmV0IjoidGNwIiwicGF0aCI6IiIsInBjcyI6IiIsInBvcnQiOiI4ODgwIiwicHMiOiJJUiB8IFRlbGVncmFtOiBAQXpDb25mZmlnIiwic2N5IjoiYXV0byIsInNuaSI6IiIsInRscyI6Im5vbmUiLCJ0eXBlIjoibm9uZSIsInYiOiIyIiwidmNuIjoiIn0=
 vless://f207220a-ae2f-4f68-82cd-3b7ab940a461@91.108.145.231:26131?security=none&encryption=none&host=apple.com&headerType=http&type=tcp
+ss://YWVzLTI1Ni1nY206TVRJd056RTJabUk0WXpJek16SXdZamN6WmpBeU1ESmxZVFppTkdKaA@94.101.186.97:9147?prefix=%16%03%01%00%C2%A8%01%01
