@@ -23119,3 +23119,4 @@ ss://MjAyMi1ibGFrZTMtYWVzLTI1Ni1nY206M1VmeG9lRmpLcXNzYTNjajBBWHp6VDByQi9jVmY4Q3N
 vless://c85633c6-7492-493c-9a7c-c006133dafbf@85.133.202.239:443?security=reality&encryption=none&pbk=IM2kumD4QMSq3LYbmrzCnRbM52OqF2Lbvol35Ai-pkU&headerType=none&fp=chrome&spx=%2F13155a5ef582cf3&type=tcp&sni=play.google.com&sid=635d
 ss://MjAyMi1ibGFrZTMtYWVzLTI1Ni1nY206dFUrT01XVkJCNU9RZEJwZlNVYXp0VzhTQ1JsOG5uNlIzcGVhUnJDSVo2MD06UHlmZlhvMzBZZVJJOTlJS1dUV1YyVzZRNllybFZqRHJnUmc4YUcxT2RZcz0@5.57.38.7:26134
 vless://70a25a17-5aa4-486d-8f67-a3dec1e386eb@194.39.254.187:26139?security=none&encryption=mlkem768x25519plus.native.0rtt.li7xfZhY7UQVsGphqbA7VwHwuOW8dy3_xiS9smlBqBk&headerType=none&type=tcp
+vless://864a4717-7248-4c53-ace9-0cb3adeede36@tv.samesung.tr:47363?security=reality&encryption=none&pbk=6ePW9v314ZSQEB_NiMQIUYye1u7A9UIV3vjeDt8exBM&host=google.com&headerType=http&fp=chrome&type=tcp&sni=aparat.com&sid=40836d8b077e4865
