@@ -23105,3 +23105,4 @@ vless://7b6569fa-5fa3-4bcd-9d40-f441ebf630de@ml.qazrel.ir:2058?encryption=mlkem7
 ss://MjAyMi1ibGFrZTMtYWVzLTEyOC1nY206UzNCZFpqWGh1bkhubUJqbUpiempNUT09Om9kdmtRZEQyTXMxWFpqUWFXTVdtTEE9PQ==@85.133.230.134:8448
 ss://MjAyMi1ibGFrZTMtYWVzLTEyOC1nY206Mmgyc1Z6M2hremJNeWtiRDloZHVPQT09Om9kdmtRZEQyTXMxWFpqUWFXTVdtTEE9PQ==@85.133.230.12:8080
 ss://MjAyMi1ibGFrZTMtYWVzLTEyOC1nY206SmVsb3k1cjcrUXg4OFlGU2N6YTE1Zz09Om9kdmtRZEQyTXMxWFpqUWFXTVdtTEE9PQ==@85.133.230.11:8443
+vless://58478558-ea65-460a-8eee-6c1534e39357@5.57.38.116:18409?security=tls&alpn=http%2F1.1&encryption=none&insecure=0&headerType=none&fp=chrome&type=tcp&allowInsecure=0&sni=access.dastanacloud.ir
