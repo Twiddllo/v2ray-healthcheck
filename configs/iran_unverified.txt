@@ -23122,3 +23122,4 @@ vless://b9de9350-b859-4fc5-8d82-2f87682553ca@91.108.145.231:26131?security=&encr
 ss://MjAyMi1ibGFrZTMtYWVzLTI1Ni1nY206RXUyWFJnRjJVSklZVzhXVXhuOVNwNUVFZ2J0aTJSODkyTFZQZW5HY2kybz06V3B3SjRtRGRxRjdmeDZLRkF2UFVMbXQwQjlmV3ppSlZiWC9ENmlUd2xoYz0@5.57.38.7:36131
 vless://ec136b59-6127-4fb6-a222-dccf1ad0900a@dl.tak3.uploadeliasiran03.ir:8443?encryption=none&type=tcp&security=reality&headerType=none&sni=play.google.com&fp=chrome&pbk=9UpuSUEgust4Chto6fjXmOSdMDWf_adp3Ps3_deyHTQ&sid=39b301abbc615e74
 vless://eaeb9077-b90c-45e3-a52c-da847f5f86d7@5.61.28.51:443?encryption=none&type=raw&security=tls&sni=v5p.sabermusic.ir&fp=chrome&headertype=none
+ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpKUFlmelEwUVV0MDdDMFlFOWJLZVFyVjBvblpxSm9wbA%3D%3D@213.176.16.147:1080
