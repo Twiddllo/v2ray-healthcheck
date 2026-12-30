@@ -1,7 +1,5 @@
-# V2Ray Config Checker
-# No external dependencies - uses only Python standard library
-
-# Proxy Health Checker (socks5 / http / https)
-requests>=2.31.0
-PySocks>=1.7.1
-urllib3>=2.0.0
+# V2Ray config checker uses only the Python standard library.
+# Proxy health checker dependencies (pinned for reproducible CI installs):
+requests==2.34.2
+PySocks==1.7.1
+urllib3==2.8.1
