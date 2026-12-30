@@ -1,15 +1,21 @@
 #!/usr/bin/env python3
 
 import base64
+import binascii
+import http.client
 import re
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
-from typing import List, Set
+from concurrent.futures import ThreadPoolExecutor
+from typing import Dict, List, Set
 
 from .parser import ConfigParser, ProxyConfig
 
 _CONFIG_LINE = re.compile(r'^(vless|vmess|ss|trojan)://', re.IGNORECASE)
+_MAX_SOURCE_BYTES = 16 * 1024 * 1024
+_MAX_SUBSCRIPTION_BYTES = 16 * 1024 * 1024
 
 ALLOWED_PORTS = frozenset(
     {
@@ -29,14 +35,18 @@ class ConfigSourceManager:
         "https://raw.githubusercontent.com/barry-far/V2ray-Config/refs/heads/main/Splitted-By-Protocol/ss.txt",
         "https://raw.githubusercontent.com/barry-far/V2ray-Config/refs/heads/main/Splitted-By-Protocol/trojan.txt",
         "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/super-sub.txt",
-        # "https://raw.githubusercontent.com/ebrasha/free-v2ray-public-list/main/V2Ray-Config-By-EbraSha.txt",  DEAD
         "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/refs/heads/main/fast/configs.txt",
     ]
 
     def __init__(self, timeout: float = 30.0, max_configs: int = 0):
+        if timeout <= 0:
+            raise ValueError("timeout must be positive")
+        if max_configs < 0:
+            raise ValueError("max_configs must not be negative")
         self.timeout = timeout
         self.max_configs = max_configs
         self.parser = ConfigParser()
+        self.last_stats: Dict[str, int] = {}
 
     def get_configs_with_fallback(self) -> List[ProxyConfig]:
         configs = self.fetch_all_configs()
@@ -46,19 +56,32 @@ class ConfigSourceManager:
 
     def fetch_all_configs(self) -> List[ProxyConfig]:
         all_lines: List[str] = []
+        source_results: List[tuple] = []
 
-        for source_url in self.SOURCES:
-            label = '/'.join(source_url.rstrip('/').split('/')[-2:])
-            try:
-                print(f"Fetching {label}...", end=" ", flush=True)
-                lines = self._fetch_source(source_url)
-                if lines:
-                    all_lines.extend(lines)
-                    print(f"OK ({len(lines)} lines)")
-                else:
-                    print("empty")
-            except Exception as exc:
-                print(f"failed ({str(exc)[:50]})")
+        with ThreadPoolExecutor(
+            max_workers=min(4, max(1, len(self.SOURCES))),
+            thread_name_prefix="source-fetch",
+        ) as executor:
+            futures = [
+                executor.submit(self._fetch_source, source_url)
+                for source_url in self.SOURCES
+            ]
+            for source_url, future in zip(self.SOURCES, futures):
+                label = '/'.join(source_url.rstrip('/').split('/')[-2:])
+                try:
+                    lines = future.result()
+                    source_results.append((label, lines, None))
+                except Exception as exc:  # noqa: BLE001 - isolate source failures
+                    source_results.append((label, [], exc))
+
+        for label, lines, error in source_results:
+            if error is not None:
+                print(f"Fetching {label}... failed ({type(error).__name__})")
+            elif lines:
+                print(f"Fetching {label}... OK ({len(lines)} lines)")
+                all_lines.extend(lines)
+            else:
+                print(f"Fetching {label}... empty")
 
         configs = self.deduplicate(all_lines)
         if self.max_configs > 0 and len(configs) > self.max_configs:
@@ -67,15 +90,22 @@ class ConfigSourceManager:
         return configs
 
     def _fetch_source(self, url: str) -> List[str]:
-        headers = {'User-Agent': 'v2ray-healthcheck/1.0'}
-        request = urllib.request.Request(url, headers=headers)
+        parsed = urllib.parse.urlsplit(url)
+        if parsed.scheme != "https" or not parsed.netloc:
+            raise ValueError("Only HTTPS subscription sources are allowed")
 
+        headers = {'User-Agent': 'v2ray-healthcheck/2.0'}
+        request = urllib.request.Request(url, headers=headers)
+        content = ""
         for attempt in range(2):
             try:
                 with urllib.request.urlopen(request, timeout=self.timeout) as response:
-                    content = response.read().decode('utf-8', errors='ignore')
+                    raw = response.read(_MAX_SOURCE_BYTES + 1)
+                if len(raw) > _MAX_SOURCE_BYTES:
+                    raise ValueError("Subscription source exceeded size limit")
+                content = raw.decode('utf-8', errors='replace')
                 break
-            except (OSError, urllib.error.URLError):
+            except (OSError, urllib.error.URLError, http.client.HTTPException):
                 if attempt == 1:
                     raise
                 time.sleep(0.5)
@@ -87,13 +117,22 @@ class ConfigSourceManager:
         if not stripped:
             return []
 
-        lines = [line.strip() for line in stripped.splitlines() if line.strip()]
-        if any(_CONFIG_LINE.match(line) for line in lines):
-            return [line for line in lines if _CONFIG_LINE.match(line)]
+        lines = [
+            self._normalize_raw_line(line)
+            for line in stripped.splitlines()
+            if line.strip()
+        ]
+        matching = [line for line in lines if _CONFIG_LINE.match(line)]
+        if matching:
+            return matching
 
         decoded = self._try_decode_subscription(stripped)
         if decoded:
-            return [line for line in decoded if _CONFIG_LINE.match(line)]
+            return [
+                self._normalize_raw_line(line)
+                for line in decoded
+                if _CONFIG_LINE.match(self._normalize_raw_line(line))
+            ]
 
         return []
 
@@ -105,13 +144,19 @@ class ConfigSourceManager:
 
         for candidate in candidates:
             try:
-                padding = (-len(candidate)) % 4
-                payload = candidate + ('=' * padding if padding else '')
-                decoded = base64.b64decode(payload).decode('utf-8', errors='ignore')
-                decoded_lines = [line.strip() for line in decoded.splitlines() if line.strip()]
+                compact = re.sub(r'\s+', '', candidate)
+                padding = (-len(compact)) % 4
+                payload = compact + ('=' * padding if padding else '')
+                decoded_bytes = base64.b64decode(payload, validate=True)
+                if len(decoded_bytes) > _MAX_SUBSCRIPTION_BYTES:
+                    continue
+                decoded = decoded_bytes.decode('utf-8')
+                decoded_lines = [
+                    line.strip() for line in decoded.splitlines() if line.strip()
+                ]
                 if any(_CONFIG_LINE.match(line) for line in decoded_lines):
                     return decoded_lines
-            except Exception:
+            except (ValueError, binascii.Error, UnicodeError):
                 continue
         return []
 
@@ -119,30 +164,49 @@ class ConfigSourceManager:
         seen_keys: Set[str] = set()
         seen_raw: Set[str] = set()
         configs: List[ProxyConfig] = []
+        stats = {
+            "input_lines": len(lines),
+            "duplicates": 0,
+            "port_filtered": 0,
+            "unsupported": 0,
+            "malformed": 0,
+            "unique": 0,
+        }
 
         for line in lines:
             normalized_raw = self._normalize_raw_line(line)
-            if not normalized_raw or not _CONFIG_LINE.match(normalized_raw):
+            if not normalized_raw:
+                continue
+            if not _CONFIG_LINE.match(normalized_raw):
+                stats["unsupported"] += 1
                 continue
 
             if normalized_raw in seen_raw:
+                stats["duplicates"] += 1
                 continue
 
-            try:
-                config = self.parser.parse_config_line(normalized_raw)
-                if not config or config.port not in ALLOWED_PORTS:
-                    continue
-
-                key = self._get_config_key(config)
-                if key in seen_keys:
-                    continue
-
-                seen_keys.add(key)
-                seen_raw.add(normalized_raw)
-                configs.append(config)
-            except Exception:
+            config, reason = self.parser.parse_config_line_with_reason(normalized_raw)
+            if not config:
+                if reason.startswith("unsupported"):
+                    stats["unsupported"] += 1
+                else:
+                    stats["malformed"] += 1
+                continue
+            if config.port not in ALLOWED_PORTS:
+                stats["port_filtered"] += 1
                 continue
 
+            key = self._get_config_key(config)
+            if key in seen_keys:
+                stats["duplicates"] += 1
+                continue
+
+            seen_keys.add(key)
+            seen_raw.add(normalized_raw)
+            configs.append(config)
+
+        stats["unique"] = len(configs)
+        self.last_stats = stats
         return configs
 
     @staticmethod
@@ -150,30 +214,47 @@ class ConfigSourceManager:
         cleaned = line.strip()
         if not cleaned:
             return ""
-        return cleaned.replace('\u200b', '').replace('\ufeff', '')
+        return (
+            cleaned.replace('\u200b', '')
+            .replace('\ufeff', '')
+            .replace('\u200c', '')
+            .replace('\u200d', '')
+        )
+
+    @staticmethod
+    def _normalized_server(server: str) -> str:
+        return server.rstrip('.').casefold()
 
     @staticmethod
     def _get_config_key(config: ProxyConfig) -> str:
+        server = ConfigSourceManager._normalized_server(config.server)
         if config.protocol == 'vless':
             return (
-                f"vless:{config.uuid}:{config.server.lower()}:{config.port}:"
+                f"vless:{config.uuid}:{server}:{config.port}:"
                 f"{config.network}:{config.security}:{config.path}:{config.host}:"
-                f"{config.sni}:{config.flow}:{config.pbk}:{config.sid}:{config.fp}"
+                f"{config.sni}:{config.flow}:{config.pbk}:{config.sid}:{config.fp}:"
+                f"{config.encryption}:{config.alpn}:{config.header_type}:"
+                f"{config.service_name}:{config.mode}:{config.spider_x}"
             )
         if config.protocol == 'vmess':
             return (
-                f"vmess:{config.uuid}:{config.server.lower()}:{config.port}:"
+                f"vmess:{config.uuid}:{server}:{config.port}:"
                 f"{config.network}:{config.security}:{config.path}:{config.host}:"
-                f"{config.sni}:{config.alter_id}"
+                f"{config.sni}:{config.alter_id}:{config.header_type}:"
+                f"{config.alpn}:{config.fp}:{config.vmess_security}:"
+                f"{config.service_name}:{config.mode}"
             )
         if config.protocol == 'ss':
             return (
                 f"ss:{config.method}:{config.password}:"
-                f"{config.server.lower()}:{config.port}"
+                f"{server}:{config.port}"
             )
         if config.protocol == 'trojan':
             return (
-                f"trojan:{config.password}:{config.server.lower()}:{config.port}:"
-                f"{config.network}:{config.path}:{config.host}:{config.sni}"
+                f"trojan:{config.password}:{server}:{config.port}:"
+                f"{config.network}:{config.security}:{config.path}:{config.host}:"
+                f"{config.sni}:{config.flow}:{config.pbk}:{config.sid}:{config.fp}:"
+                f"{config.alpn}:{config.header_type}:{config.service_name}:"
+                f"{config.mode}:{config.spider_x}"
             )
         return config.raw_config.strip()

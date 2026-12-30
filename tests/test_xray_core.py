@@ -41,7 +41,7 @@ class XrayCoreStartupTests(unittest.TestCase):
             "trojan": "trojan://password@192.0.2.1:443?sni=example.invalid",
         }
 
-        for index, (protocol, link) in enumerate(samples.items()):
+        for protocol, link in samples.items():
             with self.subTest(protocol=protocol):
                 proxy = ConfigParser.parse_config_line(link)
                 self.assertIsNotNone(proxy)

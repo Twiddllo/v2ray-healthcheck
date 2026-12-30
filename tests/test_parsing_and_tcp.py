@@ -1,6 +1,6 @@
+import socket
 import threading
 import time
-import socket
 import unittest
 from unittest import mock
 

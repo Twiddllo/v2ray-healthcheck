@@ -20,12 +20,15 @@ import json
 import os
 import ssl
 import tempfile
+import threading
 import time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from datetime import datetime, timezone
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
 import requests
+
+from .dns import getaddrinfo_with_timeout, is_blocked_address
 
 _RAW_BASE = "https://raw.githubusercontent.com/EDT-Pages/Proxy-List/main/data"
 DEFAULT_SOURCES: Dict[str, Tuple[str, str]] = {
@@ -79,7 +82,9 @@ def parse_proxy(proxy_url: str) -> Optional[Tuple[str, int]]:
         port = int(port_text)
     except (TypeError, ValueError):
         return None
-    if not host or not (0 < port < 65536):
+    if not host or any(ch.isspace() or ord(ch) < 32 for ch in host):
+        return None
+    if not (0 < port < 65536):
         return None
     return host, port
 
@@ -91,24 +96,30 @@ def format_host_port(host: str, port: int) -> str:
 
 
 def is_blocked_host(host: str) -> bool:
-    """Return True for private, loopback or reserved IP literals.
-
-    Non-IP hostnames are not resolvable here and are left to the checker;
-    a DNS name resolving to a private range will simply fail the real
-    HTTPS test.
-    """
+    """Return True for private, loopback or reserved IP literals."""
     try:
-        address = ipaddress.ip_address(host)
+        ipaddress.ip_address(host)
     except ValueError:
         return False
-    return (
-        address.is_private
-        or address.is_loopback
-        or address.is_reserved
-        or address.is_link_local
-        or address.is_multicast
-        or address.is_unspecified
-    )
+    return is_blocked_address(host)
+
+
+def _resolve_and_validate_host(host: str, timeout: float) -> bool:
+    """Validate a hostname, resolving it and rejecting non-public targets."""
+    try:
+        ipaddress.ip_address(host)
+        return not is_blocked_address(host)
+    except ValueError:
+        pass
+
+    results = getaddrinfo_with_timeout(host, None, timeout)
+    if not results:
+        return False
+    for result in results:
+        address = result[4][0]
+        if is_blocked_address(address):
+            return False
+    return True
 
 
 def is_valid_ip(value: str) -> bool:
@@ -178,6 +189,12 @@ class ProxyChecker:
         input_url: Optional[str] = None,
         output_file: Optional[str] = None,
     ):
+        if timeout <= 0:
+            raise ValueError("timeout must be positive")
+        if max_workers < 1:
+            raise ValueError("max_workers must be at least 1")
+        if retries < 0:
+            raise ValueError("retries must not be negative")
         self.sources = dict(sources or DEFAULT_SOURCES)
         # Backwards-compatible single-source overrides.
         if input_url is not None or output_file is not None:
@@ -188,7 +205,11 @@ class ProxyChecker:
         self.max_workers = max_workers
         self.retries = retries
         self.max_per_country = max(1, max_per_country)
+        self._custom_session = session is not None
         self.session = session or requests.Session()
+        self._thread_local = threading.local()
+        self._thread_sessions: List[requests.Session] = []
+        self._thread_sessions_lock = threading.Lock()
         self.https_getter = https_getter or https_proxy_get
 
         self.runner_ip: Optional[str] = None
@@ -241,9 +262,11 @@ class ProxyChecker:
             if parsed is None:
                 continue
             host, port = parsed
-            if is_blocked_host(host):
+            if not _resolve_and_validate_host(
+                host, min(self.timeout, 3.0)
+            ):
                 continue
-            key = (host, port)
+            key = (host.casefold(), port)
             if key in seen:
                 continue
             seen.add(key)
@@ -254,11 +277,42 @@ class ProxyChecker:
         scheme = "socks5h" if kind == "socks5" else kind
         return f"{scheme}://{format_host_port(host, port)}"
 
+    def _worker_session(self) -> requests.Session:
+        if self._custom_session:
+            return self.session
+        session = getattr(self._thread_local, "session", None)
+        if session is None:
+            session = requests.Session()
+            self._thread_local.session = session
+            with self._thread_sessions_lock:
+                self._thread_sessions.append(session)
+        return session
+
+    def _close_worker_sessions(self) -> None:
+        if self._custom_session:
+            return
+        with self._thread_sessions_lock:
+            sessions = list(self._thread_sessions)
+            self._thread_sessions.clear()
+        for session in sessions:
+            try:
+                session.close()
+            except Exception:  # noqa: BLE001 - best effort cleanup
+                pass
+
+    def close(self) -> None:
+        self._close_worker_sessions()
+        if not self._custom_session:
+            try:
+                self.session.close()
+            except Exception:  # noqa: BLE001 - best effort cleanup
+                pass
+
     def _get_via_requests(
         self, proxy_url: str, target_url: str
     ) -> Tuple[int, str]:
         proxies = {"http": proxy_url, "https": proxy_url}
-        response = self.session.get(
+        response = self._worker_session().get(
             target_url,
             proxies=proxies,
             timeout=self.timeout,
@@ -321,13 +375,27 @@ class ProxyChecker:
     ) -> Tuple[List[Dict[str, Any]], int]:
         """Keep the fastest ``max_per_country`` proxies for each country."""
         buckets: Dict[str, List[Dict[str, Any]]] = {}
-        for result in sorted(results, key=lambda entry: entry["latency_ms"]):
+        ordered = sorted(
+            results,
+            key=lambda entry: (
+                entry["latency_ms"],
+                str(entry.get("proxy", "")),
+                str(entry.get("id", "")),
+            ),
+        )
+        for result in ordered:
             country = str(result.get("country") or "ZZ").strip().upper() or "ZZ"
             bucket = buckets.setdefault(country, [])
             if len(bucket) < max_per_country:
                 bucket.append(result)
         selected = [result for bucket in buckets.values() for result in bucket]
-        selected.sort(key=lambda entry: entry["latency_ms"])
+        selected.sort(
+            key=lambda entry: (
+                entry["latency_ms"],
+                str(entry.get("proxy", "")),
+                str(entry.get("id", "")),
+            )
+        )
         return selected, len(buckets)
 
     @staticmethod
@@ -383,20 +451,40 @@ class ProxyChecker:
 
         self.working_by_kind = {kind: [] for kind in self.sources}
         if all_candidates:
-            with ThreadPoolExecutor(max_workers=self.max_workers) as executor:
-                futures = [
-                    (
-                        kind,
-                        executor.submit(
-                            self.check_one, item, host, port, kind
-                        ),
-                    )
-                    for kind, item, host, port in all_candidates
-                ]
-                for kind, future in futures:
-                    result = future.result()
-                    if result is not None:
-                        self.working_by_kind[kind].append(result)
+            iterator = iter(all_candidates)
+            futures: Dict[Any, str] = {}
+            try:
+                with ThreadPoolExecutor(
+                    max_workers=self.max_workers, thread_name_prefix="proxy-check"
+                ) as executor:
+                    def fill_queue() -> None:
+                        while len(futures) < self.max_workers * 2:
+                            try:
+                                kind, item, host, port = next(iterator)
+                            except StopIteration:
+                                return
+                            futures[
+                                executor.submit(
+                                    self.check_one, item, host, port, kind
+                                )
+                            ] = kind
+
+                    fill_queue()
+                    while futures:
+                        completed, _ = wait(
+                            futures, timeout=0.5, return_when=FIRST_COMPLETED
+                        )
+                        for future in completed:
+                            kind = futures.pop(future)
+                            try:
+                                result = future.result()
+                            except Exception:  # noqa: BLE001 - isolate proxy failures
+                                result = None
+                            if result is not None:
+                                self.working_by_kind[kind].append(result)
+                        fill_queue()
+            finally:
+                self._close_worker_sessions()
 
         failed = set(fetch_failed)
         self.passed = 0
@@ -439,25 +527,70 @@ class ProxyChecker:
 Socks5Checker = ProxyChecker
 
 
+def _env_number(
+    names: Tuple[str, ...],
+    default: float,
+    cast: Callable[[str], float],
+    minimum: float,
+    maximum: float,
+) -> float:
+    for name in names:
+        raw = os.environ.get(name, "").strip()
+        if not raw:
+            continue
+        try:
+            value = cast(raw)
+        except ValueError:
+            return default
+        if minimum <= value <= maximum:
+            return value
+        return default
+    return default
+
+
 def main() -> None:
     checker = ProxyChecker(
         timeout=float(
-            os.environ.get("PROXY_TIMEOUT", os.environ.get("SOCKS5_TIMEOUT", DEFAULT_TIMEOUT))
+            _env_number(
+                ("PROXY_TIMEOUT", "SOCKS5_TIMEOUT"),
+                DEFAULT_TIMEOUT,
+                float,
+                0.1,
+                120.0,
+            )
         ),
         max_workers=int(
-            os.environ.get(
-                "PROXY_MAX_WORKERS",
-                os.environ.get("SOCKS5_MAX_WORKERS", DEFAULT_MAX_WORKERS),
+            _env_number(
+                ("PROXY_MAX_WORKERS", "SOCKS5_MAX_WORKERS"),
+                DEFAULT_MAX_WORKERS,
+                int,
+                1,
+                256,
             )
         ),
         retries=int(
-            os.environ.get("PROXY_RETRIES", os.environ.get("SOCKS5_RETRIES", DEFAULT_RETRIES))
+            _env_number(
+                ("PROXY_RETRIES", "SOCKS5_RETRIES"),
+                DEFAULT_RETRIES,
+                int,
+                0,
+                5,
+            )
         ),
         max_per_country=int(
-            os.environ.get("PROXY_MAX_PER_COUNTRY", DEFAULT_MAX_PER_COUNTRY)
+            _env_number(
+                ("PROXY_MAX_PER_COUNTRY",),
+                DEFAULT_MAX_PER_COUNTRY,
+                int,
+                1,
+                100,
+            )
         ),
     )
-    raise SystemExit(checker.run())
+    try:
+        raise SystemExit(checker.run())
+    finally:
+        checker.close()
 
 
 if __name__ == "__main__":

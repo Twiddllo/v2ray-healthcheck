@@ -222,8 +222,13 @@ class E2ETests(unittest.TestCase):
             with self.subTest(endpoint=failed_endpoint):
                 validator = XrayValidator()
 
-                def check(_port, endpoint, failed=failed_endpoint):
-                    if endpoint == validator.REQUIRED_SITE_ENDPOINT:
+                def check(
+                    _port,
+                    endpoint,
+                    failed=failed_endpoint,
+                    required=validator.REQUIRED_SITE_ENDPOINT,
+                ):
+                    if endpoint == required:
                         return True
                     return endpoint != failed
 

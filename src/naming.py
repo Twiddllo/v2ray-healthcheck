@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import base64
+import binascii
 import http.client
 import ipaddress
 import json
@@ -47,24 +48,48 @@ class GeoLocator:
     def __init__(self, timeout: float = 5.0):
         self.timeout = timeout
         self._cache: Dict[str, Tuple[str, str]] = {}
+        self._detail_cache: Dict[str, Dict[str, str]] = {}
         self._lock = threading.Lock()
 
     def locate(self, address: str) -> Tuple[str, str]:
+        details = self.locate_details(address)
+        return details["country_code"], details["flag"]
+
+    def locate_details(self, address: str) -> Dict[str, str]:
         try:
             normalized = str(ipaddress.ip_address(address))
         except ValueError:
-            return "ZZ", country_flag("ZZ")
+            return self._unknown_details()
 
         with self._lock:
-            cached = self._cache.get(normalized)
+            cached = self._detail_cache.get(normalized)
             if cached:
-                return cached
+                return dict(cached)
 
-        result = ("ZZ", country_flag("ZZ"))
-        url = "https://ipwho.is/" + urllib.parse.quote(normalized, safe=":")
+        details = self._lookup_details(normalized)
+
+        with self._lock:
+            existing = self._detail_cache.setdefault(normalized, details)
+            self._cache.setdefault(
+                normalized, (existing["country_code"], existing["flag"])
+            )
+            return dict(existing)
+
+    @staticmethod
+    def _unknown_details() -> Dict[str, str]:
+        return {
+            "country_code": "ZZ",
+            "flag": country_flag("ZZ"),
+            "asn": "",
+            "organization": "",
+        }
+
+    def _lookup_details(self, address: str) -> Dict[str, str]:
+        details = self._unknown_details()
+        quoted = urllib.parse.quote(address, safe=":")
         request = urllib.request.Request(
-            url,
-            headers={"User-Agent": "v2ray-healthcheck/1.0"},
+            "https://ipwho.is/" + quoted,
+            headers={"User-Agent": "v2ray-healthcheck/2.0"},
         )
         try:
             with urllib.request.urlopen(request, timeout=self.timeout) as response:
@@ -72,7 +97,17 @@ class GeoLocator:
             if isinstance(payload, dict):
                 code = str(payload.get("country_code", "")).upper()
                 if payload.get("success") is True and _COUNTRY_CODES.fullmatch(code):
-                    result = (code, country_flag(code))
+                    details = {
+                        "country_code": code,
+                        "flag": country_flag(code),
+                        "asn": self._asn_value(payload),
+                        "organization": str(
+                            (payload.get("connection") or {}).get("org", "")
+                            if isinstance(payload.get("connection"), dict)
+                            else ""
+                        )[:128],
+                    }
+                    return details
         except (
             http.client.HTTPException,
             OSError,
@@ -82,14 +117,48 @@ class GeoLocator:
         ):
             pass
 
-        with self._lock:
-            return self._cache.setdefault(normalized, result)
+        fallback_request = urllib.request.Request(
+            "https://ipapi.co/" + quoted + "/country/",
+            headers={"User-Agent": "v2ray-healthcheck/2.0"},
+        )
+        try:
+            with urllib.request.urlopen(
+                fallback_request, timeout=self.timeout
+            ) as response:
+                code = response.read(32).decode("ascii", errors="ignore").strip().upper()
+            if _COUNTRY_CODES.fullmatch(code):
+                details = {
+                    "country_code": code,
+                    "flag": country_flag(code),
+                    "asn": "",
+                    "organization": "",
+                }
+        except (
+            http.client.HTTPException,
+            OSError,
+            UnicodeError,
+            urllib.error.URLError,
+        ):
+            pass
+        return details
+
+    @staticmethod
+    def _asn_value(payload: dict) -> str:
+        connection = payload.get("connection")
+        if not isinstance(connection, dict):
+            return ""
+        asn = connection.get("asn")
+        if asn is None:
+            return ""
+        return str(asn)[:64]
 
     def locate_many(
         self, addresses: Iterable[str], max_workers: int = 16
     ) -> Dict[str, Tuple[str, str]]:
         unique = tuple(dict.fromkeys(addresses))
-        with ThreadPoolExecutor(max_workers=max_workers) as executor:
+        if not unique:
+            return {}
+        with ThreadPoolExecutor(max_workers=min(max_workers, len(unique))) as executor:
             results = executor.map(self.locate, unique)
             return dict(zip(unique, results))
 
@@ -120,7 +189,7 @@ def rewrite_config_name(raw_config: str, protocol: str, name: str) -> str:
                 )
             ).decode("ascii")
             return f"{prefix}://{updated}"
-        except (ValueError, UnicodeError, json.JSONDecodeError):
+        except (ValueError, UnicodeError, json.JSONDecodeError, binascii.Error):
             return raw_config
 
     parts = urllib.parse.urlsplit(raw_config)
