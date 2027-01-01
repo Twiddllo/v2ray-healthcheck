@@ -22684,9 +22684,9 @@ vless://c697bd01-7fc3-49a0-92f9-f318be31bc72@d0pd4ykgef.clafixa.ir:4500?encrypti
 vless://c697bd01-7fc3-49a0-92f9-f318be31bc72@cdt4w9oluf.shopspeedy.ir:6500?encryption=none&security=tls&type=ws&headerType=none&path=%2F&host=tr.pasarguardspeed.ir&sni=tr.pasarguardspeed.ir&fp=chrome
 vless://b79e3ef1-0819-4fb3-a211-3c444939dd97@nukacola.darkdring.ir:2053?path=%2F&security=tls&encryption=mlkem768x25519plus.native.0rtt.QQT1pODi2a9n6JlR3pQSEwEX1th2ZeNyFkV9q0KfgHA&insecure=0&fp=chrome&type=ws&allowInsecure=0&sni=nukacola.darkdring.ir
 vless://c697bd01-7fc3-49a0-92f9-f318be31bc72@sztnmlw1h0.claqera.ir:4592?encryption=none&security=tls&type=ws&headerType=none&path=%2F&host=TunLv.pasarguardspeed.ir&sni=TunLv.pasarguardspeed.ir&fp=chrome
-vless://5703f479-729b-4d74-b2de-180d24d5b73c@germany.emergency-service.org:443?path=%2F&security=tls&encryption=none&insecure=0&host=germany.emergency-service.org&fp=chrome&type=ws&allowInsecure=0&sni=germany.emergency-service.org
 ss://YWVzLTI1Ni1nY206VG5aY3h5WTBnS3JlejJUOXNmSUZtRmpS@mr.vrshekan.site:2032
 ss://YWVzLTI1Ni1nY206UHNkelp3WTA3UkZpN3d3Y2JEMlhsZz09@nova.vrshekan.site:2033
 ss://YWVzLTI1Ni1nY206ZUJSRzdHVXk2NUNuNUhWcWppeElfRUhjajN2MGY1WUg@filo.vrshekan.site:2034
-vless://5703f479-729b-4d74-b2de-180d24d5b73c@fn.emergency-service.org:443?path=%2F&security=tls&encryption=none&insecure=0&host=fn.emergency-service.org&fp=chrome&type=ws&allowInsecure=0&sni=fn.emergency-service.org
 vless://5703f479-729b-4d74-b2de-180d24d5b73c@germany2.emergency-service.org:443?path=%2F&security=tls&encryption=none&insecure=0&host=germany2.emergency-service.org&fp=chrome&type=ws&allowInsecure=0&sni=germany2.emergency-service.org
+vless://0952636d-2f66-4ad3-8c47-cd3ed953ced1@germany.emergency-service.org:443?path=%2F&security=tls&encryption=none&insecure=0&host=germany.emergency-service.org&fp=chrome&type=ws&allowInsecure=0&sni=germany.emergency-service.org
+vless://0952636d-2f66-4ad3-8c47-cd3ed953ced1@france.emergency-service.org:8443?path=%2F&security=tls&encryption=none&insecure=0&host=france.emergency-service.org&fp=firefox&type=ws&allowInsecure=0&sni=france.emergency-service.org
