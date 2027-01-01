@@ -1,30 +1,30 @@
 {
-  "versionCode": 20009,
-  "versionName": "2.2.4",
+  "versionCode": 20010,
+  "versionName": "2.2.5",
   "packageName": "io.twiddllo.smartvpn",
   "developer": "Twiddllo",
   "minSdk": 29,
-  "publishedAt": "2027-01-01T13:33:58Z",
-  "apkSha256": "6d12f085ea04d8b33e99adbd841e6f54a787e766ae91df5407b2c1586d907aaf",
-  "apkSizeBytes": 157300130,
+  "publishedAt": "2027-01-01T16:28:33Z",
+  "apkSha256": "c0732726447502db172af08a16ce903913ab1e11ec3aa9427796313f346900a0",
+  "apkSizeBytes": 157302394,
   "apkParts": [
     {
-      "url": "https://raw.githubusercontent.com/Twiddllo/v2ray-healthcheck/main/updates/legacy/Twidd-Smart-VPN-v2.2.4.part00",
+      "url": "https://raw.githubusercontent.com/Twiddllo/v2ray-healthcheck/main/updates/legacy/Twidd-Smart-VPN-v2.2.5.part00",
       "sizeBytes": 70000000,
-      "sha256": "5eb8fc5eedffbe3c533d2422a6c23735f7db9e0b0fda700bf7c3679b7d28bece"
+      "sha256": "002ba28083dd8ee77598a8064ce941e4798b789b505533ee2cd6a33e89a7e0aa"
     },
     {
-      "url": "https://raw.githubusercontent.com/Twiddllo/v2ray-healthcheck/main/updates/legacy/Twidd-Smart-VPN-v2.2.4.part01",
+      "url": "https://raw.githubusercontent.com/Twiddllo/v2ray-healthcheck/main/updates/legacy/Twidd-Smart-VPN-v2.2.5.part01",
       "sizeBytes": 70000000,
-      "sha256": "332082e3e8de6dda73541320fb5b6aae5d074ca3e0d8f94a12afebded0af07e3"
+      "sha256": "10bb17cdf19325c162a212d81b8dface765d26e8ca0c3267dce2d66db0790d2d"
     },
     {
-      "url": "https://raw.githubusercontent.com/Twiddllo/v2ray-healthcheck/main/updates/legacy/Twidd-Smart-VPN-v2.2.4.part02",
-      "sizeBytes": 17300130,
-      "sha256": "6d06a47e25ea280448b1ab3b754a87920b768d2b4b6a86927c98a8d927463cb4"
+      "url": "https://raw.githubusercontent.com/Twiddllo/v2ray-healthcheck/main/updates/legacy/Twidd-Smart-VPN-v2.2.5.part02",
+      "sizeBytes": 17302394,
+      "sha256": "58fcc6c289cba4041c455e7af81ece1bb2a6712f55af96790d34658c1c8312dc"
     }
   ],
-  "releaseNotes": "# Twidd Smart VPN v2.2.4 \u2014 Connection Methods, CDN Fronting, Protocols & LAN Proxy Sharing\n\nThis is a mandatory update for all older builds.\n\n## Fix in v2.2.4\n\n- Fixed CDN Fronting startup on Android 14+ (`Writable dex file ... is not allowed`): the extracted `psiphon-core.jar` is now safely replaced and marked read-only before `DexClassLoader` loads it.\n\n## Mobile\n\n- **Connection method selector** at the top of Settings:\n  - Automatic\n  - CDN Fronting\n  - Xray Connection\n  - Aether\n- **Xray server source selector** when Xray Connection is chosen:\n  - My Personal Servers\n  - GitHub Scraped Servers\n- **Automatic fallback:** normal/Xray connection methods \u2192 Fast Speed \u2192 CDN\n  Fronting. Fast Speed is attempted immediately before CDN Fronting; failure is\n  reported only after the sequence is exhausted. Explicit methods do not fall\n  back to other methods.\n- **Removed from menu choices:** Fast Speed and Filters Bypass. Fast Speed is\n  now part of the automatic sequence; Filters Bypass is no longer part of the\n  normal connection flow.\n- **CDN Fronting / Psiphon tunnel-core integration** using the ShiroKhorshid\n  implementation:\n  - Domain Fronted protocols (HTTPS / HTTP / QUIC)\n  - CDN Fronted protocols (HTTPS / HTTP / QUIC)\n  - All 11 Conduit Relay (`INPROXY-WEBRTC-*`) protocols\n  - Manual protocol selection in Advanced Settings\n  - CDN edge IP/CIDR and CDN SNI hostname overrides in Advanced Settings\n- **Share proxy on network:** exposes HTTP and SOCKS5 proxies to other devices\n  on the same Wi-Fi network, excludes LAN ranges from the VPN interface, and\n  shows the connection address on the home screen.\n- Normal Connection priority prelude: Quick Tunnel \u2192 Exit Node \u2192 GitHub scan.\n- Mobile motion polish and updated home/settings UI.\n\n## Desktop (Linux x64 & Windows x64)\n\n- Same version as Android (`2.2.4`, `versionCode 20009`).\n- Responsive PC interface with persistent sidebar, wide 3D globe stage,\n  right-hand connection rail, docked server browser, desktop dialogs and a\n  resizable 1240\u00d7820 window (minimum 960\u00d7640).\n- Priority connection flow and shared core updates from v2.2.4.\n- Bundled Xray-core v26.12.22, Aether v2.5.4, Wintun 0.14.1, Windows JRE 17 and\n  Geo assets.\n\n## Compatibility\n\n- Android package: `io.twiddllo.smartvpn`\n- Android version: `2.2.4` (`versionCode 20009`)\n- Same release signing key; existing settings and data are preserved.\n\n## Release assets\n\n- Android: `Twidd-Smart-VPN-v2.2.4.apk` (complete signed APK)\n- Linux x64: `Twidd-Smart-VPN-v2.2.4-linux-x64.tar.gz`\n- Ubuntu amd64: `twidd-smart-vpn_2.2.4_amd64.deb`\n- Windows x64: `Twidd-Smart-VPN-v2.2.4-windows-x64.zip`\n- Metadata/checksums: `release-metadata.json`, `desktop-release-metadata.json`, `SHA256SUMS`",
+  "releaseNotes": "# Twidd Smart VPN v2.2.5 \u2014 Connection Methods, CDN Fronting, Protocols & LAN Proxy Sharing\n\nThis is a mandatory update for all older builds.\n\n## Fixes in v2.2.5\n\n- Fixed `Could not start CDN Fronting tunnel: go.Seq`: `libpsiphon.so` is now loaded by absolute path through a helper class on the isolated Psiphon class loader before `go.Seq` initialization, with class-loader name fallback and real native/linker error propagation.\n- Keeps the v2.2.4 Android 14+ read-only dex jar fix.\n\n## Mobile\n\n- **Connection method selector** at the top of Settings:\n  - Automatic\n  - CDN Fronting\n  - Xray Connection\n  - Aether\n- **Xray server source selector** when Xray Connection is chosen:\n  - My Personal Servers\n  - GitHub Scraped Servers\n- **Automatic fallback:** normal/Xray connection methods \u2192 Fast Speed \u2192 CDN\n  Fronting. Fast Speed is attempted immediately before CDN Fronting; failure is\n  reported only after the sequence is exhausted. Explicit methods do not fall\n  back to other methods.\n- **Removed from menu choices:** Fast Speed and Filters Bypass. Fast Speed is\n  now part of the automatic sequence; Filters Bypass is no longer part of the\n  normal connection flow.\n- **CDN Fronting / Psiphon tunnel-core integration** using the ShiroKhorshid\n  implementation:\n  - Domain Fronted protocols (HTTPS / HTTP / QUIC)\n  - CDN Fronted protocols (HTTPS / HTTP / QUIC)\n  - All 11 Conduit Relay (`INPROXY-WEBRTC-*`) protocols\n  - Manual protocol selection in Advanced Settings\n  - CDN edge IP/CIDR and CDN SNI hostname overrides in Advanced Settings\n- **Share proxy on network:** exposes HTTP and SOCKS5 proxies to other devices\n  on the same Wi-Fi network, excludes LAN ranges from the VPN interface, and\n  shows the connection address on the home screen.\n- Normal Connection priority prelude: Quick Tunnel \u2192 Exit Node \u2192 GitHub scan.\n- Mobile motion polish and updated home/settings UI.\n\n## Desktop (Linux x64 & Windows x64)\n\n- Same version as Android (`2.2.5`, `versionCode 20010`).\n- Responsive PC interface with persistent sidebar, wide 3D globe stage,\n  right-hand connection rail, docked server browser, desktop dialogs and a\n  resizable 1240\u00d7820 window (minimum 960\u00d7640).\n- Priority connection flow and shared core updates from v2.2.5.\n- Bundled Xray-core v26.12.22, Aether v2.5.4, Wintun 0.14.1, Windows JRE 17 and\n  Geo assets.\n\n## Compatibility\n\n- Android package: `io.twiddllo.smartvpn`\n- Android version: `2.2.5` (`versionCode 20010`)\n- Same release signing key; existing settings and data are preserved.\n\n## Release assets\n\n- Android: `Twidd-Smart-VPN-v2.2.5.apk` (complete signed APK)\n- Linux x64: `Twidd-Smart-VPN-v2.2.5-linux-x64.tar.gz`\n- Ubuntu amd64: `twidd-smart-vpn_2.2.5_amd64.deb`\n- Windows x64: `Twidd-Smart-VPN-v2.2.5-windows-x64.zip`\n- Metadata/checksums: `release-metadata.json`, `desktop-release-metadata.json`, `SHA256SUMS`",
   "mandatory": true,
-  "minSupportedVersionCode": 20009
+  "minSupportedVersionCode": 20010
 }
