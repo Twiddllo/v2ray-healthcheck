@@ -169,8 +169,9 @@ If no configs can be fetched, no TCP checks pass, or no configs pass Xray valida
 
 | Workflow / service | Schedule | Output |
 | --- | --- | --- |
-| `.github/workflows/check.yml` | every 2 hours + manual | `configs/result.txt`, `configs/iran.txt`, `configs/split-by-*` |
-| `.github/workflows/socks5-check.yml` | every 2 hours + manual | `proxies/socks5.json`, `proxies/http.json`, `proxies/https.json` |
+| `.github/workflows/ci.yml` | push to main, pull requests + manual | lint, type-check, byte-compile and unit test results |
+| `.github/workflows/check.yml` | every 2 hours, checker code changes + manual | `configs/result.txt`, `configs/iran.txt`, `configs/split-by-*` |
+| `.github/workflows/socks5-check.yml` | every 2 hours, proxy checker changes + manual | `proxies/socks5.json`, `proxies/http.json`, `proxies/https.json` |
 | Server discovery | scheduled | `configs/server-results.txt` |
 | Cloudflare pipeline | hourly | `configs/cloudflare.txt` |
 | Iran unverified mirror | live sync | `configs/iran_unverified.txt` |
@@ -185,7 +186,9 @@ Workflow hardening:
 - Python runtime and lint dependencies are pinned to exact versions.
 - Results are transferred through short-lived artifacts; empty results are rejected before publishing.
 - Publishing skips commits when files are unchanged, retries rebase/push safely, uses `[skip ci]`, and uses the repository owner identity (`Twiddllo <alireza.nekounam86@gmail.com>`).
-- `check.yml` runs `ruff`, `mypy`, byte-compilation and the full test suite before the checker.
+- `check.yml` and `socks5-check.yml` install both runtime and development dependencies, then run `ruff`, `mypy`, byte-compilation and the full test suite before the checker.
+- `ci.yml` runs the same static analysis and test suite on Python 3.10 and 3.11 for pushes and pull requests with read-only permissions, without running network-heavy checkers or writing to the repository.
+- Data-sync commits (`configs/`, `proxies/`, `data/`, `updates/`) no longer trigger full checker runs through the workflow push filters.
 
 ## Security considerations
 

@@ -6,10 +6,11 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class WorkflowSecurityTests(unittest.TestCase):
     def test_actions_are_pinned_to_immutable_commits(self):
-        for name in ("check.yml", "socks5-check.yml"):
-            text = (ROOT / ".github" / "workflows" / name).read_text(
-                encoding="utf-8"
-            )
+        workflows = sorted((ROOT / ".github" / "workflows").glob("*.yml"))
+        self.assertTrue(workflows)
+        for path in workflows:
+            name = path.name
+            text = path.read_text(encoding="utf-8")
             uses = [
                 line.strip()
                 for line in text.splitlines()
@@ -37,6 +38,22 @@ class WorkflowSecurityTests(unittest.TestCase):
                 self.assertIn("Twiddllo", text)
                 self.assertIn("alireza.nekounam86@gmail.com", text)
                 self.assertIn("[skip ci]", text)
+
+    def test_check_workflow_installs_runtime_and_lint_dependencies(self):
+        text = (ROOT / ".github" / "workflows" / "check.yml").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("pip install", text)
+        self.assertIn("-r requirements.txt", text)
+        self.assertIn("-r requirements-dev.txt", text)
+
+    def test_ci_workflow_is_read_only(self):
+        text = (ROOT / ".github" / "workflows" / "ci.yml").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("permissions:\n  contents: read", text)
+        self.assertNotIn("contents: write", text)
+        self.assertIn("persist-credentials: false", text)
 
     def test_xray_download_is_checksum_verified(self):
         text = (ROOT / ".github" / "workflows" / "check.yml").read_text(
