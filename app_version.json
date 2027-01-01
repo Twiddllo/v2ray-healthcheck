@@ -1,25 +1,30 @@
 {
-  "versionCode": 20007,
-  "versionName": "2.2.2",
+  "versionCode": 20008,
+  "versionName": "2.2.3",
   "packageName": "io.twiddllo.smartvpn",
   "developer": "Twiddllo",
   "minSdk": 29,
-  "publishedAt": "2026-12-27T00:34:48Z",
-  "apkSha256": "90c6e176d3a284b135a0483a4c359277e35ba6aa202178861715e500a9a7d0d2",
-  "apkSizeBytes": 136229508,
+  "publishedAt": "2027-01-01T13:01:04Z",
+  "apkSha256": "8edd2e0658a0f9e82f1c08350a9aa7aac002e29edd28af236e88d68fb48d7d66",
+  "apkSizeBytes": 157299846,
   "apkParts": [
     {
-      "url": "https://raw.githubusercontent.com/Twiddllo/v2ray-healthcheck/main/updates/legacy/Twidd-Smart-VPN-v2.2.2.part00",
+      "url": "https://raw.githubusercontent.com/Twiddllo/v2ray-healthcheck/main/updates/legacy/Twidd-Smart-VPN-v2.2.3.part00",
       "sizeBytes": 70000000,
-      "sha256": "ce3de01dcb0b52f7c182b28a03c5a5267d2f4ef77b6b9d4bfdf05d7c447db7a1"
+      "sha256": "323f8d324d6034b29fc737d32ca36c88d9ef10e463f2d70c4f8ddff33b194a9e"
     },
     {
-      "url": "https://raw.githubusercontent.com/Twiddllo/v2ray-healthcheck/main/updates/legacy/Twidd-Smart-VPN-v2.2.2.part01",
-      "sizeBytes": 66229508,
-      "sha256": "038014bef7fd8140a87b479aeece196cf1cb571e01966b378f4de26a38357dea"
+      "url": "https://raw.githubusercontent.com/Twiddllo/v2ray-healthcheck/main/updates/legacy/Twidd-Smart-VPN-v2.2.3.part01",
+      "sizeBytes": 70000000,
+      "sha256": "38b5ddeaf95b38c804353f782d2ac2b41ccbe9d83928e9ddbb20317883c807a6"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Twiddllo/v2ray-healthcheck/main/updates/legacy/Twidd-Smart-VPN-v2.2.3.part02",
+      "sizeBytes": 17299846,
+      "sha256": "47f5276a0c1a37d5e966998a23295a20939a10ac6c8e7c4668b0e6ffc6a7e204"
     }
   ],
-  "releaseNotes": "# Twidd Smart VPN v2.2.2 \u2014 Mandatory Update\n\nThis is a **mandatory update** for every older version, including v2.2.0 and v2.2.1.\n\n## Changes\n\n- **Verified Config Sync removed from Settings:** the backend endpoint and token are fixed at build time and can no longer be viewed or changed by users. The app still automatically reports verified configs and successful connection results to the owner's server for future updates.\n- **Fast Speed 3D globe rays:** Fast Speed connections now show the curved route on the Earth. With Static IP / Exit Node active, the second curved ray is drawn from the Aeros/MASQUE endpoint country to the exit/proxy country; normal Fast Speed also shows the verified exit ray when the actual exit country differs from the endpoint country.\n- **Normal scan history saved on device:** every successful normal connection now saves the full ranked scan result locally for Quick Connection.\n- **Quick Connection options:** Quick Connection now offers two explicit choices \u2014 **USE OLDER SCAN** and **FRESH SCAN** \u2014 so users can pick a saved scan or force a new scan.\n- **Expanded Advanced Settings:** many new developer controls were added and wired into the pipeline:\n  - primary config source URL, server-results URL and extra HTTPS source URLs\n  - security split / port split / unverified pool toggles\n  - TCP timeout, TCP concurrency and TCP early-stop count\n  - Xray verify timeout and optional verify probe URL\n  - speed-test timeout and optional speed-test URL\n  - success-list boosts toggle\n  - failover attempts, connection attempt timeout\n  - cached scan max age and require-successful-speed-test option\n- **Server-side config updates:** successful final connection reports also save their public tunnel link and immediately trigger the backend push to `configs/verified.txt`.\n\n## Compatibility\n\n- Package: `io.twiddllo.smartvpn`\n- Version: `2.2.2` (`versionCode 20007`)\n- Same release signing key; existing settings and data are preserved.\n- Legacy split parts are published under `updates/legacy/` via root `app_version.json`.",
+  "releaseNotes": "# Twidd Smart VPN v2.2.3 \u2014 Connection Methods, CDN Fronting, Protocols & LAN Proxy Sharing\n\nThis is a mandatory update for all older builds.\n\n## Mobile\n\n- **Connection method selector** at the top of Settings:\n  - Automatic\n  - CDN Fronting\n  - Xray Connection\n  - Aether\n- **Xray server source selector** when Xray Connection is chosen:\n  - My Personal Servers\n  - GitHub Scraped Servers\n- **Automatic fallback:** normal/Xray connection methods \u2192 Fast Speed \u2192 CDN\n  Fronting. Fast Speed is attempted immediately before CDN Fronting; failure is\n  reported only after the sequence is exhausted. Explicit methods do not fall\n  back to other methods.\n- **Removed from menu choices:** Fast Speed and Filters Bypass. Fast Speed is\n  now part of the automatic sequence; Filters Bypass is no longer part of the\n  normal connection flow.\n- **CDN Fronting / Psiphon tunnel-core integration** using the ShiroKhorshid\n  implementation:\n  - Domain Fronted protocols (HTTPS / HTTP / QUIC)\n  - CDN Fronted protocols (HTTPS / HTTP / QUIC)\n  - All 11 Conduit Relay (`INPROXY-WEBRTC-*`) protocols\n  - Manual protocol selection in Advanced Settings\n  - CDN edge IP/CIDR and CDN SNI hostname overrides in Advanced Settings\n- **Share proxy on network:** exposes HTTP and SOCKS5 proxies to other devices\n  on the same Wi-Fi network, excludes LAN ranges from the VPN interface, and\n  shows the connection address on the home screen.\n- Normal Connection priority prelude: Quick Tunnel \u2192 Exit Node \u2192 GitHub scan.\n- Mobile motion polish and updated home/settings UI.\n\n## Desktop (Linux x64 & Windows x64)\n\n- Same version as Android (`2.2.3`, `versionCode 20008`).\n- Responsive PC interface with persistent sidebar, wide 3D globe stage,\n  right-hand connection rail, docked server browser, desktop dialogs and a\n  resizable 1240\u00d7820 window (minimum 960\u00d7640).\n- Priority connection flow and shared core updates from v2.2.3.\n- Bundled Xray-core v26.12.22, Aether v2.5.4, Wintun 0.14.1, Windows JRE 17 and\n  Geo assets.\n\n## Compatibility\n\n- Android package: `io.twiddllo.smartvpn`\n- Android version: `2.2.3` (`versionCode 20008`)\n- Same release signing key; existing settings and data are preserved.",
   "mandatory": true,
-  "minSupportedVersionCode": 20007
+  "minSupportedVersionCode": 20008
 }
