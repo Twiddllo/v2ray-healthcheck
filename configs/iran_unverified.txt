@@ -22764,3 +22764,6 @@ vless://5278b5e2-af85-4057-9276-6faef97478e1@panel.programming-gaming.com:44761?
 ss://MjAyMi1ibGFrZTMtYWVzLTI1Ni1nY206TWNvRWFaaXFlcmhvTlZ3WWVROTM4YUpKbllzSWJjNXlaWHIvOGdnTzFiRT06ZXFzNEoyY3E2S01mMnROY01aMUtZd0dNTk9sL0MxK0Y5NFhzZ1JMWWt1Yz0@laleh.chapjavan.ir:443
 vless://a9d5af77-bf34-474f-be94-cf0b8d381796@amf-3.amshap.info:8057?security=tls&alpn=http%2F1.1&encryption=none&headerType=none&fp=chrome&type=tcp&sni=amf-1.amshap.info
 vless://c339985f-64dc-4e20-8f92-28407570f6c2@irpanellink.vipnetx.ir:2086?security=none&encryption=mlkem768x25519plus.native.0rtt.aUFWjr8gXGGfkng1ZK2yoWFhSC_iRsHqppBe1vQUFSc&headerType=none&type=tcp
+vless://60b1e0a1-6325-4ee5-b60d-8a52167b9a84@a.salemiservice.tr:43381?mode=multi&security=tls&alpn=h2%2Chttp%2F1.1&encryption=mlkem768x25519plus.native.0rtt.GslaZJwHvVs8_XcFAm22OnoftcANmflvMYa-mt97SEo&fp=chrome&type=grpc&serviceName=aparat-stream&allowInsecure=0&sni=freedom.girehiran.ir
+vless://acde963f-1599-4a74-8d76-3774ae9bb39d@packetnet.aardy.xyz:47246?security=none&encryption=none&headerType=none&type=tcp
+vless://fd59e428-5c04-4982-bdcc-22d851aa9747@ir.evxo.shop:443?security=reality&encryption=none&pbk=oNYIf0VpeTrghJY100QSffXQ3D2SwB-_BCeATwPorlc&headerType=none&fp=chrome&spx=%2Fd9f6f8a969e9e0a&type=tcp&sni=aws-us-west-2.amazon.com&sid=d169
