@@ -22671,7 +22671,6 @@ vless://8da06986-dc0f-486c-a097-35c631842995@tun203.appii.ir:8022?security=reali
 vless://80a44026-d9be-4b1f-b420-1d0915048fe6@irlite.abalahrar.ir:443?path=%2F&security=tls&encryption=mlkem768x25519plus.native.0rtt.rV5dbmmtOPFgqqIz1ezhKXSXt49GxrDIgqaSBhWjRyY&insecure=0&host=irlite.abalahrar.ir&fp=chrome&type=ws&allowInsecure=0&sni=irlite.abalahrar.ir
 vmess://eyJ2IjoiMiIsInBzIjoiQE5lY29WcG4g2YXZhtin2LPYqCDYp9iu2KrZhNin2YQg2LTYr9uMIiwiYWRkIjoiOTQuMTgyLjE1MS4yMzAiLCJwb3J0IjoiOTA5MiIsImlkIjoiMGM0ZjQxNzctMGUyYi00M2VhLWJmZjItNDhjMzIyYjI4MTdhIiwiYWlkIjoiMCIsInNjeSI6ImF1dG8iLCJuZXQiOiJ0Y3AiLCJ0eXBlIjoibm9uZSIsImhvc3QiOiIiLCJwYXRoIjoiIiwidGxzIjoibm9uZSIsInNuaSI6IiIsImFscG4iOiIiLCJmcCI6IiJ9
 vless://9a7cea44-4b68-40ca-87ed-7f25aa492c42@uk-emergency-service.boryaq.ir:443?path=%2F&security=tls&encryption=none&insecure=0&host=uk-emergency-service.boryaq.ir&fp=firefox&type=ws&allowInsecure=0&sni=uk-emergency-service.boryaq.ir
-vless://9a7cea44-4b68-40ca-87ed-7f25aa492c42@germany2.emergency-service.org:443?path=%2F&security=tls&encryption=none&insecure=0&host=germany2.emergency-service.org&fp=chrome&type=ws&allowInsecure=0&sni=germany2.emergency-service.org
 vless://ce9ddb14-9b3b-0554-be57-67fc5ddf2401@185.143.235.245:443?path=%2Fde&security=tls&encryption=none&insecure=0&host=cdn.awextr.ir&type=ws&allowInsecure=0&sni=cdn.awextr.ir
 vless://503aad46-01ea-4152-ba76-27b699b3af69@tork.sp4shop.web.tr:14708?security=tls&alpn=h2%2Chttp%2F1.1&encryption=none&insecure=0&headerType=none&fp=firefox&type=tcp&allowInsecure=0&flow=xtls-rprx-vision&sni=tork.herov.xyz
 vless://503aad46-01ea-4152-ba76-27b699b3af69@vip1.epicserver.web.tr:2690?path=%2F&security=tls&encryption=none&insecure=0&fp=firefox&type=ws&allowInsecure=0&sni=kaj.herov.xyz
@@ -22686,7 +22685,8 @@ vless://c697bd01-7fc3-49a0-92f9-f318be31bc72@cdt4w9oluf.shopspeedy.ir:6500?encry
 vless://b79e3ef1-0819-4fb3-a211-3c444939dd97@nukacola.darkdring.ir:2053?path=%2F&security=tls&encryption=mlkem768x25519plus.native.0rtt.QQT1pODi2a9n6JlR3pQSEwEX1th2ZeNyFkV9q0KfgHA&insecure=0&fp=chrome&type=ws&allowInsecure=0&sni=nukacola.darkdring.ir
 vless://c697bd01-7fc3-49a0-92f9-f318be31bc72@sztnmlw1h0.claqera.ir:4592?encryption=none&security=tls&type=ws&headerType=none&path=%2F&host=TunLv.pasarguardspeed.ir&sni=TunLv.pasarguardspeed.ir&fp=chrome
 vless://5703f479-729b-4d74-b2de-180d24d5b73c@germany.emergency-service.org:443?path=%2F&security=tls&encryption=none&insecure=0&host=germany.emergency-service.org&fp=chrome&type=ws&allowInsecure=0&sni=germany.emergency-service.org
-vless://5703f479-729b-4d74-b2de-180d24d5b73c@france.emergency-service.org:8443?path=%2F&security=tls&encryption=none&insecure=0&host=france.emergency-service.org&fp=firefox&type=ws&allowInsecure=0&sni=france.emergency-service.org
 ss://YWVzLTI1Ni1nY206VG5aY3h5WTBnS3JlejJUOXNmSUZtRmpS@mr.vrshekan.site:2032
 ss://YWVzLTI1Ni1nY206UHNkelp3WTA3UkZpN3d3Y2JEMlhsZz09@nova.vrshekan.site:2033
 ss://YWVzLTI1Ni1nY206ZUJSRzdHVXk2NUNuNUhWcWppeElfRUhjajN2MGY1WUg@filo.vrshekan.site:2034
+vless://5703f479-729b-4d74-b2de-180d24d5b73c@fn.emergency-service.org:443?path=%2F&security=tls&encryption=none&insecure=0&host=fn.emergency-service.org&fp=chrome&type=ws&allowInsecure=0&sni=fn.emergency-service.org
+vless://5703f479-729b-4d74-b2de-180d24d5b73c@germany2.emergency-service.org:443?path=%2F&security=tls&encryption=none&insecure=0&host=germany2.emergency-service.org&fp=chrome&type=ws&allowInsecure=0&sni=germany2.emergency-service.org
