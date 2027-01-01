@@ -22685,3 +22685,4 @@ vless://503aad46-01ea-4152-ba76-27b699b3af69@tork.sp4shop.web.tr:14708?security=
 vless://503aad46-01ea-4152-ba76-27b699b3af69@vip1.epicserver.web.tr:2690?path=%2F&security=tls&encryption=none&insecure=0&fp=firefox&type=ws&allowInsecure=0&sni=kaj.herov.xyz
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTo5YnN5emFvNVVLSE8zenpoNWlUUHhaa1JNTzRmZ0pQTg@cip2.autoshopping.tr:38306
 vless://503aad46-01ea-4152-ba76-27b699b3af69@dark.shopviolet.website:32704?path=%2F&security=tls&encryption=none&insecure=0&fp=firefox&type=httpupgrade&allowInsecure=0&sni=gold.sp4shop.web.tr
+vless://39b40e75-1c48-5459-d979-bb7d20472a54@lu2.hyperlinklt.com:11219?security=tls&alpn=h2%2Chttp%2F1.1&encryption=none&insecure=0&headerType=none&fp=chrome&type=tcp&allowInsecure=0&flow=xtls-rprx-vision&sni=lu2.hyperlinklt.com
