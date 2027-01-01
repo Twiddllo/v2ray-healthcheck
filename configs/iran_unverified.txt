@@ -22768,3 +22768,4 @@ vless://fd59e428-5c04-4982-bdcc-22d851aa9747@ir.evxo.shop:443?security=reality&e
 vless://5278b5e2-af85-4057-9276-6faef97478e1@panel.programming-gaming.com:44761?type=tcp&encryption=none&security=reality&pbk=jPl1vHqOmMF0nreyfJUb6zJq_x1rU9RgdzbmhNwsRnQ&fp=chrome&sni=www.tesla.com&sid=2c&spx=%2F
 vless://75bde8b5-bb18-763f-4682-73ad0d6b95fb@185.124.175.241:11219?security=tls&alpn=h2%2Chttp%2F1.1&encryption=none&insecure=0&headerType=none&fp=chrome&type=tcp&allowInsecure=0&flow=xtls-rprx-vision&sni=lu1.hyperlinklt.com
 vless://75bde8b5-bb18-763f-4682-73ad0d6b95fb@nl2.hyperlinklt.com:11219?security=tls&alpn=h2%2Chttp%2F1.1&encryption=none&insecure=0&headerType=none&fp=chrome&type=tcp&allowInsecure=0&flow=xtls-rprx-vision&sni=nl2.hyperlinklt.com
+vless://f911cfc2-32e6-4f34-87b6-31e3d4165d42@dl6.cacatoo.ir:443?encryption=none&type=tcp&headerType=none&security=tls&fp=firefox&sni=dl6.cacatoo.ir
