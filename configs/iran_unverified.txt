@@ -22764,7 +22764,6 @@ vless://acde963f-1599-4a74-8d76-3774ae9bb39d@packetnet.aardy.xyz:47246?security=
 vless://fd59e428-5c04-4982-bdcc-22d851aa9747@ir.evxo.shop:443?security=reality&encryption=none&pbk=oNYIf0VpeTrghJY100QSffXQ3D2SwB-_BCeATwPorlc&headerType=none&fp=chrome&spx=%2Fd9f6f8a969e9e0a&type=tcp&sni=aws-us-west-2.amazon.com&sid=d169
 vless://5278b5e2-af85-4057-9276-6faef97478e1@panel.programming-gaming.com:44761?type=tcp&encryption=none&security=reality&pbk=jPl1vHqOmMF0nreyfJUb6zJq_x1rU9RgdzbmhNwsRnQ&fp=chrome&sni=www.tesla.com&sid=2c&spx=%2F
 vless://75bde8b5-bb18-763f-4682-73ad0d6b95fb@nl2.hyperlinklt.com:11219?security=tls&alpn=h2%2Chttp%2F1.1&encryption=none&insecure=0&headerType=none&fp=chrome&type=tcp&allowInsecure=0&flow=xtls-rprx-vision&sni=nl2.hyperlinklt.com
-vless://f911cfc2-32e6-4f34-87b6-31e3d4165d42@dl6.cacatoo.ir:443?encryption=none&type=tcp&headerType=none&security=tls&fp=firefox&sni=dl6.cacatoo.ir
 vless://7b332b86-2589-4258-a635-cd620158829c@gegr.gafesaperk-co.ir:44617?mode=auto&path=%2F&security=reality&encryption=none&pbk=59Fl4mMEYwB2pOcBZzX4Bdd0OA4xG8BXjd73RtER_QQ&fp=chrome&type=xhttp&sni=radar.arvancloud.ir&sid=16fbfc284dcf4954
 vless://7b332b86-2589-4258-a635-cd620158829c@sherlock.zelmuro.ir:45111?mode=auto&path=%2F&security=reality&encryption=none&pbk=59Fl4mMEYwB2pOcBZzX4Bdd0OA4xG8BXjd73RtER_QQ&fp=chrome&type=xhttp&sni=radar.arvancloud.ir&sid=16fbfc284dcf4954
 vless://a69bfc0e-7e88-4d67-bb51-f1a0eb67fc59@germany.emergency-service.org:443?path=%2F&security=tls&encryption=none&insecure=0&host=germany.emergency-service.org&fp=chrome&type=ws&allowInsecure=0&sni=germany.emergency-service.org
@@ -22784,3 +22783,4 @@ ss://MjAyMi1ibGFrZTMtYWVzLTI1Ni1nY206RGRaWGNHelM3TEtHTnArU0NRbGMyRkFNS2QvTjUwcXB
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTo5YnN5emFvNVVLSE8zenpoNWlUUHhaa1JNTzRmZ0pQTg==@azar.sp4shop.web.tr:38504
 vless://04518341-7aa6-48ca-b307-dc9e37b3079f@po.tozsdm-sport.ir:16107?mode=stream-one&path=%2F&security=reality&encryption=none&pbk=ak2X3fkamgiPVJE7FI-aRJ-kvwe046dKsOiU-fEmIzo&fp=chrome&type=xhttp&sni=www.filimo.com&sid=6ef12fec56a107f4
 socks://Og@185.180.131.192:9999
+vless://f911cfc2-32e6-4f34-87b6-31e3d4165d42@dl6.cacatoo.ir:443?security=tls&encryption=none&insecure=0&headerType=none&fp=firefox&type=tcp&allowInsecure=0&sni=dl6.cacatoo.ir
