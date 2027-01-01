@@ -1,32 +1,32 @@
 {
-  "versionName": "2.2.3",
-  "versionCode": 20008,
+  "versionName": "2.2.4",
+  "versionCode": 20009,
   "packageName": "io.twiddllo.smartvpn.desktop",
   "developer": "Twiddllo",
-  "publishedAt": "2027-01-01T12:59:01Z",
-  "releaseNotes": "# Twidd Smart VPN Desktop v2.2.3 \u2014 Linux & Windows\n\nSame version as the Android client (`2.2.3`, `versionCode 20008`).\n\n## Desktop changes\n\n- Responsive PC interface: persistent sidebar navigation, wide 3D globe stage,\n  right-hand connection rail, docked server browser, desktop dialogs and a\n  resizable 1240\u00d7820 window (minimum 960\u00d7640).\n- Priority connection flow shared with mobile: Quick Tunnel \u2192 Exit Node \u2192\n  GitHub configuration scan.\n- Updated shared core: CDN Fronting settings/configuration and network proxy\n  sharing configuration are present in the shared core, and the Android\n  connection-method selector is hidden on desktop where the ARM-only Psiphon\n  runtime is not available.\n- Removed Fast Speed and Filters Bypass from the shared home/quick-connection\n  menu choices; the desktop keeps its dedicated Aether/Xray engines.\n\n## Runtime engines (bundled)\n\n- Xray-core v26.12.22 (patterniha fork, same revision as Android)\n- Aether v2.5.4 MASQUE engine (Linux and Windows)\n- Wintun 0.14.1 for Windows TUN\n- Geo assets from the pinned AndroidLibXrayLite AAR\n- Bundled Eclipse Temurin JRE 17 for Windows\n\n## Install\n\n- Linux x64: extract `Twidd-Smart-VPN-v2.2.3-linux-x64.tar.gz` and run\n  `TwiddSmartVPN/bin/TwiddSmartVPN`.\n- Ubuntu amd64: install `twidd-smart-vpn_2.2.3_amd64.deb`.\n- Windows x64: extract `Twidd-Smart-VPN-v2.2.3-windows-x64.zip` and run\n  `TwiddSmartVPN.exe` (run as Administrator for TUN routing).",
+  "publishedAt": "2027-01-01T13:33:14Z",
+  "releaseNotes": "# Twidd Smart VPN Desktop v2.2.4 \u2014 Linux & Windows\n\nSame version as the Android client (`2.2.4`, `versionCode 20009`).\n\n## Changes\n\n- Version aligned with the Android v2.2.4 CDN Fronting runtime fix.\n- Responsive PC interface, priority connection flow, bundled engines and all\n  desktop features from v2.2.3 are preserved.\n- Android-only connection-method/CDN/LAN-sharing controls remain hidden on\n  desktop.\n\n## Install\n\n- Linux x64: extract `Twidd-Smart-VPN-v2.2.4-linux-x64.tar.gz` and run\n  `TwiddSmartVPN/bin/TwiddSmartVPN`.\n- Ubuntu amd64: install `twidd-smart-vpn_2.2.4_amd64.deb`.\n- Windows x64: extract `Twidd-Smart-VPN-v2.2.4-windows-x64.zip` and run\n  `TwiddSmartVPN.exe` (run as Administrator for TUN routing).",
   "mandatory": false,
   "minSupportedVersionCode": 0,
   "platforms": {
     "linux-x64": {
-      "name": "Twidd-Smart-VPN-v2.2.3-linux-x64.tar.gz",
-      "url": "https://github.com/Twiddllo/v2ray-healthcheck/releases/download/v2.2.3/Twidd-Smart-VPN-v2.2.3-linux-x64.tar.gz",
-      "sizeBytes": 164750872,
-      "sha256": "55a1255f34103feb2bf751e8fb727b40e71240c9e43ea302463788564a15c134",
+      "name": "Twidd-Smart-VPN-v2.2.4-linux-x64.tar.gz",
+      "url": "https://github.com/Twiddllo/v2ray-healthcheck/releases/download/v2.2.4/Twidd-Smart-VPN-v2.2.4-linux-x64.tar.gz",
+      "sizeBytes": 164750185,
+      "sha256": "28045d44127609465a405dda11b58b730b0502762d31b0de5f0b5dd25c3c83b8",
       "package": "tar.gz"
     },
     "ubuntu-amd64": {
-      "name": "twidd-smart-vpn_2.2.3_amd64.deb",
-      "url": "https://github.com/Twiddllo/v2ray-healthcheck/releases/download/v2.2.3/twidd-smart-vpn_2.2.3_amd64.deb",
-      "sizeBytes": 139649350,
-      "sha256": "196e9670321c686ba42fb6b5bcc0a089ef01c86df1cf1efbb3e64fb54f61c7a0",
+      "name": "twidd-smart-vpn_2.2.4_amd64.deb",
+      "url": "https://github.com/Twiddllo/v2ray-healthcheck/releases/download/v2.2.4/twidd-smart-vpn_2.2.4_amd64.deb",
+      "sizeBytes": 139657754,
+      "sha256": "80f6b77152a8ce2458c12ddf4953ee9a81d26ee07cbca17dfe55606a9f70e4a3",
       "package": "deb"
     },
     "windows-x64": {
-      "name": "Twidd-Smart-VPN-v2.2.3-windows-x64.zip",
-      "url": "https://github.com/Twiddllo/v2ray-healthcheck/releases/download/v2.2.3/Twidd-Smart-VPN-v2.2.3-windows-x64.zip",
-      "sizeBytes": 169696147,
-      "sha256": "e58a74ad5f1966bacd85eb27ddb9043d27fea5b165cc768d382899344404686c",
+      "name": "Twidd-Smart-VPN-v2.2.4-windows-x64.zip",
+      "url": "https://github.com/Twiddllo/v2ray-healthcheck/releases/download/v2.2.4/Twidd-Smart-VPN-v2.2.4-windows-x64.zip",
+      "sizeBytes": 169696104,
+      "sha256": "15323ad8dd415469144fa4dce1a8614660c99746eb7d5e0df2b8e1f7bba28810",
       "package": "zip"
     }
   }
