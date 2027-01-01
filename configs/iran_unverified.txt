@@ -22567,7 +22567,6 @@ vless://2a2d47bf-5a18-4341-b264-d544a5ef299f@zeromon.site:8080?security=reality&
 vless://92255cf4-7abf-4b2d-90d7-259aaf97f70e@us1.preghost.ir:443?alpn=h2%2Chttp%2F1.1&encryption=none&flow=xtls-rprx-vision&fp=chrome&security=tls&sni=us.darkvpn.info&type=tcp
 vless://92255cf4-7abf-4b2d-90d7-259aaf97f70e@de1.preghost.ir:460?alpn=h2%2Chttp%2F1.1&encryption=none&flow=xtls-rprx-vision&fp=chrome&security=tls&sni=de.darkvpn.info&type=tcp
 vless://92255cf4-7abf-4b2d-90d7-259aaf97f70e@nl1.preghost.ir:443?alpn=h2%2Chttp%2F1.1&encryption=none&flow=xtls-rprx-vision&fp=chrome&security=tls&sni=nl.darkvpn.info&type=tcp
-vless://0eaabfe5-40ca-4caa-88e6-74cf60149d8a@91.108.145.231:26131?encryption=none&security=none&type=tcp&headerType=http&path=%2F&host=apple.com
 ss://MjAyMi1ibGFrZTMtYWVzLTI1Ni1nY206RXUyWFJnRjJVSklZVzhXVXhuOVNwNUVFZ2J0aTJSODkyTFZQZW5HY2kybz06WG9QaUpWWXJlb3gxb0FjM3FZMjVZSU5heUxVWDJEcWFIMVIyb21NcHpZTT0=@5.57.38.7:36131
 vless://0f223a54-93ae-4123-9884-6fcd43278453@iptun-cname.rnpteam.com:8997?security=reality&encryption=none&pbk=OWI-zLxm2z7ZbFc1FPeNpES9rjjr9VQyD9uKJcIoIC4&headerType=none&fp=chrome&type=tcp&sni=aparat.com&sid=91c6e2537eaa8fb2
 vless://0eaabfe5-40ca-4caa-88e6-74cf60149d8a@194.39.254.187:26139?encryption=mlkem768x25519plus.native.0rtt.li7xfZhY7UQVsGphqbA7VwHwuOW8dy3_xiS9smlBqBk&security=none&type=tcp&headerType=none
@@ -22703,3 +22702,5 @@ vmess://eyJhZGQiOiAiZGFzaGJvYXJkLmFmcmFtYWxsLnRvcCIsICJhaWQiOiAiMCIsICJpZCI6ICI3
 vmess://eyJhZGQiOiAiZGFzaGJvYXJkLmFmcmFzaG9wLnRvcCIsICJhaWQiOiAiMCIsICJpZCI6ICI3ZTA2NzU5OC1iYjNjLTQzODMtYTNkOC04OWNjNzczMDBkMmQiLCAibmV0IjogInRjcCIsICJwb3J0IjogNTM4MSwgInBzIjogIlx1ZDgzY1x1ZGZiMiBcdTA2MjdcdTA2MmFcdTA2MzVcdTA2MjdcdTA2NDQgXHUwNjMxXHUwNjQ2XHUwNjJmXHUwNjQ4XHUwNjQ1IiwgInNjeSI6ICJhdXRvIiwgInR5cGUiOiAibm9uZSIsICJ2IjogIjIifQ==
 ss://MjAyMi1ibGFrZTMtYWVzLTEyOC1nY206ZEowRDZFWXNpM3o2cHV4SU03OWtVQT09Ok9kQzFsaytlSU9GeUMzcUE4dFRpaHc9PQ==@apn.speedix.ir:44514
 vmess://eyJhZGQiOiAiaXIyLmF0b21wYW5lbC50b3AiLCAiYWlkIjogIjAiLCAiaWQiOiAiNjMyMWEwYzktOWY3OC00NDc3LTgzNWUtZDhlZjY3MzM3ODQwIiwgIm5ldCI6ICJ0Y3AiLCAicG9ydCI6IDM5Mjg4LCAicHMiOiAiXHVkODNjXHVkZGViXHVkODNjXHVkZGVlIFx1MDY0MVx1MDY0Nlx1MDY0NFx1MDYyN1x1MDY0Nlx1MDYyZiBcdTA2ZjIgXHVkODNlXHVkZDhjIiwgInNjeSI6ICJhdXRvIiwgInNuaSI6ICJpcjIuYXRvbXBhbmVsLnRvcCIsICJ0bHMiOiAidGxzIiwgInR5cGUiOiAibm9uZSIsICJ2IjogIjIifQ==
+vless://eab7ba22-54cc-4d8a-984d-0d055eb62819@sr7.qevnora.site:443?security=reality&encryption=none&pbk=t5dTj3Sk5wZkAJGqzdG2xZID-LqOxzHhdck2oqGd5mw&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=g7.qevnora.site&sid=833b825b75344057
+ss://MjAyMi1ibGFrZTMtYWVzLTI1Ni1nY206M1VmeG9lRmpLcXNzYTNjajBBWHp6VDByQi9jVmY4Q3NVSVFJQ3dmcjMvUT06SlUwcXYyWXpla3crczZjZ0lPTkpyeWNFUW1telVoaXlJQUF4Ylc2ZDlwbz0=@91.108.145.231:26132
