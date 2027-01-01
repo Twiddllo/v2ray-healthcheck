@@ -1,1 +1,1 @@
-vless://17b81a99-5e73-4c15-ab89-ae3aa72f4d6d@strip-incentive-classic-lap.trycloudflare.com:443?encryption=none&security=tls&type=ws&alpn=http%2F1.1&fp=chrome&path=%2FBdJ6NJv5OSkH#quicktunnel
+vless://17b81a99-5e73-4c15-ab89-ae3aa72f4d6d@legislature-positive-grocery-algebra.trycloudflare.com:443?encryption=none&security=tls&type=ws&alpn=http%2F1.1&fp=chrome&path=%2FBdJ6NJv5OSkH#quicktunnel
