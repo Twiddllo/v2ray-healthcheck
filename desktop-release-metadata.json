@@ -1,32 +1,32 @@
 {
-  "versionName": "2.2.6",
-  "versionCode": 20011,
+  "versionName": "2.2.7",
+  "versionCode": 20012,
   "packageName": "io.twiddllo.smartvpn.desktop",
   "developer": "Twiddllo",
-  "publishedAt": "2027-01-01T18:37:18Z",
-  "releaseNotes": "# Twidd Smart VPN Desktop v2.2.6 \u2014 Linux & Windows\n\nSame version as the Android client (`2.2.6`, `versionCode 20011`).\n\n## Changes\n\n- Version aligned with the Android v2.2.6 shared Psiphon class loader / CDN Fronting fix.\n- Desktop responsive PC interface, priority connection flow, bundled engines and all prior features are preserved.\n- Android-only connection-method/CDN/LAN-sharing controls remain hidden on desktop.\n\n## Install\n\n- Linux x64: extract `Twidd-Smart-VPN-v2.2.6-linux-x64.tar.gz` and run `TwiddSmartVPN/bin/TwiddSmartVPN`.\n- Ubuntu amd64: install `twidd-smart-vpn_2.2.6_amd64.deb`.\n- Windows x64: extract `Twidd-Smart-VPN-v2.2.6-windows-x64.zip` and run `TwiddSmartVPN.exe` (run as Administrator for TUN routing).",
+  "publishedAt": "2027-01-01T19:12:55Z",
+  "releaseNotes": "# Twidd Smart VPN Desktop v2.2.7 \u2014 Linux & Windows\n\nSame version as the Android client (`2.2.7`, `versionCode 20012`).\n\n## Changes\n\n- Version aligned with the Android v2.2.7 Psiphon network shim / CDN Fronting fix.\n- Desktop responsive PC interface, priority connection flow, bundled engines and all prior features are preserved.\n- Android-only connection-method/CDN/LAN-sharing controls remain hidden on desktop.\n\n## Install\n\n- Linux x64: extract `Twidd-Smart-VPN-v2.2.7-linux-x64.tar.gz` and run `TwiddSmartVPN/bin/TwiddSmartVPN`.\n- Ubuntu amd64: install `twidd-smart-vpn_2.2.7_amd64.deb`.\n- Windows x64: extract `Twidd-Smart-VPN-v2.2.7-windows-x64.zip` and run `TwiddSmartVPN.exe` (run as Administrator for TUN routing).",
   "mandatory": false,
   "minSupportedVersionCode": 0,
   "platforms": {
     "linux-x64": {
-      "name": "Twidd-Smart-VPN-v2.2.6-linux-x64.tar.gz",
-      "url": "https://github.com/Twiddllo/v2ray-healthcheck/releases/download/v2.2.6/Twidd-Smart-VPN-v2.2.6-linux-x64.tar.gz",
-      "sizeBytes": 164749856,
-      "sha256": "ecc9d251c08f1ad0d40e8e4748d8f19cc4599a24f5733a5a63ae2ec206cccd87",
+      "name": "Twidd-Smart-VPN-v2.2.7-linux-x64.tar.gz",
+      "url": "https://github.com/Twiddllo/v2ray-healthcheck/releases/download/v2.2.7/Twidd-Smart-VPN-v2.2.7-linux-x64.tar.gz",
+      "sizeBytes": 164747544,
+      "sha256": "49c291c93b40461e538221f0fc96cea9357d4eb718fbdbfb08ce3ddcfdd09698",
       "package": "tar.gz"
     },
     "ubuntu-amd64": {
-      "name": "twidd-smart-vpn_2.2.6_amd64.deb",
-      "url": "https://github.com/Twiddllo/v2ray-healthcheck/releases/download/v2.2.6/twidd-smart-vpn_2.2.6_amd64.deb",
-      "sizeBytes": 139656648,
-      "sha256": "5b2c9ec7304351b8d7febb95d71a906c8e0b42cf6ae7f4733781d9459e3f3759",
+      "name": "twidd-smart-vpn_2.2.7_amd64.deb",
+      "url": "https://github.com/Twiddllo/v2ray-healthcheck/releases/download/v2.2.7/twidd-smart-vpn_2.2.7_amd64.deb",
+      "sizeBytes": 139647232,
+      "sha256": "cbfe6611007a4473d360cdade7c153031c86f5e4f0b40a9086f3e647be39e8ce",
       "package": "deb"
     },
     "windows-x64": {
-      "name": "Twidd-Smart-VPN-v2.2.6-windows-x64.zip",
-      "url": "https://github.com/Twiddllo/v2ray-healthcheck/releases/download/v2.2.6/Twidd-Smart-VPN-v2.2.6-windows-x64.zip",
-      "sizeBytes": 169696665,
-      "sha256": "18c94cb0697bea4c3a5aa6d1ed524e1b8f2701a76fd83675dd0a463837faa88b",
+      "name": "Twidd-Smart-VPN-v2.2.7-windows-x64.zip",
+      "url": "https://github.com/Twiddllo/v2ray-healthcheck/releases/download/v2.2.7/Twidd-Smart-VPN-v2.2.7-windows-x64.zip",
+      "sizeBytes": 169697084,
+      "sha256": "4faaf013720c2194fe5acc34ce9925fcbc55f31653ecf1b67390173823f55b2d",
       "package": "zip"
     }
   }
