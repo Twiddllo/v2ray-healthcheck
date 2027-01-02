@@ -16213,3 +16213,4 @@ wireguard://kD8E8l2s3YV6MqldUVyUVEy3wmow2esT4emfLmdMxWw%3D@46.38.143.203:51820/?
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpkMGJiNWMzZmZjZjM0NmY0OWQxYTMzOTBhODgyMDM0NA%3D%3D@4854157475154154747515488781200.ixp.plus:3803
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpyRVNoWGZ5SDJNQWt5NHdJNXRjVFpYU2RyWUxwN21fdQ==@185.212.49.16:7341
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpmWkpxd2dnZU9JNHd2VXZULVNPdnh0anFmM1BZWGsxYw%3D%3D@185.212.49.6:7341
+vless://bf1d2499-24e7-489d-aa68-a6fee29e1bdf@abr.dorexa.ir:8880?encryption=none&security=none&type=ws&headerType=none&path=%2F&host=b5.ipsuper.ir
