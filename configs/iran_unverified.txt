@@ -16222,3 +16222,4 @@ ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNToyYjdhYTE5NzI4MTU0YWJlYTQ3ZjI1NGIwYWU3OTdjYg=
 vless://7564cd6b-36c8-479c-9361-e815a220481e@hoosh.sabasarmaye.ir:30311?security=none&encryption=none&headerType=none&type=tcp
 ss://YWVzLTI1Ni1nY206dGsyNjkwYTJyYjRqbG5pMw@vip.mobutuspeed.ir:34993
 vless://82c2a8e3-e576-456f-bd4d-a8cc40c81222@ww.legionlord3.ir:8880?path=%2F&security=none&encryption=none&type=ws
+ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpiVzhJdjRmVHFBVVlsSUREMnFWWThJandCUU94azdyOQ==@185.212.49.14:7341
