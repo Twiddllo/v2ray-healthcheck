@@ -17993,7 +17993,6 @@ vless://eab7ba22-54cc-4d8a-984d-0d055eb62819@sr7.qevnora.site:443?encryption=non
 vless://753f569c-2df2-447d-b535-18943673fefa@ir1.katooniha.my.id:9090?path=%2F&security=tls&encryption=none&insecure=0&host=snapp.ir&fp=firefox&type=ws&allowInsecure=0&sni=albani.katooniha.my.id
 vless://6e5c5e4c-c0a3-4d65-91df-10094325d358@ts1.tazvek.ir:8282?path=live&security=tls&encryption=none&insecure=0&host=tls.codmaxx.ir&fp=chrome&type=ws&allowInsecure=0&sni=tls.codmaxx.ir
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpjdGFQTlNaY0VNVEhqLWNPUVFBTklnLW1PQTVCQ2ZVNg%3D%3D@185.212.49.13:7341
-vless://a353c397-b196-4dec-9102-9603764c11b7@snapp.ir:8880?path=%2F&security=none&encryption=none&host=lamshop.bexavi.ir&type=ws
 vless://753f569c-2df2-447d-b535-18943673fefa@ir4.pptel.ir:310?path=%2F&security=tls&encryption=none&insecure=0&host=snapp.ir&fp=chrome&type=ws&allowInsecure=0&sni=usaa.rosess.ir
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTo2b3gwdC15MnVzZHJfajhGaFU4OTZQSGZadXlZV2NsZQ@217.144.104.152:8883
 vless://a8d0197c-5d39-4025-b0ab-ffef2460bf73@s4.shapina-demo.ir:20021?security=tls&type=tcp&headerType=&path=&host=play.google.com&sni=s4.shapina-demo.ir&fp=
@@ -18038,3 +18037,4 @@ vless://32c0e7a3-4c98-47ef-ad91-eba8142c57cc@185.83.187.129:443?sni=www.aparat.c
 vmess://eyJhZGQiOiJyaXAyLmV4dHJhc2VydmljZXMuaXIiLCJhaWQiOiIwIiwiaWQiOiI1NDE0YTNjNi0wNzk1LTRlMWItOWRjNi00NzUzNTAwZjRjMGMiLCJuZXQiOiJ0Y3AiLCJwb3J0Ijo0NDksInBzIjoiW/Cfh67wn4e3XUBDb25maWdSYXllZ2FuSVJBTiIsInNjeSI6ImF1dG8iLCJ0eXBlIjoibm9uZSIsInYiOiIyIn0=
 vmess://eyJhZGQiOiJtbG9jMXgyLnJvb3RuYW0zLmNvbSIsImFpZCI6IjAiLCJhbHBuIjoiIiwiZnAiOiIiLCJob3N0Ijoic3BlZWQuY2xvdWRmbGFyZS5jb20iLCJpZCI6IjgxZTZlYTg1LWI3NmEtNGQ5Zi04YjFmLTM0OGRiYTNkNGJkMSIsImluc2VjdXJlIjoiMCIsIm5ldCI6InRjcCIsInBhdGgiOiIvIiwicGNzIjoiIiwicG9ydCI6IjQ4MzgwIiwicHMiOiJATWVsbGlOZXRfTnBWIiwic2N5IjoiYXV0byIsInNuaSI6IiIsInRscyI6IiIsInR5cGUiOiJodHRwIiwidiI6IjIiLCJ2Y24iOiIifQ==
 vless://ad1799da-d4c2-5ce5-4f16-f9c199dcd03b@tunasp.cksurge.ir:14002?vcn=Telegram.cos&pcs=9DACD9652ADC8120E09A0FF0788D10498BCFC64EA811D731555F634E0E9F8662&security=tls&alpn=h2%2Chttp%2F1.1%2Ch3&encryption=none&insecure=0&headerType=none&fp=chrome&type=tcp&allowInsecure=0&flow=xtls-rprx-vision&sni=ultra.starzio.ir
+vless://70e5339b-1017-8bff-11b8-817afe126c30@snapp.ir:443?security=tls&type=ws&path=%2Fvod%2Fnl&host=tls.shield11.ir&sni=tls.shield11.ir&fp=chrome&alpn=h2
