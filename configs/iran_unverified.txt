@@ -18062,3 +18062,4 @@ vless://692eb774-833e-49f2-9105-34b71ef4174f@ir4.pptel.ir:2017?encryption=none&s
 vless://692eb774-833e-49f2-9105-34b71ef4174f@ir1.katooniha.my.id:9090?encryption=none&security=tls&type=ws&headerType=none&path=%2F&host=snapp.ir&sni=albani.katooniha.my.id&fp=firefox
 vless://4df37bb7-e89a-4a13-bda2-c63a08b1edbf@varzesh3.ir:8080?type=httpupgrade&encryption=mlkem768x25519plus.native.0rtt.kxzLrem97qrZbt05qHFKaTw8M3QSzn7OygZzsbw2kw0&path=%2Fqwer&host=mos.dearshop.ir&security=none
 vless://915482c6-a152-4511-868e-262ceca53cf2@arv4.parhamm1.ir:27838?path=%2Fmull-ua%3Fed%3D2560&security=tls&alpn=http%2F1.1&encryption=none&insecure=0&host=arv4.parhamm1.ir&fp=chrome&type=ws&allowInsecure=0&sni=arv4.parhamm1.ir
+vless://915482c6-a152-4511-868e-262ceca53cf2@zir.parhamm1.ir:27838?path=%2Fmull-fr%3Fed%3D2560&security=tls&alpn=http%2F1.1&encryption=none&insecure=0&host=zir.parhamm1.ir&fp=chrome&type=ws&allowInsecure=0&sni=zir.parhamm1.ir
