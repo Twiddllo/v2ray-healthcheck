@@ -18195,3 +18195,4 @@ ss://MjAyMi1ibGFrZTMtYWVzLTI1Ni1nY206UlR0ZFRZcVRjYlM3VTBZTzk1eGc3dVdpMm9oNjdIaDU
 vless://4ef63e22-9d41-4af6-ab33-fd4a1d359865@ir1.mobileemdad.top:443?encryption=none&flow=xtls-rprx-vision&pbk=PjR-SM4fOm2fY4mTqWoqZDRyxontvpailM0gBqUxlUQ&security=reality&sid=e8f4426268c05621&sni=tgju.org&type=tcp
 vless://753f569c-2df2-447d-b535-18943673fefa@ir4.pptel.ir:310?encryption=none&security=tls&type=ws&headerType=none&path=%2F&host=snapp.ir&sni=usaa.rosess.ir&fp=chrome
 vless://753f569c-2df2-447d-b535-18943673fefa@ir1.katooniha.my.id:2093?encryption=none&security=tls&type=ws&headerType=none&path=%2F&host=snapp.ir&sni=fr.banet.fun&fp=chrome
+ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpYUkZOOHFNcm5xb1NLZWhLYjhMbWFoVEVCeTdxdWFsag@87.107.127.106:11942
