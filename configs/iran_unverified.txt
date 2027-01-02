@@ -17994,7 +17994,6 @@ vless://753f569c-2df2-447d-b535-18943673fefa@ir4.pptel.ir:310?path=%2F&security=
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTo2b3gwdC15MnVzZHJfajhGaFU4OTZQSGZadXlZV2NsZQ@217.144.104.152:8883
 vless://a8d0197c-5d39-4025-b0ab-ffef2460bf73@s4.shapina-demo.ir:20021?security=tls&type=tcp&headerType=&path=&host=play.google.com&sni=s4.shapina-demo.ir&fp=
 vless://db9b8b93-bd2e-4c48-a3b2-5b0c2840a875@85.9.114.47:500?security=reality&encryption=mlkem768x25519plus.native.0rtt.Vbz2JPVyn_ytI5P9Sz3VaOSWpsoSYyqmHBppohnfjxQ&pbk=K3Yscm6ucYZ3rfnKR_Sx28AOTR_a_BEVIJqp0GsYzkE&headerType=none&fp=edge&type=tcp&sni=race.egistration.ir&sid=e63439e0fb074648
-vless://a8d0197c-5d39-4025-b0ab-ffef2460bf73@s5.shapina-demo.ir:20021?security=tls&type=tcp&headerType=&path=&host=play.google.com&sni=s5.shapina-demo.ir&fp=
 vless://a8d0197c-5d39-4025-b0ab-ffef2460bf73@ai.shapina-demo.ir:20022?security=tls&type=tcp&headerType=&path=&host=play.google.com&sni=ai.shapina-demo.ir&fp=
 vless://a8d0197c-5d39-4025-b0ab-ffef2460bf73@s6.shapina-demo.ir:20021?security=tls&type=tcp&headerType=&path=&host=play.google.com&sni=s6.shapina-demo.ir&fp=
 vmess://eyJhZGQiOiJ0dC5zb3JhbGlzLmlyIiwiYWlkIjoiMCIsImhvc3QiOiIiLCJpZCI6IjJiNDI4OTA3LTU1MWItNDI3Yy05ZGFhLTFiOGM2YjlkMzNjYiIsIm5ldCI6InRjcCIsInBhdGgiOiIiLCJwb3J0IjoyMDg3LCJwcyI6IuG0m+G0h8qf4bSHyaLKgOG0gOG0jSDJquG0hSA9IEDqnLB4eMm04bSH4bSb8J+SjiIsInNjeSI6ImF1dG8iLCJ0bHMiOiJub25lIiwidHlwZSI6Im5vbmUiLCJ2IjoiMiJ9
@@ -18054,3 +18053,4 @@ vmess://eyJhZGQiOiJla2h0Z2VyLmV4dHJhc2VydmljZXMuaXIiLCJhaWQiOiIwIiwiYWxwbiI6IiIs
 vless://1179f862-8cab-4464-a9c5-9ae3a162afcf@185.143.235.245:2052?security=none&encryption=none&host=cdn1.getballoon.net&path=%2Fapi%2Fv2&type=httpupgrade
 vless://51e55e62-e601-48d5-9b81-860e5aa078c6@irsil11.wannexo.ir:11122?security=tls&alpn=h2%2Chttp%2F1.1&encryption=none&insecure=0&headerType=none&fp=chrome&type=tcp&allowInsecure=0&flow=xtls-rprx-vision&sni=irsil11.wannexo.ir
 vmess://eyJhZGQiOiJvdXQzLnJtYWFjY3Nob3AuaXIiLCJhaWQiOiIwIiwiYWxwbiI6IiIsImZwIjoiIiwiaG9zdCI6IiIsImlkIjoiYTAzNjBiMDQtMWUxMC00YzJlLWFmMjItMzgzZmQzYTZiNDFmIiwiaW5zZWN1cmUiOiIwIiwibmV0IjoidGNwIiwicGF0aCI6IiIsInBvcnQiOiIxMDgwIiwicHMiOiJSdWJpa2EgOiBAVGF0aWxpX01vaGFmZWQiLCJzY3kiOiJhdXRvIiwic25pIjoiIiwidGxzIjoiIiwidHlwZSI6Im5vbmUiLCJ2IjoiMiJ9
+vless://c57f2b4a-9f9f-4f4a-b96b-fb2668e6bb65@s5.shapina-demo.ir:20021?encryption=none&insecure=0&host=play.google.com&headerType=none&security=tls&allowInsecure=0&sni=s5.shapina-demo.ir&type=tcp
