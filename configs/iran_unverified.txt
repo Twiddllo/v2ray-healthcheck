@@ -16621,7 +16621,6 @@ vless://4fba6621-a104-4560-97aa-bfa358372617@panel.mariox.ir:34025?mode=packet-u
 vless://198a8af7-db54-4b66-a6ab-634db84893c4@dl7.cacatoo.ir:443?security=tls&encryption=none&insecure=0&headerType=none&fp=firefox&type=tcp&allowInsecure=0&sni=dl7.cacatoo.ir
 vless://ba1d4d7e-51a3-4817-ab24-487f5281b0bd@stu.musichubmel.ir:814?security=reality&encryption=none&pbk=nZ0X2ic09zXqGHSs4bMDh8czn8zRN4YfKgcWo8X4EBQ&headerType=none&fp=chrome&type=tcp&sni=stu.musichubmel.ir&sid=7e4500a424078900
 vless://a3087447-269f-43c5-a5f9-d5686f452612@185.143.233.5:2082?security=none&allowInsecure=0&encryption=none&type=ws&host=cdn.mizbanertebatfarda.ir&path=
-vless://d41af07d-f611-495a-bc7d-1f3f2ae45578@multi4.green-ping-servers.ir:443?path=%2F4002&security=tls&encryption=none&insecure=0&host=multi4.green-ping-servers.ir&fp=firefox&type=ws&allowInsecure=0&sni=www.green-ping-servers.ir
 vless://63b197d5-788c-423d-b21e-10507b895d08@ttbdehesh.fastshot.net:2083?path=%2F&security=tls&alpn=h3%2Ch2&encryption=none&insecure=0&fp=chrome&type=ws&allowInsecure=0&sni=ttbdehesh.fastshot.net
 vless://1d504c05-8712-4780-8528-8d213a0f6560@tsatryosh.fastshot.net:8443?path=%2F&security=tls&alpn=h3%2Ch2&encryption=none&insecure=0&fp=chrome&type=ws&allowInsecure=0&sni=tsatryosh.fastshot.net
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpiN1ZrTXJvSmVLelhwWGxiaXp0MldaOGVrM05uTmRGTw@87.107.127.123:11642
@@ -16634,3 +16633,4 @@ vmess://eyJhZGQiOiJtbG9jMXgxLnJvb3RuYW0zLmNvbSIsImFpZCI6IjAiLCJhbHBuIjoiIiwiZnAi
 vless://797205a7-931d-4064-ab2a-9eb9aa97703a@95.215.173.252:443?type=xhttp&mode=auto&path=/&security=reality&fp=chrome&sni=www.aparat.com&pbk=_NHFTZww0p47WAFYDF9SmyETiCrT_JqPh_OZz5GcZS4&sid=06&spx=/
 vless://fd495cee-0e61-43d9-894d-1cce175ea9f0@en.mgodmkv.com:8446?path=%2F&security=tls&encryption=mlkem768x25519plus.native.0rtt.3q8ugu_x7HdIIFWa0964udcUnRPD7kv33F7CB_-OKkA&insecure=0&fp=firefox&type=httpupgrade&allowInsecure=0
 vless://e9f2333a-94b3-41a1-a66d-65290a90ae0c@185.143.234.235:2082?encryption=none&host=rose.p22dowonload.ir&path=%2Fhatipk&security=none&type=ws
+vless://851d99d7-f723-4c32-bd93-29334b00d310@multi4.green-ping-servers.ir:443?path=%2F4001&security=tls&encryption=none&insecure=0&host=multi4.green-ping-servers.ir&fp=firefox&type=ws&allowInsecure=0&sni=www.green-ping-servers.ir
