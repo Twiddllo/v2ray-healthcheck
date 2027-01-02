@@ -18228,3 +18228,4 @@ vless://5fcaf668-c00e-4aad-82dd-7616d1682b76@ir4.mobileemdad.top:443?encryption=
 vless://2f8509a8-8d79-4978-a717-c8cb851cafd4@194.5.188.4:443?security=reality&encryption=none&pbk=_VmLmByKRKqQzxxMGNAQz0xOLRx6GBRcanrjIgUV2RM&headerType=none&fp=firefox&type=tcp&flow=xtls-rprx-vision&sni=www.microsoft.com&sid=d3bef26fd3a1bff9
 vless://df97fdd2-84c3-463f-90c2-797e71d4a4b9@95.38.38.32:4040?security=tls&alpn=h2%2Chttp%2F1.1&encryption=none&insecure=0&headerType=none&fp=chrome&type=tcp&allowInsecure=0&sni=172.232.129.109
 vless://e2207d6b-b1fa-4c8d-afcb-67ecb716b16a@188.121.107.55:17117?encryption=none&security=none&type=tcp
+vless://aafbdd81-ed2d-49dc-8476-94f8de06d69b@asia.pvmsolutions.ir:443?security=tls&encryption=none&insecure=0&headerType=none&fp=chrome&type=tcp&allowInsecure=0&sni=uk.pvmsolutions.ir
