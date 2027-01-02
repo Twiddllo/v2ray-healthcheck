@@ -10561,10 +10561,6 @@ vmess://eyJhZGQiOiI5NS4zOC4xNjQuNjEiLCJhaWQiOiIwIiwiYWxwbiI6IiIsImZwIjoiIiwiaG9z
 vmess://eyJhZGQiOiI5NS4zOC4xNjQuNjEiLCJhaWQiOiIwIiwiYWxwbiI6IiIsImZwIjoiIiwiaG9zdCI6IiIsImlkIjoiY2IxZjRmMmQtYmYxYS00YWZkLWJlMTUtODczMTQ1NGZmNmY2IiwiaW5zZWN1cmUiOiIwIiwibmV0IjoidGNwIiwicGF0aCI6Ii8iLCJwb3J0IjoiMjYyNiIsInBzIjoiQGZpbGVtYmFkIiwic2N5IjoiYXV0byIsInNuaSI6IiIsInRscyI6IiIsInR5cGUiOiJub25lIiwidiI6IjIifQ==
 vmess://eyJhZGQiOiI5NS4zOC4xNjQuNjEiLCJhaWQiOiIwIiwiYWxwbiI6IiIsImZwIjoiIiwiaG9zdCI6IiIsImlkIjoiMjQwMzY3MDgtOTNiMS00YzA3LWIzNWQtMDNmOWFmZTNiNjNiIiwiaW5zZWN1cmUiOiIwIiwibmV0IjoidGNwIiwicGF0aCI6Ii8iLCJwb3J0IjoiMjYyNiIsInBzIjoiQGZpbGVtYmFkIiwic2N5IjoiYXV0byIsInNuaSI6IiIsInRscyI6IiIsInR5cGUiOiJub25lIiwidiI6IjIifQ==
 vmess://eyJhZGQiOiI5NS4zOC4xNjQuNjEiLCJhaWQiOiIwIiwiYWxwbiI6IiIsImZwIjoiIiwiaG9zdCI6IiIsImlkIjoiMjQwMzY3MDgtOTNiMS00YzA3LWIzNWQtMDNmOWFmZTNiNjNiIiwiaW5zZWN1cmUiOiIwIiwibmV0IjoidGNwIiwicGF0aCI6Ii8iLCJwb3J0IjoiMjYyNiIsInBzIjoiQE5vcm1hblYycmF5IHwgINiq2YTar9ix2KfZhSDYrNmI24zZhiDYqNin2LTinIXvuI8iLCJzY3kiOiJhdXRvIiwic25pIjoiIiwidGxzIjoiIiwidHlwZSI6Im5vbmUiLCJ2IjoiMiJ9
-vless://34343533-3163-4134-a430-373938626136@varzesh3.ir:80?path=%2Fl%2Fw%2FaXD2QyDdS6vRQpxs%3Fed%3D2047&security=none&encryption=none&host=dl.tgmovie.bond&type=ws
-vless://e9771b47-c317-486a-9eed-cba0221cada8@varzesh3.ir:2052?type=ws&encryption=none&path=%2F&host=sni.bahanetco.sbs&security=none
-vless://8e65595f-97ba-4bb2-a1a7-0e9fa194a54e@varzesh3.ir:2052?path=%2F&security=none&encryption=none&host=sni.bahanetco.sbs&type=ws
-vless://d6f82546-4694-43d1-b8e3-11c6668cd0b3@varzesh3.ir:2052?type=ws&encryption=none&path=%2F&host=sni.bahanetco.sbs&security=none
 vless://30616639-3436-4565-b630-373064363963@185.143.235.26:80?path=%2Fl%2Fw%2FaXD2QyDdS6vRQpxs%3Fed%3D2047&security=&encryption=none&host=dl.tgmovie.bond&type=ws
 vless://38643932-6263-4162-a539-333032393736@185.143.234.129:80?path=%2Fl%2Fw%2FaXD2QyDdS6vRQpxs%3Fed%3D2047&security=&encryption=none&host=dl.tgmovie.bond&type=ws
 vless://ddacf964-d3f9-4b6b-bd4b-4a614251eac2@185.143.234.129:443?encryption=none&security=tls&type=ws&headerType=none&path=%2F&host=streamapi.parhamm2.ir&sni=streamapi.parhamm2.ir&fp=random
@@ -18065,3 +18061,4 @@ vless://969169d7-6b9d-4990-a559-0aa67e8a5adc@94.184.34.242:8443?mode=auto&pcs=61
 vless://692eb774-833e-49f2-9105-34b71ef4174f@jn.ultimatechat.shop:27930?encryption=none&security=reality&type=tcp&headerType=none&sni=vandinter.de&fp=chrome&pbk=wiBmlQScFNFvPBIOaX8jODPz7L9lB3fZgHugkWShXAE&sid=5ff2be0113021998
 vless://692eb774-833e-49f2-9105-34b71ef4174f@ir4.pptel.ir:2017?encryption=none&security=tls&type=ws&headerType=none&path=%2F&host=filimo.com&sni=nll.banet.online&fp=chrome
 vless://692eb774-833e-49f2-9105-34b71ef4174f@ir1.katooniha.my.id:9090?encryption=none&security=tls&type=ws&headerType=none&path=%2F&host=snapp.ir&sni=albani.katooniha.my.id&fp=firefox
+vless://4df37bb7-e89a-4a13-bda2-c63a08b1edbf@varzesh3.ir:8080?type=httpupgrade&encryption=mlkem768x25519plus.native.0rtt.kxzLrem97qrZbt05qHFKaTw8M3QSzn7OygZzsbw2kw0&path=%2Fqwer&host=mos.dearshop.ir&security=none
