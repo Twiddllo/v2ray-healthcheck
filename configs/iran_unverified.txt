@@ -18176,7 +18176,6 @@ vless://edb37f80-6f38-2546-2f5f-bf2df6045716@185.143.235.245:443?encryption=none
 vless://74016c7b-7ef6-47c0-9921-179ca13c0b3d@Shangool.hormozmobile10.ir:1230?encryption=mlkem768x25519plus.native.0rtt.Ldp7OPOo3k9SpnR40p61BsPDNcPOoqw604mDC5uRUDI&security=none&type=tcp&headerType=none
 vless://e03fdd3d-7644-4384-82db-991e7e772327@runner3.panelsaz.com:2053?encryption=mlkem768x25519plus.native.0rtt.b1vUeBAKZaqx2saMqcAblz0vn0dJ6oNfZyQDAfc7yGI&security=none&type=ws&headerType=none&path=%2Ffree&host=iran.panelsaz.com
 vless://c63c87e8-c8b6-4bd3-b37b-12ede5e1d7e0@meli1.lucypro.ir:2095?security=reality&encryption=mlkem768x25519plus.native.0rtt.TabHjeS601al3wfKKfJC28cJMVAkVMPGQMGAv0EDvXY&pbk=eGg_7SC2NC0GR37wg9fpuZWCrQ127c3T2RkrpuBgbwc&headerType=none&fp=chrome&type=tcp&sni=play.google.com&sid=2211466c12000ee4
-ss://YWVzLTEyOC1nY206M2I4ODgyMWQzZmZhNDFhMmI0YTEzMjM3ZGE0MTEyODg%3D@beta.ashnalink.com:24004
 vless://635641c9-a6b7-48c9-a7e0-5dea2a2bb8f9@meli-shekanpars.netbazshop.ir:49534?flow=&type=tcp&headerType=http&host=&path=&security=none
 vless://760e8dec-a79b-49fb-8571-ef6705291035@d0pd4ykgef.clafixa.ir:4520?encryption=none&type=ws&security=tls&path=%2F&host=Tunde5.pasarguardspeed.ir&sni=Tunde5.pasarguardspeed.ir&fp=chrome
 vless://760e8dec-a79b-49fb-8571-ef6705291035@o6fb2b8qex.tenqivo.ir:200?encryption=none&type=ws&security=tls&path=%2F&host=Tunde5.pasarguardspeed.ir&sni=Tunde5.pasarguardspeed.ir&fp=chrome
@@ -18188,3 +18187,4 @@ vmess://eyJhZGQiOiIzNy4yMDIuMjI4LjE2MiIsImFpZCI6IjAiLCJhbHBuIjoiIiwiZnAiOiIiLCJo
 vless://cbaecb57-1e27-4734-9553-d50020513622@fi1.preghost.ir:443?security=tls&alpn=h2%2Chttp%2F1.1&encryption=none&insecure=0&headerType=none&fp=chrome&type=tcp&allowInsecure=0&flow=xtls-rprx-vision&sni=fi.darkvpn.info
 vless://52d427a3-e03b-4dd0-8205-0daa0a8751ba@tsanlyosh.fastshot.net:2087?path=%2F&security=tls&alpn=h3%2Ch2&encryption=none&fp=chrome&type=ws&sni=tsanlyosh.fastshot.net
 vless://a51f9538-ba26-4570-aa9b-7a816123f4e0@germany2.emergency-service.org:443?path=%2F&security=tls&encryption=none&host=germany2.emergency-service.org&fp=chrome&type=ws&sni=germany2.emergency-service.org
+ss://YWVzLTEyOC1nY206M2I4ODgyMWQzZmZhNDFhMmI0YTEzMjM3ZGE0MTEyODg@beta.ashnalink.com:24004
