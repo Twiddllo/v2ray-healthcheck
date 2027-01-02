@@ -16560,4 +16560,4 @@ vless://5f32957f-757b-4744-b42b-7780fd21f197@88.218.16.208:442?encryption=mlkem7
 vless://8ec7fea9-0ccd-44e9-ac59-e434579ab880@78.157.39.148:5438?encryption=none&security=none&type=tcp
 vless://528db1cd-cdea-49c5-8bb6-ccb90ba5b09b@metrics.nvrepo.org:443?security=reality&encryption=none&pbk=jZV-sUC10Ah9u4lFMRKeyp9tpNLWS-SQjc4xSNTUOVs&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=docker.com&sid=97b706a42216b177
 vless://d8ebdb2a-9de2-4baf-a6c0-d889edb799c9@sod.harluma.ir:8443?path=%2F%3Fed%3D2560&security=tls&encryption=none&insecure=0&fp=chrome&type=ws&allowInsecure=0&sni=sod.harluma.ir
-vless://f95d398c-d107-4ccf-a538-f2405336c3cb@81.12.19.222:443?pcs=3308f15fc05422bbd9e15744ed93a67c163c51e8fa625a069cd798d1d3f87059&path=%2Fws%3Fed%3D360&security=tls&encryption=none&fp=chrome&type=ws&sni=r1-vod.varzesh3.com
+vless://f95d398c-d107-4ccf-a538-f2405336c3cb@81.12.19.222:443/?encryption=none&sni=r1-vod.varzesh3.com&type=ws&path=%2Fws%3Fed%3D360&fp=chrome&security=tls&insecure=0&pcs=3308f15fc05422bbd9e15744ed93a67c163c51e8fa625a069cd798d1d3f87059&allowInsecure=0
