@@ -16208,3 +16208,4 @@ vless://7c3d4419-9ad1-483b-86ff-187a180381c7@185.143.233.122:443?path=%2Fpingora
 vless://1cc7083b-1d87-45f0-8e44-846350dfe3ea@185.143.233.200:443?path=%2Fpingora%3Fed%3D2560&security=tls&alpn=http%2F1.1&encryption=mlkem768x25519plus.native.0rtt.UznBcCYsPFryESlV25hSPdrkWadhwNe50ZPOtYJ7O3I&insecure=0&host=cdn.soravinx.ir&fp=chrome&type=ws&allowInsecure=0&sni=cdn.soravinx.ir
 vless://f0354814-2fa3-11f1-9fc2-960003f27045@final.usdtbama.com:8443?security=none&allowInsecure=0&encryption=none&type=tcp&headerType=none
 vmess://eyJ2IjoiMiIsInBzIjoiRW1nMTBHQi0xMjk0LTIwRCIsImFkZCI6ImVtZy5zZXZlbnR1bmUuaXIiLCJwb3J0Ijo0NDMsImlkIjoiYzM5Y2QwNzctNDc2MC00N2YyLWE0ZmMtMDc1ZTM3YmU4ZmMxIiwic2N5IjoiYXV0byIsIm5ldCI6InRjcCIsInRscyI6Im5vbmUiLCJ0eXBlIjoibm9uZSJ9
+ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpYQy05eUNuY3FvalJjV1JUQ1gwREdHcmZERDhycW5JZA==@185.212.49.7:7341
