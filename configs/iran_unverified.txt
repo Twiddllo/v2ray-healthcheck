@@ -18216,4 +18216,4 @@ vless://e4720064-adfd-4edd-8de3-cfe1d1cc20d1@wh.tazvek.ir:3636?path=%2F&security
 vless://44cfc241-2788-44cf-b4f4-b2c82e93500d@dl6.cacatoo.ir:443?encryption=none&security=tls&type=tcp&headerType=none&sni=dl6.cacatoo.ir&fp=firefox
 vless://44cfc241-2788-44cf-b4f4-b2c82e93500d@dl5.cacatoo.ir:443?encryption=none&security=tls&type=tcp&headerType=none&sni=dl5.cacatoo.ir&fp=firefox
 vless://44cfc241-2788-44cf-b4f4-b2c82e93500d@dl7.cacatoo.ir:443?encryption=none&security=tls&type=tcp&headerType=none&sni=dl7.cacatoo.ir&fp=firefox
-vless://44cfc241-2788-44cf-b4f4-b2c82e93500d@al-vip10.rehan-hostr.ir:443?encryption=none&security=tls&type=tcp&headerType=none&sni=al-vip10.rehan-hostr.ir&fp=firefox
+vless://44cfc241-2788-44cf-b4f4-b2c82e93500d@us-vip10.rehan-hostr.ir:443?encryption=none&security=tls&type=tcp&headerType=none&sni=us-vip10.rehan-hostr.ir&fp=firefox
