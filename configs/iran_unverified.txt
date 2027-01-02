@@ -16559,3 +16559,4 @@ vless://01bb5ae5-b290-4679-bb17-7a690937c894@95.215.173.252:443?type=xhttp&encry
 vless://c5d4e8f5-bdfb-4f96-9639-8e79d636f835@37.32.22.24:58105?type=tcp&encryption=none&security=none
 vless://5f32957f-757b-4744-b42b-7780fd21f197@88.218.16.208:442?encryption=mlkem768x25519plus.native.0rtt.QpBJRtQ0Mmeks8wFQ9F3h_h75H1beMIGFJh8jY_7sCs&security=reality&type=tcp&headerType=none&flow=xtls-rprx-vision&sni=www.samsung.com&fp=chrome&pbk=o_YkjTKParlFaGWdFN4yOQsMoP2AMp410dk2NUfPNQM&sid=da87f9ea7fb3ea8b
 vless://8ec7fea9-0ccd-44e9-ac59-e434579ab880@78.157.39.148:5438?encryption=none&security=none&type=tcp
+vless://528db1cd-cdea-49c5-8bb6-ccb90ba5b09b@metrics.nvrepo.org:443?security=reality&encryption=none&pbk=jZV-sUC10Ah9u4lFMRKeyp9tpNLWS-SQjc4xSNTUOVs&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=docker.com&sid=97b706a42216b177
