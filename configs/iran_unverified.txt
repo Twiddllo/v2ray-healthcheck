@@ -9762,7 +9762,6 @@ vless://8275e474-13e2-4e48-860f-f53dc7b68a17@87.107.82.18:4441?security=none&enc
 vless://8275e474-13e2-4e48-860f-f53dc7b68a17@87.107.82.18:4441?security=&encryption=none&headerType=none&type=tcp
 vless://e10fb407-3417-47b6-8761-231e1be6e784@cdn.softwaredl98.ir:443?security=reality&encryption=none&pbk=ng3XWBIDQuCkUBtR5mSkA5zAp1TlvSFS8vLpuEV2X1o&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=www.aparat.com&sid=6a377baa784753f0
 vless://cd309ed9-36af-45d6-9c8d-afae6675050f@37.32.20.229:17784?encryption=none&security=none&type=tcp
-vless://4b14c7b9-f047-4cda-9436-4f34edbfdbdb@smart.powercloudsm.ir:2095?path=%2F&security=none&encryption=none&host=smart.powercloudsm.ir&type=ws
 vless://e4611071-8615-4253-b8de-82b9fa87f1a1@185.187.51.40:443?security=none&allowInsecure=0&encryption=none&type=tcp&host=Soft98.ir&path=/&headerType=http
 vless://e4611071-8615-4253-b8de-82b9fa87f1a1@185.187.51.40:443?security=none&encryption=none&host=Soft98.ir&headerType=http&type=tcp
 vless://ffbbfc97-cdc6-43da-9ddf-79a5192f611e@87.236.208.174:2082?type=tcp&security=none&encryption=none
@@ -16142,7 +16141,6 @@ vless://dc60665b-1294-4e5c-9cd3-229c93902dd3@185.235.196.78:9800?type=xhttp&encr
 vless://dc60665b-1294-4e5c-9cd3-229c93902dd3@a9x.maxriser.ir:9800?type=xhttp&encryption=none&path=%2F&mode=stream-one&x_padding_bytes=100-1000&extra=%7B%22xPaddingBytes%22%3A%22100-1000%22%7D&security=none
 vless://dc60665b-1294-4e5c-9cd3-229c93902dd3@37.152.173.29:9800?type=xhttp&encryption=none&path=%2F&host=skyroom.online&mode=stream-one&x_padding_bytes=100-1000&extra=%7B%22xPaddingBytes%22%3A%22100-1000%22%7D&security=none
 vless://dc60665b-1294-4e5c-9cd3-229c93902dd3@109.95.70.192:9800?type=xhttp&encryption=none&path=%2F&host=a9x.maxriser.ir&mode=stream-one&x_padding_bytes=100-1000&extra=%7B%22xPaddingBytes%22%3A%22100-1000%22%7D&security=none
-vless://c7500fe6-69c1-4e1b-b72f-76819691e61c@smart.cloudiranvm.ir:2096?path=%2F&security=tls&alpn=h2&encryption=none&insecure=0&host=smart.powercloudsm.ir&fp=chrome&type=ws&allowInsecure=0&sni=smart.powercloudsm.ir
 vmess://eyJhZGQiOiJzaXRlLmhvb3JhY29mZmVlLmlyIiwiYWlkIjoiMCIsImFscG4iOiIiLCJmcCI6IiIsImhvc3QiOiJzaXRlLmhvb3JhY29mZmVlLmlyIiwiaWQiOiJlZDk1NGRiYS01YWQ1LTQ2ODgtODE3NC0yNDc5NDQzNjFjMzgiLCJpbnNlY3VyZSI6IjAiLCJuZXQiOiJ3cyIsInBhdGgiOiIvd3d3IiwicGNzIjoiIiwicG9ydCI6IjQ0MyIsInBzIjoiQGZpbGVtYmFkIiwic2N5IjoiYXV0byIsInNuaSI6InNpdGUuaG9vcmFjb2ZmZWUuaXIiLCJ0bHMiOiJ0bHMiLCJ0eXBlIjoiLS0tIiwidiI6IjIiLCJ2Y24iOiIifQ==
 vmess://eyJhZGQiOiJzaXRlLmhvb3JhY29mZmVlLmlyIiwiYWlkIjoiMCIsImFscG4iOiIiLCJmcCI6IiIsImhvc3QiOiJzaXRlLmhvb3JhY29mZmVlLmlyIiwiaWQiOiJlZDk1NGRiYS01YWQ1LTQ2ODgtODE3NC0yNDc5NDQzNjFjMzgiLCJpbnNlY3VyZSI6IjAiLCJuZXQiOiJ3cyIsInBhdGgiOiIvd3d3IiwicG9ydCI6IjQ0MyIsInBzIjoiQGZpbGVtYmFkIiwic2N5IjoiYXV0byIsInNuaSI6InNpdGUuaG9vcmFjb2ZmZWUuaXIiLCJ0bHMiOiJ0bHMiLCJ0eXBlIjoiLS0tIiwidiI6IjIifQ==
 vmess://eyJhZGQiOiJzaXRlLmhvb3JhY29mZmVlLmlyIiwiYWlkIjoiMCIsImFscG4iOiIiLCJmcCI6IiIsImhvc3QiOiJzaXRlLmhvb3JhY29mZmVlLmlyIiwiaWQiOiJlZDk1NGRiYS01YWQ1LTQ2ODgtODE3NC0yNDc5NDQzNjFjMzgiLCJpbnNlY3VyZSI6IjAiLCJuZXQiOiJ3cyIsInBhdGgiOiIvd3d3IiwicGNzIjoiIiwicG9ydCI6IjQ0MyIsInBzIjoiQHZwbmJheiDimILvuI8iLCJzY3kiOiJhdXRvIiwic25pIjoic2l0ZS5ob29yYWNvZmZlZS5pciIsInRscyI6InRscyIsInR5cGUiOiItLS0iLCJ2IjoiMiIsInZjbiI6IiJ9
@@ -16633,3 +16631,4 @@ ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpiN1ZrTXJvSmVLelhwWGxiaXp0MldaOGVrM05uTmRGTw@
 vless://cc63e900-75f4-4b39-84fb-e20c8e0dd780@ttcfinhesh.fastshot.net:2087?path=%2F&security=tls&alpn=h3%2Ch2&encryption=none&insecure=0&fp=chrome&type=ws&allowInsecure=0&sni=ttcfinhesh.fastshot.net
 vless://5a6a6fef-cc99-4f9c-88d5-729e7a4b2517@ttefinhesh.fastshot.net:2087?path=%2F&security=tls&alpn=h3%2Ch2&encryption=none&insecure=0&fp=chrome&type=ws&allowInsecure=0&sni=ttefinhesh.fastshot.net
 vless://5ffbc279-d88e-4207-b57a-0ff10c7ccb37@217.18.94.69:24431?path=%2F&security=tls&alpn=http%2F1.1&encryption=none&insecure=0&host=panlyosh.sangjod.com&fp=chrome&type=ws&allowInsecure=0&sni=panlyosh.sangjod.com
+vless://56e15dff-3ffa-474a-886e-284dc8a98693@smart.cloudiranvm.ir:2083?alpn=h2&encryption=none&fp=chrome&host=smart.powercloudsm.ir&path=%2F&security=tls&sni=smart.powercloudsm.ir&type=ws
