@@ -18215,4 +18215,4 @@ vmess://eyJhZGQiOiJla2h0Z2VyLmV4dHJhc2VydmljZXMuaXIiLCJhaWQiOiIwIiwiYWxwbiI6IiIs
 vless://198a8af7-db54-4b66-a6ab-634db84893c4@dl6.cacatoo.ir:443?encryption=none&security=tls&type=tcp&headerType=none&sni=dl6.cacatoo.ir&fp=firefox
 vless://198a8af7-db54-4b66-a6ab-634db84893c4@dl5.cacatoo.ir:443?encryption=none&security=tls&type=tcp&headerType=none&sni=dl5.cacatoo.ir&fp=firefox
 vless://198a8af7-db54-4b66-a6ab-634db84893c4@dl7.cacatoo.ir:443?encryption=none&security=tls&type=tcp&headerType=none&sni=dl7.cacatoo.ir&fp=firefox
-vless://198a8af7-db54-4b66-a6ab-634db84893c4@gb-vip10.rehan-hostr.ir:443?encryption=none&security=tls&type=tcp&headerType=none&sni=gb-vip10.rehan-hostr.ir&fp=firefox
+vless://198a8af7-db54-4b66-a6ab-634db84893c4@us-vip10.rehan-hostr.ir:443?encryption=none&security=tls&type=tcp&headerType=none&sni=us-vip10.rehan-hostr.ir&fp=firefox
