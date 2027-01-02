@@ -18224,3 +18224,4 @@ ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpaeFZKV1NnNGh2dW1NRHl0YTBNZUx4UnZuYUhOT3BFZw=
 vless://8aebb8b1-a0c4-4381-93f9-8c40afa78623@185.83.187.124:443?encryption=none&fp=chrome&pbk=WcX2QCi4Our2hpJZHupwPYM0CRN0-xGZ5TlA7o9kVQ8&security=reality&sid=5057fa550bb4ba3c&sni=www.aparat.com&spx=/&type=tcp
 vless://8aebb8b1-a0c4-4381-93f9-8c40afa78623@87.107.169.104:443?encryption=none&fp=chrome&pbk=WcX2QCi4Our2hpJZHupwPYM0CRN0-xGZ5TlA7o9kVQ8&security=reality&sid=5057fa550bb4ba3c&sni=www.aparat.com&spx=/&type=tcp
 vless://8aebb8b1-a0c4-4381-93f9-8c40afa78623@185.83.187.135:443?encryption=mlkem768x25519plus.native.0rtt.-ve5ji3IJFa_5P7b3NDaL6zsCJy08ZdUN6CASRixn0g&headerType=none&security=none&type=tcp
+vless://8aebb8b1-a0c4-4381-93f9-8c40afa78623@185.83.187.125:443?security=reality&encryption=none&pbk=WcX2QCi4Our2hpJZHupwPYM0CRN0-xGZ5TlA7o9kVQ8&headerType=&fp=chrome&spx=%2F&type=tcp&sni=www.aparat.com&sid=5057fa550bb4ba3c
