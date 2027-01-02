@@ -16218,10 +16218,10 @@ vmess://eyJ2IjoiMiIsInBzIjoiQPCdkK/wnZCa8J2QsvCdkKvwnZCo8J2QjfCdkITwnZCTIOKcpiDY
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNToyYjdhYTE5NzI4MTU0YWJlYTQ3ZjI1NGIwYWU3OTdjYg==@4854157475154154747515488781200.ixp.plus:3806
 vless://7564cd6b-36c8-479c-9361-e815a220481e@hoosh.sabasarmaye.ir:30311?security=none&encryption=none&headerType=none&type=tcp
 ss://YWVzLTI1Ni1nY206dGsyNjkwYTJyYjRqbG5pMw@vip.mobutuspeed.ir:34993
-vless://82c2a8e3-e576-456f-bd4d-a8cc40c81222@ww.legionlord3.ir:8880?path=%2F&security=none&encryption=none&type=ws
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpiVzhJdjRmVHFBVVlsSUREMnFWWThJandCUU94azdyOQ==@185.212.49.14:7341
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpSQTlRWDV5S25GdHN1ZTEyZTF1dzBqZmRaSW9aWWo2bw==@185.212.49.5:7341
 vless://b558c110-9e40-4045-a76c-bbfa1d2e271c@81.12.19.218:443?mode=auto&pcs=610792abc1380f3fe53381ed3ba0c1a6a71a893755106d729b9d80e5930ae8be&security=tls&encryption=none&extra=%7B%22scMaxEachPostBytes%22%3A%2B1000000%2C%2B%22scMaxConcurrentPosts%22%3A%2B100%2C%2B%22scMinPostsIntervalMs%22%3A%2B30%2C%2B%22xPaddingBytes%22%3A%2B%22100-1000%22%2C%2B%22noGRPCHeader%22%3A%2Bfalse%2C%2B%22noSSEHeader%22%3A%2Bfalse%2C%2B%22xPaddingObfsMode%22%3A%2Bfalse%7D&insecure=1&host=cdn.gapfilm.org&fp=chrome&type=xhttp&allowInsecure=1&sni=cdn.gapfilm.org
 vless://f95d398c-d107-4ccf-a538-f2405336c3cb@81.12.19.222:443?path=%2Fws%3Fed%3D360&security=tls&encryption=none&insecure=0&fp=chrome&type=ws&allowInsecure=0&sni=r1-vod.varzesh3.com
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpiOGVELTN5cEk4d0J1bHJrLU93MW1nU1dZQXl6QkNCSg%3D%3D@87.107.127.126:11744
 vless://0de40325-65f9-4807-9da1-023ffd2e1da0@cdns.sesrsa.com:443?path=%2Fws-5a7de54d32a11990f567&security=tls&alpn=http%2F1.1&encryption=none&insecure=0&host=cdns.sesrsa.com&fp=chrome&type=ws&allowInsecure=0&sni=cdns.sesrsa.com
+vless://dde79850-aa3b-4903-9dfc-eade59b160f9@jump.magicir.net:443?path=%2F&security=tls&alpn=http%2F1.1%2Ch2%2Ch3&encryption=none&insecure=0&host=jump.magicir.net&fp=randomized&type=ws&allowInsecure=0&sni=jump.magicir.net
