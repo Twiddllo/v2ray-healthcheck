@@ -16215,9 +16215,9 @@ vmess://eyJhZGQiOiJtZWxpMi5hc2hhaGFuLmlyIiwiYWlkIjoiMCIsImFscG4iOiIiLCJmcCI6IiIs
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTozTVNJdDdpaFNWU0JBWjE4cng3UFFWanRmdWRZWXNBMQ==@185.212.49.8:7341
 vless://219635ae-84cd-4bd4-9c9b-d6434760b9d9@dl.sazoavaz.com:443?type=ws&security=tls&encryption=none&sni=dl.sazoavaz.com&alpn=http%2F1.1&path=%2Frobots-al.txt&fp=chrome&host=dl.sazoavaz.com
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpiOGVELTN5cEk4d0J1bHJrLU93MW1nU1dZQXl6QkNCSg@87.107.127.112:11744
-ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTphMmI3MDlkN2U1NGI0OGRlYjg4NjAyYjM3OTI4NmRjNA%3D%3D@4854157475154154747515488781200.ixp.plus:3818
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpwV2VkUzhTOUY4aUczajdm@87.107.192.119:22869
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpwV2VkUzhTOUY4aUczajdm@kbomd.khodaza.de:22869
 vless://0eb0cc5b-fad9-486e-bdb1-102a6b25bef7@rd5.mobileemdad.top:443?security=reality&encryption=none&pbk=PjR-SM4fOm2fY4mTqWoqZDRyxontvpailM0gBqUxlUQ&headerType=none&fp=firefox&type=tcp&flow=xtls-rprx-vision&sni=tgju.org&sid=9ed2fa
 vless://dde79850-aa3b-4903-9dfc-eade59b160f9@jump.magicir.net:443?path=%2F&security=tls&encryption=none&insecure=0&host=jump.magicir.net&fp=randomized&type=ws&allowInsecure=0&sni=jump.magicir.net
 vmess://eyJ2IjoiMiIsInBzIjoiQPCdkK/wnZCa8J2QsvCdkKvwnZCo8J2QjfCdkITwnZCTIOKcpiDYqNuM2Kcg2obZhtmE2YXZiNmG8J+nsSAyIiwiYWRkIjoiMzcuMjAyLjIzMC4xMzIiLCJwb3J0IjoiMjA5MiIsImlkIjoiYmZiMmIzNjUtODhiMy00MWI3LTg1NjQtNDJhNjQ3Mzk2YTFlIiwiYWlkIjoiMCIsInNjeSI6ImF1dG8iLCJuZXQiOiJ3cyIsInR5cGUiOiItLS0iLCJob3N0IjoiIiwicGF0aCI6Ii8iLCJ0bHMiOiIiLCJzbmkiOiIiLCJhbHBuIjoiIiwiZnAiOiIiLCJpbnNlY3VyZSI6IiIsInBjcyI6IiIsInZjbiI6IiIsImVjaCI6IiIsInBxdiI6IiJ9
+ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNToyYjdhYTE5NzI4MTU0YWJlYTQ3ZjI1NGIwYWU3OTdjYg==@4854157475154154747515488781200.ixp.plus:3806
