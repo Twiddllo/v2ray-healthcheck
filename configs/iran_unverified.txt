@@ -18068,3 +18068,4 @@ vless://de741282-9a29-411a-b1c5-8b7b169262cc@rd4.mobileemdad.top:443?security=re
 vless://1307943b-f2ff-40a1-902f-d916dfa332dc@141.ir:80?path=%2F&security=none&encryption=mlkem768x25519plus.native.0rtt.QrzffuBIQVd6AiZM-zwNbCLkQ19QVgikbNyKKkDVRgk&host=ii.v2hype.ir&type=ws
 vmess://eyJhZGQiOiJ0dC5zb3JhbGlzLmlyIiwiYWlkIjoiMCIsImFscG4iOiIiLCJmcCI6IiIsImhvc3QiOiIiLCJpZCI6IjM4NzViZjNiLWRhZDUtNDNlMy1iMDY3LWZmMTM5Mjc5NmE1ZCIsImluc2VjdXJlIjoiMCIsIm5ldCI6InRjcCIsInBhdGgiOiIiLCJwb3J0IjoiMjA1MiIsInBzIjoiQHhmb3Jnb3R0Iiwic2N5IjoiYXV0byIsInNuaSI6IiIsInRscyI6IiIsInR5cGUiOiJub25lIiwidiI6IjIifQ==
 vless://e25d414a-d9af-47fd-b6b5-5a5976ac9249@cdns.sesrsa.com:443?alpn=http%2F1.1&fp=chrome&host=cdns.sesrsa.com&path=%2Fws-5a7de54d32a11990f567&security=tls&sni=cdns.sesrsa.com&type=ws
+trojan://RLjzvEoGuP@94.182.155.11:8080?security=none&headerType=none&type=tcp
