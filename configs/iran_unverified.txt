@@ -15968,7 +15968,6 @@ vless://5717dcac-a6d6-474a-86b9-fbb88bc5ffd9@a12.yorqino.ir:2087?pcs=8089f5e5da8
 vless://47c87a37-3d09-4c3d-96fb-91ce3bcae058@62.60.148.226:8080?security=none&encryption=none&host=www.speedtest.com&headerType=http&type=tcp
 vless://eaeb9077-b90c-45e3-a52c-da847f5f86d7@5.61.28.51:443?encryption=none&security=tls&sni=v5p.sabermusic.ir&fp=chrome&type=tcp&headerType=none&host=%2F%3FTELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI
 vless://41867aeb-aa53-4ef0-878d-64c9e4e23f54@tun.qorvantis.ir:20115?security=reality&encryption=none&pbk=lmbktNc4mXXtC3cXAMIwHK5YjR27E_DgQYjIzWPykig&headerType=none&fp=chrome&spx=%2F85ca0ad5f640920&type=tcp&sni=dl.google.com&sid=00004e93
-vless://a172314c-8beb-4bd9-b32e-063a6c4d2f88@rd5.mobileemdad.top:443?security=reality&encryption=none&pbk=PjR-SM4fOm2fY4mTqWoqZDRyxontvpailM0gBqUxlUQ&headerType=none&fp=firefox&type=tcp&flow=xtls-rprx-vision&sni=tgju.org&sid=f88610dd
 vless://2b39ceb2-a6ba-48d2-a7fa-60551a2a95b5@sv.3.xoplay.ir:31847?security=tls&encryption=none&headerType=none&fp=chrome&type=tcp&sni=de.ttttt.tr
 vmess://eyJhZGQiOiJqYW51YXJ5LmphZmFyZ2hhc2VtaXZpcC5pciIsImFpZCI6IjAiLCJhbHBuIjoiIiwiZnAiOiIiLCJob3N0IjoiIiwiaWQiOiI4MDY5OTljNC0wODI4LTQ3MGYtYjMyNS02MmRmZGYyOTJkOTEiLCJpbnNlY3VyZSI6IjAiLCJuZXQiOiJ0Y3AiLCJwYXRoIjoiIiwicGNzIjoiIiwicG9ydCI6IjgwODAiLCJwcyI6IkBBekNvbmZmaWcgfCBTSSIsInNjeSI6ImF1dG8iLCJzbmkiOiIiLCJ0bHMiOiJub25lIiwidHlwZSI6Im5vbmUiLCJ2IjoiMiIsInZjbiI6IiJ9
 vless://c19792e9-66de-4b5b-90ba-4fc939e70e5d@81.12.34.37:4064?security=reality&encryption=none&pbk=cpl6BMRNLpFY6SsdOMPGasfzSYQpxx2gS-4R5zqmIjM&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=www.nvidia.com&sid=628c94eb
@@ -16220,3 +16219,5 @@ vless://219635ae-84cd-4bd4-9c9b-d6434760b9d9@dl.sazoavaz.com:443?type=ws&securit
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpiOGVELTN5cEk4d0J1bHJrLU93MW1nU1dZQXl6QkNCSg@87.107.127.112:11744
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTphMmI3MDlkN2U1NGI0OGRlYjg4NjAyYjM3OTI4NmRjNA%3D%3D@4854157475154154747515488781200.ixp.plus:3818
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpwV2VkUzhTOUY4aUczajdm@87.107.192.119:22869
+ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpwV2VkUzhTOUY4aUczajdm@kbomd.khodaza.de:22869
+vless://0eb0cc5b-fad9-486e-bdb1-102a6b25bef7@rd5.mobileemdad.top:443?security=reality&encryption=none&pbk=PjR-SM4fOm2fY4mTqWoqZDRyxontvpailM0gBqUxlUQ&headerType=none&fp=firefox&type=tcp&flow=xtls-rprx-vision&sni=tgju.org&sid=9ed2fa
