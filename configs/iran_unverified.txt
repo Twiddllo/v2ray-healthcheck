@@ -16224,3 +16224,4 @@ ss://YWVzLTI1Ni1nY206dGsyNjkwYTJyYjRqbG5pMw@vip.mobutuspeed.ir:34993
 vless://82c2a8e3-e576-456f-bd4d-a8cc40c81222@ww.legionlord3.ir:8880?path=%2F&security=none&encryption=none&type=ws
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpiVzhJdjRmVHFBVVlsSUREMnFWWThJandCUU94azdyOQ==@185.212.49.14:7341
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpSQTlRWDV5S25GdHN1ZTEyZTF1dzBqZmRaSW9aWWo2bw==@185.212.49.5:7341
+vless://b558c110-9e40-4045-a76c-bbfa1d2e271c@81.12.19.218:443?mode=auto&pcs=610792abc1380f3fe53381ed3ba0c1a6a71a893755106d729b9d80e5930ae8be&security=tls&encryption=none&extra=%7B%22scMaxEachPostBytes%22%3A%2B1000000%2C%2B%22scMaxConcurrentPosts%22%3A%2B100%2C%2B%22scMinPostsIntervalMs%22%3A%2B30%2C%2B%22xPaddingBytes%22%3A%2B%22100-1000%22%2C%2B%22noGRPCHeader%22%3A%2Bfalse%2C%2B%22noSSEHeader%22%3A%2Bfalse%2C%2B%22xPaddingObfsMode%22%3A%2Bfalse%7D&insecure=1&host=cdn.gapfilm.org&fp=chrome&type=xhttp&allowInsecure=1&sni=cdn.gapfilm.org
