@@ -18217,4 +18217,4 @@ vless://c5fdc4c7-d70b-459c-a26a-3c74a66dfd95@ZO.XORFUNO.IR:2083?mode=stream-up&p
 vless://7127c6c1-673f-46d9-816a-ec4d3101a585@dl6.cacatoo.ir:443?encryption=none&security=tls&type=tcp&headerType=none&sni=dl6.cacatoo.ir&fp=firefox
 vless://7127c6c1-673f-46d9-816a-ec4d3101a585@dl5.cacatoo.ir:443?encryption=none&security=tls&type=tcp&headerType=none&sni=dl5.cacatoo.ir&fp=firefox
 vless://7127c6c1-673f-46d9-816a-ec4d3101a585@dl7.cacatoo.ir:443?encryption=none&security=tls&type=tcp&headerType=none&sni=dl7.cacatoo.ir&fp=firefox
-vless://7127c6c1-673f-46d9-816a-ec4d3101a585@al-vip10.rehan-hostr.ir:443?encryption=none&security=tls&type=tcp&headerType=none&sni=al-vip10.rehan-hostr.ir&fp=firefox
+vless://7127c6c1-673f-46d9-816a-ec4d3101a585@us-vip10.rehan-hostr.ir:443?encryption=none&security=tls&type=tcp&headerType=none&sni=us-vip10.rehan-hostr.ir&fp=firefox
