@@ -18214,3 +18214,4 @@ vless://2571e051-9760-4c7b-a8e6-bb311383c8a2@dl5.cacatoo.ir:443?encryption=none&
 vless://2571e051-9760-4c7b-a8e6-bb311383c8a2@dl7.cacatoo.ir:443?encryption=none&security=tls&type=tcp&headerType=none&sni=dl7.cacatoo.ir&fp=firefox
 vless://2571e051-9760-4c7b-a8e6-bb311383c8a2@us-vip10.rehan-hostr.ir:443?encryption=none&security=tls&type=tcp&headerType=none&sni=us-vip10.rehan-hostr.ir&fp=firefox
 vless://784efc27-d077-4063-aed7-f3f264c5ce17@185.215.230.121:48931?type=ws&host=p-tr2.hbomin.sbs&path=%2Farvan-ws%3Fed%3D2560&fp=chrome&encryption=mlkem768x25519plus.native.0rtt.7dQks9MgFMu0DDJtoDti5LXXbZYIXvy2B4mgiV0kCEs
+ss://Y2hhY2hhMjAtcG9seTEzMDU6bXdna3hJZGFRSXBzZGVOTW1GMVNreW5KcmZJTjZYNEh5VUwvaTF4d3d5MD0%3D@ir.turboos.com.tr:8443
