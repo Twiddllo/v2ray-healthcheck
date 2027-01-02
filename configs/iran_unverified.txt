@@ -18208,11 +18208,11 @@ vless://9f46f553-90cc-4992-892d-84c0bf25ea8e@91.234.38.84:24504?path=%2Fpg8%2Fuk
 vless://3f8e2a9b-d37b-4b8b-81de-2260c932695a@uywkb9la1a.evolutionx.ir:220?path=%2F&security=tls&encryption=none&insecure=0&host=Tunde5.pasarguardspeed.ir&fp=chrome&type=ws&allowInsecure=0&sni=Tunde5.pasarguardspeed.ir
 vless://113bbbfa-f4c0-4b7e-b442-847e3a144844@meli.zxico.ir:80?path=%2F&security=none&encryption=none&type=ws
 vless://dcf62123-8860-446f-adea-e31028ad87a0@i.paatogh.top:80?mode=stream-one&path=%2Fapi%2Fv3%2Fshare%2Fgfile&security=none&encryption=mlkem768x25519plus.native.0rtt.uHL0ABHdf-MoZBGgT1w5Nxp4G-j_wbbL8cyzwjteUCg&extra=%7B%22headers%22%3A%7B%22User-Agent%22%3A%22Mozilla%2F5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F137.0.0.0%20Safari%2F537.36%22%7D%7D&host=divarcdn.com&type=xhttp
-vless://2571e051-9760-4c7b-a8e6-bb311383c8a2@dl6.cacatoo.ir:443?encryption=none&security=tls&type=tcp&headerType=none&sni=dl6.cacatoo.ir&fp=firefox
-vless://2571e051-9760-4c7b-a8e6-bb311383c8a2@dl5.cacatoo.ir:443?encryption=none&security=tls&type=tcp&headerType=none&sni=dl5.cacatoo.ir&fp=firefox
 vless://2571e051-9760-4c7b-a8e6-bb311383c8a2@dl7.cacatoo.ir:443?encryption=none&security=tls&type=tcp&headerType=none&sni=dl7.cacatoo.ir&fp=firefox
 vless://2571e051-9760-4c7b-a8e6-bb311383c8a2@us-vip10.rehan-hostr.ir:443?encryption=none&security=tls&type=tcp&headerType=none&sni=us-vip10.rehan-hostr.ir&fp=firefox
 ss://Y2hhY2hhMjAtcG9seTEzMDU6bXdna3hJZGFRSXBzZGVOTW1GMVNreW5KcmZJTjZYNEh5VUwvaTF4d3d5MD0%3D@ir.turboos.com.tr:8443
 vless://784efc27-d077-4063-aed7-f3f264c5ce17@185.215.230.121:48931?path=%2Farvan-ws%3Fed%3D2560&security=none&encryption=mlkem768x25519plus.native.0rtt.7dQks9MgFMu0DDJtoDti5LXXbZYIXvy2B4mgiV0kCEs&host=p-tr2.hbomin.sbs&fp=chrome&type=ws
 vless://8bc4c7a1-45ba-4b01-b33e-499d8e12f33a@irsil111.wannexo.ir:11123?encryption=none&type=tcp&security=tls&headerType=none&sni=irsil111.wannexo.ir&alpn=h2%2Chttp%2F1.1&fp=chrome&flow=xtls-rprx-vision
 vmess://eyJhZGQiOiJla2h0Z2VyLmV4dHJhc2VydmljZXMuaXIiLCJhaWQiOiIwIiwiYWxwbiI6IiIsImZwIjoiIiwiaG9zdCI6IiIsImlkIjoiYTkzOTNjMmQtZDk4ZC00NTA5LTkzOTQtMjdhYmVlM2IwYzYxIiwiaW5zZWN1cmUiOiIwIiwibmV0IjoidGNwIiwicGF0aCI6IiIsInBjcyI6IiIsInBvcnQiOiI1NDg4MCIsInBzIjoiQHRhbGFlaW5vcmcgINqG2YbZhCDYqtmE2q/Ysdin2YUiLCJzY3kiOiJhdXRvIiwic25pIjoiIiwidGxzIjoiIiwidHlwZSI6Im5vbmUiLCJ2IjoiMiIsInZjbiI6IiJ9
+vless://198a8af7-db54-4b66-a6ab-634db84893c4@dl6.cacatoo.ir:443?encryption=none&security=tls&type=tcp&headerType=none&sni=dl6.cacatoo.ir&fp=firefox
+vless://198a8af7-db54-4b66-a6ab-634db84893c4@dl5.cacatoo.ir:443?encryption=none&security=tls&type=tcp&headerType=none&sni=dl5.cacatoo.ir&fp=firefox
