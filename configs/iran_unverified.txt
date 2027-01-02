@@ -18212,8 +18212,8 @@ ss://Y2hhY2hhMjAtcG9seTEzMDU6bXdna3hJZGFRSXBzZGVOTW1GMVNreW5KcmZJTjZYNEh5VUwvaTF
 vless://784efc27-d077-4063-aed7-f3f264c5ce17@185.215.230.121:48931?path=%2Farvan-ws%3Fed%3D2560&security=none&encryption=mlkem768x25519plus.native.0rtt.7dQks9MgFMu0DDJtoDti5LXXbZYIXvy2B4mgiV0kCEs&host=p-tr2.hbomin.sbs&fp=chrome&type=ws
 vless://8bc4c7a1-45ba-4b01-b33e-499d8e12f33a@irsil111.wannexo.ir:11123?encryption=none&type=tcp&security=tls&headerType=none&sni=irsil111.wannexo.ir&alpn=h2%2Chttp%2F1.1&fp=chrome&flow=xtls-rprx-vision
 vmess://eyJhZGQiOiJla2h0Z2VyLmV4dHJhc2VydmljZXMuaXIiLCJhaWQiOiIwIiwiYWxwbiI6IiIsImZwIjoiIiwiaG9zdCI6IiIsImlkIjoiYTkzOTNjMmQtZDk4ZC00NTA5LTkzOTQtMjdhYmVlM2IwYzYxIiwiaW5zZWN1cmUiOiIwIiwibmV0IjoidGNwIiwicGF0aCI6IiIsInBjcyI6IiIsInBvcnQiOiI1NDg4MCIsInBzIjoiQHRhbGFlaW5vcmcgINqG2YbZhCDYqtmE2q/Ysdin2YUiLCJzY3kiOiJhdXRvIiwic25pIjoiIiwidGxzIjoiIiwidHlwZSI6Im5vbmUiLCJ2IjoiMiIsInZjbiI6IiJ9
-vless://198a8af7-db54-4b66-a6ab-634db84893c4@us-vip10.rehan-hostr.ir:443?encryption=none&security=tls&type=tcp&headerType=none&sni=us-vip10.rehan-hostr.ir&fp=firefox
 vless://e4720064-adfd-4edd-8de3-cfe1d1cc20d1@wh.tazvek.ir:3636?path=%2F&security=tls&encryption=none&insecure=0&host=whale.tazvek.ir&fp=chrome&type=ws&allowInsecure=0&sni=whale.tazvek.ir
 vless://44cfc241-2788-44cf-b4f4-b2c82e93500d@dl6.cacatoo.ir:443?encryption=none&security=tls&type=tcp&headerType=none&sni=dl6.cacatoo.ir&fp=firefox
 vless://44cfc241-2788-44cf-b4f4-b2c82e93500d@dl5.cacatoo.ir:443?encryption=none&security=tls&type=tcp&headerType=none&sni=dl5.cacatoo.ir&fp=firefox
 vless://44cfc241-2788-44cf-b4f4-b2c82e93500d@dl7.cacatoo.ir:443?encryption=none&security=tls&type=tcp&headerType=none&sni=dl7.cacatoo.ir&fp=firefox
+vless://44cfc241-2788-44cf-b4f4-b2c82e93500d@al-vip10.rehan-hostr.ir:443?encryption=none&security=tls&type=tcp&headerType=none&sni=al-vip10.rehan-hostr.ir&fp=firefox
