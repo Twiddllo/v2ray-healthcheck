@@ -16214,3 +16214,4 @@ ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpmWkpxd2dnZU9JNHd2VXZULVNPdnh0anFmM1BZWGsxYw%
 vless://bf1d2499-24e7-489d-aa68-a6fee29e1bdf@abr.dorexa.ir:8880?encryption=none&security=none&type=ws&headerType=none&path=%2F&host=b5.ipsuper.ir
 vless://85443204-3ffb-4b46-8bee-c1c1125c5941@nl1.shemrongold.com:443?sid=f0c4279ba5770be1&spx=%2F&security=reality&sni=www.microsoft.com&pbk=hmlIR-wKRjKr4fkO1DVyZqkAdARn3AWnl-CUxcOYGDo&fp=chrome&flow=xtls-rprx-vision&headerType=none&type=tcp&encryption=none
 vless://d5fc7216-6309-4861-890d-8aa43dc2e6b7@multi4.green-ping-servers.ir:443?path=%2F4004&security=tls&encryption=none&host=multi4.green-ping-servers.ir&fp=firefox&type=ws&sni=www.green-ping-servers.ir
+ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpiOGVELTN5cEk4d0J1bHJrLU93MW1nU1dZQXl6QkNCSg@87.107.127.126:11744
