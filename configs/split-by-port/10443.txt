@@ -1,1 +1,1 @@
-vless://95d05447-6be9-4aa0-80ce-9fcdd01fbd8f@89.208.255.196:10443?encryption=none&flow=xtls-rprx-vision&fp=firefox&pbk=GVygZHGegRCVYmBXbLhcfmWIAaX7prBktsAdelXJ_UU&security=reality&sid=&sni=yahoo.com&type=tcp#🇺🇸 US | 89.208.255.196 | 356ms
+vless://95d05447-6be9-4aa0-80ce-9fcdd01fbd8f@89.208.255.196:10443?security=reality&encryption=none&pbk=GVygZHGegRCVYmBXbLhcfmWIAaX7prBktsAdelXJ_UU&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=yahoo.com#🇺🇸 US | 89.208.255.196 | 321ms
