@@ -16225,3 +16225,4 @@ vless://f95d398c-d107-4ccf-a538-f2405336c3cb@81.12.19.222:443?path=%2Fws%3Fed%3D
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpiOGVELTN5cEk4d0J1bHJrLU93MW1nU1dZQXl6QkNCSg%3D%3D@87.107.127.126:11744
 vless://0de40325-65f9-4807-9da1-023ffd2e1da0@cdns.sesrsa.com:443?path=%2Fws-5a7de54d32a11990f567&security=tls&alpn=http%2F1.1&encryption=none&insecure=0&host=cdns.sesrsa.com&fp=chrome&type=ws&allowInsecure=0&sni=cdns.sesrsa.com
 vless://dde79850-aa3b-4903-9dfc-eade59b160f9@jump.magicir.net:443?path=%2F&security=tls&alpn=http%2F1.1%2Ch2%2Ch3&encryption=none&insecure=0&host=jump.magicir.net&fp=randomized&type=ws&allowInsecure=0&sni=jump.magicir.net
+vless://e1121f8f-6f9c-40f4-8230-e7c6c578aab4@91.228.23.225:7443?alpn=http%2F1.1&encryption=none&fp=chrome&host=cs.thebearfam.ir&path=%2Fwsr-6b2f8d1c9a&security=tls&sni=cs.thebearfam.ir&type=ws
