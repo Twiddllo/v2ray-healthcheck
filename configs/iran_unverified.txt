@@ -18034,3 +18034,4 @@ vless://df97fdd2-84c3-463f-90c2-797e71d4a4b9@95.38.38.32:4040?security=tls&alpn=
 vless://e2207d6b-b1fa-4c8d-afcb-67ecb716b16a@188.121.107.55:17117?encryption=none&security=none&type=tcp
 vless://aafbdd81-ed2d-49dc-8476-94f8de06d69b@asia.pvmsolutions.ir:443?security=tls&encryption=none&insecure=0&headerType=none&fp=chrome&type=tcp&allowInsecure=0&sni=uk.pvmsolutions.ir
 vless://297f9ef7-41f9-432a-925d-44a94ea2f65d@anten.ir:2052?path=%2F&security=none&encryption=none&host=grs.yiyl.ir&type=ws
+vless://32c0e7a3-4c98-47ef-ad91-eba8142c57cc@185.83.187.129:443?sni=www.aparat.com&sid=5057fa550bb4ba3c&fp=chrome&security=reality&pbk=WcX2QCi4Our2hpJZHupwPYM0CRN0-xGZ5TlA7o9kVQ8&spx=%2F&headerType=none&type=tcp&encryption=none
