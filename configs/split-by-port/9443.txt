@@ -1,1 +1,1 @@
-vless://35b50be6-5a34-4128-88b5-bea0382f9a8e@141.133.200.109:9443?security=reality&encryption=none&pbk=LBe5_y9W6CbViM2AiTa1IxjrlQmrmaaIDGzIk8zyxX4&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=nether.lunavpn.one&sid=e927cb88fe53a2a9#🇷🇺 RU | 141.133.200.109 | 960ms
+vless://35b50be6-5a34-4128-88b5-bea0382f9a8e@141.133.200.109:9443?security=reality&encryption=none&pbk=LBe5_y9W6CbViM2AiTa1IxjrlQmrmaaIDGzIk8zyxX4&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=nether.lunavpn.one&sid=e927cb88fe53a2a9#🇷🇺 RU | 141.133.200.109 | 1010ms
