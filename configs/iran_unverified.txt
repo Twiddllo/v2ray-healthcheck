@@ -18208,8 +18208,8 @@ vless://9f46f553-90cc-4992-892d-84c0bf25ea8e@91.234.38.84:24504?path=%2Fpg8%2Fuk
 vless://8bc4c7a1-45ba-4b01-b33e-499d8e12f33a@irsil111.wannexo.ir:11123?security=tls&alpn=h2%2Chttp%2F1.1&encryption=none&insecure=0&headerType=none&fp=chrome&type=tcp&allowInsecure=0&flow=xtls-rprx-vision&sni=irsil111.wannexo.ir
 vless://3f8e2a9b-d37b-4b8b-81de-2260c932695a@uywkb9la1a.evolutionx.ir:220?path=%2F&security=tls&encryption=none&insecure=0&host=Tunde5.pasarguardspeed.ir&fp=chrome&type=ws&allowInsecure=0&sni=Tunde5.pasarguardspeed.ir
 vless://113bbbfa-f4c0-4b7e-b442-847e3a144844@meli.zxico.ir:80?path=%2F&security=none&encryption=none&type=ws
-vless://d005a2c8-4406-4e68-9c9a-344d125e8e24@dl7.cacatoo.ir:443?encryption=none&security=tls&type=tcp&headerType=none&sni=dl7.cacatoo.ir&fp=firefox
-vless://d005a2c8-4406-4e68-9c9a-344d125e8e24@us-vip10.rehan-hostr.ir:443?encryption=none&security=tls&type=tcp&headerType=none&sni=us-vip10.rehan-hostr.ir&fp=firefox
 vless://dcf62123-8860-446f-adea-e31028ad87a0@i.paatogh.top:80?mode=stream-one&path=%2Fapi%2Fv3%2Fshare%2Fgfile&security=none&encryption=mlkem768x25519plus.native.0rtt.uHL0ABHdf-MoZBGgT1w5Nxp4G-j_wbbL8cyzwjteUCg&extra=%7B%22headers%22%3A%7B%22User-Agent%22%3A%22Mozilla%2F5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F137.0.0.0%20Safari%2F537.36%22%7D%7D&host=divarcdn.com&type=xhttp
 vless://2571e051-9760-4c7b-a8e6-bb311383c8a2@dl6.cacatoo.ir:443?encryption=none&security=tls&type=tcp&headerType=none&sni=dl6.cacatoo.ir&fp=firefox
 vless://2571e051-9760-4c7b-a8e6-bb311383c8a2@dl5.cacatoo.ir:443?encryption=none&security=tls&type=tcp&headerType=none&sni=dl5.cacatoo.ir&fp=firefox
+vless://2571e051-9760-4c7b-a8e6-bb311383c8a2@dl7.cacatoo.ir:443?encryption=none&security=tls&type=tcp&headerType=none&sni=dl7.cacatoo.ir&fp=firefox
+vless://2571e051-9760-4c7b-a8e6-bb311383c8a2@ch-vip10.rehan-hostr.ir:443?encryption=none&security=tls&type=tcp&headerType=none&sni=ch-vip10.rehan-hostr.ir&fp=firefox
